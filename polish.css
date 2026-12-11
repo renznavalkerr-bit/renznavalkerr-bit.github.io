@@ -13,3 +13,16 @@ html,body{overflow-x:clip}
   #work.wh > .worknav{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;margin-top:22px}
   #work.wh > .worknav .filters{justify-content:center;width:fit-content;max-width:100%;margin:0 auto;background:rgba(238,235,231,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:99px;padding:6px 14px 6px 6px}
 }
+
+/* Work page, Emails: one row that scrolls sideways; each email shows its top, click to see it all */
+.hnav[hidden]{display:none}
+.hnav{display:flex;justify-content:flex-end;gap:8px;margin:-8px 0 12px}
+.hbtn{width:44px;height:44px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);font-size:18px;font-weight:600;color:var(--ink)}
+.hbtn:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.grid.hscroll{columns:auto;display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:6px 2px 18px;scrollbar-width:thin}
+.grid.hscroll .tile{flex:0 0 clamp(250px,24vw,340px);margin:0;scroll-snap-align:start}
+.grid.hscroll .tile .img{height:clamp(420px,62vh,620px)}
+.grid.hscroll .tile .img > img,.grid.hscroll .tile .img > video{width:100%;height:100%;object-fit:cover;object-position:top}
+.grid.hscroll .tile .img::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--t,var(--paper)));pointer-events:none}
+.grid.hscroll .tile .ph{height:100%}
+@media (max-width:600px){.grid.hscroll{gap:12px}.grid.hscroll .tile{flex-basis:72vw}.grid.hscroll .tile .img{height:58vh}.hnav{display:none}}
