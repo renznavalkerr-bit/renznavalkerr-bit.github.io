@@ -66,6 +66,11 @@ function render() {
   shown = pieces(cat, brand, sub);
   // Emails are long, so every email tile is the same size and shows the top; click to see it all
   $("#grid").classList.toggle("fixed", cat === "emails");
+  // Stories are tall and thin, so they sit in one row you scroll sideways
+  const side = cat === "stories" && shown.length > 0;
+  $("#grid").classList.toggle("hscroll", side);
+  if ($("#hnav")) $("#hnav").hidden = !side;
+  $("#grid").scrollLeft = 0;
   $("#shownCount").textContent = `${shown.length} piece${shown.length === 1 ? "" : "s"}`;
   if (!shown.length) {
     const g = group(brand);
@@ -127,6 +132,13 @@ if (isWork) {
   $("#catSel").addEventListener("change", (e) => setCat(e.target.value));
   $("#subSel").addEventListener("change", (e) => { sub = e.target.value; render(); });
   $("#grid").addEventListener("click", (e) => { const t = e.target.closest(".tile"); if (t) view(+t.dataset.i); });
+  // Arrow buttons for the sideways stories row
+  $("#grid").insertAdjacentHTML("beforebegin", `<div class="hnav" id="hnav" hidden><button type="button" class="hbtn" data-dir="-1" aria-label="Scroll left">←</button><button type="button" class="hbtn" data-dir="1" aria-label="Scroll right">→</button></div>`);
+  $("#hnav").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-dir]"); if (!b) return;
+    const g = $("#grid"), t = g.querySelector(".tile"), step = t ? t.offsetWidth + 20 : 300;
+    g.scrollBy({ left: +b.dataset.dir * step * Math.max(1, Math.floor(g.clientWidth / step)), behavior: "smooth" });
+  });
   $("#lbPrev").onclick = () => view(open - 1);
   $("#lbNext").onclick = () => view(open + 1);
   $("#lbClose").onclick = closeView;
