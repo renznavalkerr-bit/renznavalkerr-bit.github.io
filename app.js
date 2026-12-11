@@ -17,7 +17,14 @@ function brandsOf(w) { return [...new Set([].concat(w.brand || []).map((b) => (b
 const group = (id) => BRAND_GROUPS.find((g) => g.id === id);
 const RAW = { base: "" };
 function src(p) { return encodeURI(p); }
-function imgTag(p, alt, extra = "") { return `<img src="${esc(src(p))}" alt="${esc(alt)}"${extra}${RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : ""}>`; }
+const isVid = (p) => /\.(mp4|webm|mov|m4v)$/i.test(p || "");
+function imgTag(p, alt, extra = "", full = false) {
+  if (isVid(p)) { // videos: silent loop in the grid, sound and controls in the viewer
+    const fb = RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : "";
+    return `<video src="${esc(src(p))}" aria-label="${esc(alt)}" playsinline loop ${full ? "controls autoplay" : 'muted autoplay preload="metadata"'}${fb}></video>`;
+  }
+  return `<img src="${esc(src(p))}" alt="${esc(alt)}"${extra}${RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : ""}>`;
+}
 function firstImg(w) { return w.img || (w.steps || []).map((s) => s.img).find(Boolean) || ""; }
 function brandNames(w) { return [].concat(w.brand || []).map((b) => BRANDS[b] || "").filter(Boolean).join(" + "); }
 function metaLine(w) { return [w.C.label, w.sub && w.sub !== w.title ? w.sub : "", brandNames(w), w.year].filter(Boolean).join(" · "); }
@@ -89,7 +96,7 @@ function view(i) {
   body.className = "lbbody" + (w.steps && w.steps.length > 1 ? " steps" : "");
   let h = "";
   if (w.steps) h = w.steps.map((s, k) => `<figure><figcaption>Email ${k + 1}: ${esc(s.label)}</figcaption>${s.img ? imgTag(s.img, `${w.title}, email ${k + 1}`) : phBox("email")}</figure>`).join("");
-  else h = `<figure>${w.img ? imgTag(w.img, w.title) : phBox(w.C.shape)}</figure>`;
+  else h = `<figure>${w.img ? imgTag(w.img, w.title, "", true) : phBox(w.C.shape)}</figure>`;
   body.innerHTML = h;
   const old = document.querySelector(".lbnote"); if (old) old.remove();
   if (w.note) body.insertAdjacentHTML("afterend", `<p class="lbnote">${esc(w.note)}</p>`);
@@ -97,6 +104,7 @@ function view(i) {
   $("#lb").hidden = false; document.body.style.overflow = "hidden"; $("#lbClose").focus();
 }
 function closeView() {
+  $("#lbBody").querySelectorAll("video").forEach((v) => v.pause());
   $("#lb").hidden = true; document.body.style.overflow = "";
   const t = document.querySelector(`.tile[data-i="${open}"]`); if (t) t.focus({ preventScroll: true });
   open = -1;
@@ -159,7 +167,7 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
     RAW.base = `https://raw.githubusercontent.com/${owner}/${repo}/HEAD/`;
     const used = new Set(WORK.flatMap((w) => [w.img, ...(w.steps || []).map((s) => s.img)]).filter(Boolean));
     const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const files = (await r.json()).tree.filter((f) => f.type === "blob" && (/^images\/.+\.(png|jpe?g|gif|webp|svg)$/i.test(f.path) || /\.gif$/i.test(f.path)) && !used.has(f.path))
+    const files = (await r.json()).tree.filter((f) => f.type === "blob" && (/^images\/.+\.(png|jpe?g|gif|webp|svg|mp4|webm|mov|m4v)$/i.test(f.path) || /\.gif$/i.test(f.path)) && !used.has(f.path))
       .sort((a, b) => a.path.replace(/\.[^.]+$/, "").localeCompare(b.path.replace(/\.[^.]+$/, ""), undefined, { numeric: true }));
     let added = 0;
     for (const f of files) {
