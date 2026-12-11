@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="site.css?v=13">
 <link rel="stylesheet" href="contact.css?v=13">
 <link rel="stylesheet" href="theme.css?v=20">
-<link rel="stylesheet" href="case.css?v=2">
+<link rel="stylesheet" href="case.css?v=3">
 </head>
 <body>
 
@@ -60,28 +60,60 @@
 
   <section class="case" id="case-study">
     <div class="inner">
-      <span class="kick">Case study · Sweet Mouthful Mixes</span>
-      <div class="sec-h"><h2 class="sec-title">Two years, £805K in orders</h2></div>
-      <p class="lede">From August 2023 to July 2025 the shop took over 24,500 orders. In year two, order value more than doubled. Same small team, a lot more emails, flows, pop-ups and launches.</p>
-      <div class="case-stats">
-        <div><b>£805K</b><span>placed-order value, Aug 2023 – Jul 2025</span></div>
-        <div><b>24,500+</b><span>orders in those two years</span></div>
-        <div><b>+127%</b><span>order value, year two vs year one</span></div>
-        <div><b>£79K</b><span>best month (Feb 2025), 2,079 orders</span></div>
+      <div class="case-top">
+        <span class="kick">Case study · Sweet Mouthful Mixes</span>
+        <div class="case-nav" role="tablist" aria-label="Case study slides">
+          <button type="button" role="tab" class="tab on" aria-selected="true" aria-controls="cs1" id="cst1">Klaviyo · 2023–25</button>
+          <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="cs2" id="cst2" tabindex="-1">Spoks · 2026</button>
+          <span class="arrows"><button type="button" class="arr prev" aria-label="Previous slide">←</button><button type="button" class="arr next" aria-label="Next slide">→</button></span>
+        </div>
       </div>
-      <div class="chart" role="img" aria-label="Monthly placed-order value, August 2023 to July 2026. Year two (Aug 2024 to Jul 2025) is highlighted and peaks at £79.2K in February 2025.">
-        <h3>Monthly order value</h3>
-        <p>Aug 2023 – Jul 2026, as tracked in Klaviyo</p>
-        <div class="bars"><i style="--h:22.2%" title="Aug 2023: £17.6K"></i><i style="--h:20.1%" title="Sep 2023: £16.0K"></i><i style="--h:20.6%" title="Oct 2023: £16.3K"></i><i style="--h:26.4%" title="Nov 2023: £20.9K"></i><i style="--h:24.6%" title="Dec 2023: £19.5K"></i><i style="--h:31.3%" title="Jan 2024: £24.8K"></i><i style="--h:38.3%" title="Feb 2024: £30.4K"></i><i style="--h:28.3%" title="Mar 2024: £22.4K"></i><i style="--h:32.4%" title="Apr 2024: £25.7K"></i><i style="--h:23.8%" title="May 2024: £18.9K"></i><i style="--h:22.7%" title="Jun 2024: £17.9K"></i><i style="--h:20.3%" title="Jul 2024: £16.1K"></i><i class="y2" style="--h:15.2%" title="Aug 2024: £12.0K"></i><i class="y2" style="--h:73.4%" title="Sep 2024: £58.1K"></i><i class="y2" style="--h:69.2%" title="Oct 2024: £54.9K"></i><i class="y2" style="--h:55.0%" title="Nov 2024: £43.6K"></i><i class="y2" style="--h:59.0%" title="Dec 2024: £46.7K"></i><i class="y2" style="--h:93.2%" title="Jan 2025: £73.9K"></i><i class="y2 pk" style="--h:100.0%" title="Feb 2025: £79.2K" data-l="£79.2K peak"></i><i class="y2" style="--h:82.5%" title="Mar 2025: £65.4K"></i><i class="y2" style="--h:46.5%" title="Apr 2025: £36.8K"></i><i class="y2" style="--h:40.3%" title="May 2025: £31.9K"></i><i class="y2" style="--h:38.5%" title="Jun 2025: £30.5K"></i><i class="y2" style="--h:32.4%" title="Jul 2025: £25.7K"></i><i style="--h:38.6%" title="Aug 2025: £30.6K"></i><i style="--h:26.2%" title="Sep 2025: £20.8K"></i><i style="--h:31.3%" title="Oct 2025: £24.8K"></i><i style="--h:36.0%" title="Nov 2025: £28.5K"></i><i style="--h:31.8%" title="Dec 2025: £25.2K"></i><i style="--h:28.4%" title="Jan 2026: £22.5K"></i><i style="--h:32.0%" title="Feb 2026: £25.3K"></i><i style="--h:19.9%" title="Mar 2026: £15.8K"></i><i style="--h:14.4%" title="Apr 2026: £11.4K"></i><i style="--h:13.6%" title="May 2026: £10.7K"></i><i style="--h:17.1%" title="Jun 2026: £13.5K"></i><i style="--h:10.3%" title="Jul 2026: £8.1K"></i></div>
-        <div class="axis"><span>Aug 23 – Jul 24</span><span>Aug 24 – Jul 25</span><span>Aug 25 – Jul 26</span></div>
-        <div class="key"><span>Order value per month</span><span class="y2">The +127% year</span></div>
+      <div class="slides">
+        <div class="track">
+          <article class="slide on" id="cs1" role="tabpanel" aria-labelledby="cst1">
+            <h2 class="sec-title">Two years, £805K in orders</h2>
+            <p class="lede">From August 2023 to July 2025 the shop took over 24,500 orders. In year two, order value more than doubled. Same small team, a lot more emails, flows, pop-ups and launches.</p>
+            <div class="case-stats">
+              <div><b>£805K</b><span>placed-order value, Aug 2023 – Jul 2025</span></div>
+              <div><b>24,500+</b><span>orders in those two years</span></div>
+              <div><b>+127%</b><span>order value, year two vs year one</span></div>
+              <div><b>£79K</b><span>best month (Feb 2025), 2,079 orders</span></div>
+            </div>
+            <div class="chart" role="img" aria-label="Monthly placed-order value, August 2023 to July 2026. Year two (Aug 2024 to Jul 2025) is highlighted and peaks at £79.2K in February 2025.">
+              <h3>Monthly order value</h3>
+              <p>Aug 2023 – Jul 2026, as tracked in Klaviyo</p>
+              <div class="bars"><i style="--h:22.2%" title="Aug 2023: £17.6K"></i><i style="--h:20.1%" title="Sep 2023: £16.0K"></i><i style="--h:20.6%" title="Oct 2023: £16.3K"></i><i style="--h:26.4%" title="Nov 2023: £20.9K"></i><i style="--h:24.6%" title="Dec 2023: £19.5K"></i><i style="--h:31.3%" title="Jan 2024: £24.8K"></i><i style="--h:38.3%" title="Feb 2024: £30.4K"></i><i style="--h:28.3%" title="Mar 2024: £22.4K"></i><i style="--h:32.4%" title="Apr 2024: £25.7K"></i><i style="--h:23.8%" title="May 2024: £18.9K"></i><i style="--h:22.7%" title="Jun 2024: £17.9K"></i><i style="--h:20.3%" title="Jul 2024: £16.1K"></i><i class="y2" style="--h:15.2%" title="Aug 2024: £12.0K"></i><i class="y2" style="--h:73.4%" title="Sep 2024: £58.1K"></i><i class="y2" style="--h:69.2%" title="Oct 2024: £54.9K"></i><i class="y2" style="--h:55.0%" title="Nov 2024: £43.6K"></i><i class="y2" style="--h:59.0%" title="Dec 2024: £46.7K"></i><i class="y2" style="--h:93.2%" title="Jan 2025: £73.9K"></i><i class="y2 pk" style="--h:100.0%" title="Feb 2025: £79.2K" data-l="£79.2K peak"></i><i class="y2" style="--h:82.5%" title="Mar 2025: £65.4K"></i><i class="y2" style="--h:46.5%" title="Apr 2025: £36.8K"></i><i class="y2" style="--h:40.3%" title="May 2025: £31.9K"></i><i class="y2" style="--h:38.5%" title="Jun 2025: £30.5K"></i><i class="y2" style="--h:32.4%" title="Jul 2025: £25.7K"></i><i style="--h:38.6%" title="Aug 2025: £30.6K"></i><i style="--h:26.2%" title="Sep 2025: £20.8K"></i><i style="--h:31.3%" title="Oct 2025: £24.8K"></i><i style="--h:36.0%" title="Nov 2025: £28.5K"></i><i style="--h:31.8%" title="Dec 2025: £25.2K"></i><i style="--h:28.4%" title="Jan 2026: £22.5K"></i><i style="--h:32.0%" title="Feb 2026: £25.3K"></i><i style="--h:19.9%" title="Mar 2026: £15.8K"></i><i style="--h:14.4%" title="Apr 2026: £11.4K"></i><i style="--h:13.6%" title="May 2026: £10.7K"></i><i style="--h:17.1%" title="Jun 2026: £13.5K"></i><i style="--h:10.3%" title="Jul 2026: £8.1K"></i></div>
+              <div class="axis"><span>Aug 23 – Jul 24</span><span>Aug 24 – Jul 25</span><span>Aug 25 – Jul 26</span></div>
+              <div class="key"><span>Order value per month</span><span class="y2">The +127% year</span></div>
+            </div>
+            <p class="fine">Shopify placed orders as tracked in the brand's Klaviyo account.</p>
+          </article>
+          <article class="slide" id="cs2" role="tabpanel" aria-labelledby="cst2" aria-hidden="true">
+            <h2 class="sec-title">New platform, sharper sends</h2>
+            <p class="lede">In October 2026 the brand's email moved from Klaviyo to Spoks. In the first nine weeks I sent 36 campaigns, Black Friday weekend included. Then I added an engaged segment alongside the full list, and it opened three times as often and earned three times as much per email.</p>
+            <div class="case-stats">
+              <div><b>2.6M+</b><span>emails delivered across 36 campaigns in 9 weeks</span></div>
+              <div><b>329</b><span>orders attributed to those campaigns (£10.9K)</span></div>
+              <div><b>65%</b><span>open rate on the engaged segment, vs 22% full list</span></div>
+              <div><b>3.1×</b><span>revenue per email sent to the engaged segment</span></div>
+            </div>
+            <div class="chart" role="img" aria-label="Open rate per campaign, October to December 2026. Full-list sends sit around 20 to 23 percent; engaged-segment sends from late November reach 61 to 76.5 percent.">
+              <h3>Open rate per campaign</h3>
+              <p>7 Oct – 10 Dec 2026, from Spoks</p>
+              <div class="bars"><i style="--h:25.7%" title="7 Oct: 19.6% open rate, 96,687 delivered"></i><i style="--h:23.0%" title="9 Oct: 17.6% open rate, 78,389 delivered"></i><i style="--h:30.7%" title="12 Oct: 23.5% open rate, 95,605 delivered"></i><i style="--h:30.7%" title="14 Oct: 23.5% open rate, 94,996 delivered"></i><i style="--h:30.3%" title="16 Oct: 23.2% open rate, 94,475 delivered"></i><i style="--h:29.6%" title="18 Oct: 22.6% open rate, 77,348 delivered"></i><i style="--h:30.1%" title="20 Oct: 23.0% open rate, 93,973 delivered"></i><i style="--h:29.4%" title="22 Oct: 22.5% open rate, 93,577 delivered"></i><i style="--h:29.6%" title="25 Oct: 22.7% open rate, 93,414 delivered"></i><i style="--h:28.7%" title="27 Oct: 22.0% open rate, 76,722 delivered"></i><i style="--h:28.9%" title="28 Oct: 22.1% open rate, 93,143 delivered"></i><i style="--h:28.3%" title="31 Oct: 21.6% open rate, 76,502 delivered"></i><i style="--h:28.5%" title="1 Nov: 21.8% open rate, 76,434 delivered"></i><i style="--h:28.2%" title="4 Nov: 21.5% open rate, 76,374 delivered"></i><i style="--h:28.5%" title="6 Nov: 21.8% open rate, 92,758 delivered"></i><i style="--h:28.5%" title="9 Nov: 21.8% open rate, 76,182 delivered"></i><i style="--h:28.1%" title="14 Nov: 21.5% open rate, 76,064 delivered"></i><i style="--h:27.4%" title="17 Nov: 20.9% open rate, 75,964 delivered"></i><i style="--h:27.0%" title="19 Nov: 20.7% open rate, 75,907 delivered"></i><i style="--h:20.3%" title="22 Nov: 15.5% open rate, 12,849 delivered"></i><i style="--h:28.2%" title="23 Nov: 21.5% open rate, 63,052 delivered"></i><i class="y2" style="--h:84.4%" title="24 Nov: 64.6% open rate, 23,602 delivered"></i><i style="--h:46.0%" title="26 Nov: 35.2% open rate, 2,509 delivered"></i><i style="--h:26.7%" title="26 Nov: 20.5% open rate, 89,858 delivered"></i><i style="--h:26.8%" title="27 Nov: 20.5% open rate, 92,309 delivered"></i><i style="--h:26.9%" title="27 Nov: 20.6% open rate, 92,189 delivered"></i><i style="--h:27.5%" title="27 Nov: 21.0% open rate, 92,088 delivered"></i><i style="--h:27.0%" title="28 Nov: 20.6% open rate, 92,025 delivered"></i><i style="--h:26.9%" title="29 Nov: 20.6% open rate, 91,901 delivered"></i><i style="--h:26.5%" title="30 Nov: 20.3% open rate, 91,767 delivered"></i><i style="--h:26.4%" title="30 Nov: 20.2% open rate, 91,644 delivered"></i><i class="y2" style="--h:80.0%" title="2 Dec: 61.2% open rate, 24,038 delivered"></i><i class="y2" style="--h:80.2%" title="3 Dec: 61.4% open rate, 24,014 delivered"></i><i style="--h:30.5%" title="6 Dec: 23.3% open rate, 85,685 delivered"></i><i class="y2 pk" style="--h:100.0%" title="8 Dec: 76.5% open rate, 23,882 delivered" data-l="76.5%"></i><i class="y2" style="--h:81.9%" title="10 Dec: 62.7% open rate, 24,294 delivered"></i></div>
+              <div class="axis"><span style="flex:12">Oct</span><span style="flex:19">Nov</span><span style="flex:5">Dec</span></div>
+              <div class="key"><span>Full list and other sends</span><span class="y2">Engaged segment</span></div>
+            </div>
+            <p class="fine">Spoks campaign stats. Open rates include Apple Mail privacy opens. Engaged-segment figures are from its first five sends.</p>
+          </article>
+        </div>
       </div>
+      <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
       <div class="how">
         <div><h4>Plan</h4><p>The campaign calendar, from Black Friday to new drops, mapped out weeks ahead.</p></div>
         <div><h4>Build</h4><p>Emails, Klaviyo flows, pop-ups, discounts and the homepage takeover, all made in-house.</p></div>
         <div><h4>Check</h4><p>What sold, what didn't, and what to change for the next send.</p></div>
       </div>
-      <p class="fine">Figures are Shopify placed orders as tracked in the brand's Klaviyo account.</p>
     </div>
   </section>
   <section class="quotes wrap" id="kind-words">
@@ -161,5 +193,6 @@
 <script src="contact.js?v=13"></script>
 <script src="motion.js?v=16"></script>
 <script src="fun.js?v=1"></script>
+<script src="case.js?v=1"></script>
 </body>
 </html>

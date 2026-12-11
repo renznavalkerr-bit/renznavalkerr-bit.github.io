@@ -26,9 +26,31 @@
 .how div{background:#14284A;border-radius:20px;padding:20px}
 .how h4{margin:0 0 6px;font-size:17px;color:var(--brass-lt)}
 .how p{margin:0;font-size:15px;color:#C3CCD8;line-height:1.45}
-.case .fine{margin-top:18px;font-size:13px;color:#8D99AB;max-width:80ch}
+.case .fine{margin-top:14px;font-size:13px;color:#8D99AB;max-width:80ch}
 .motion .bars i{animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
 @keyframes grow{from{transform:scaleY(0)}}
 @media (max-width:900px){.case-stats{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}.bars i.pk::after{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.motion .bars i{animation:none}}
 .case + .quotes{padding-top:clamp(56px,7vw,96px)}
+/* slideshow */
+.case-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.case-top .kick{margin:0}
+.case-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.case-nav .tab{font:inherit;font-size:14px;font-weight:600;color:#C3CCD8;background:#14284A;border:0;border-radius:99px;padding:9px 16px;cursor:pointer}
+.case-nav .tab.on{background:var(--brass-lt);color:var(--ink)}
+.case-nav .tab:hover:not(.on){color:#F4F0E8}
+.arrows{display:flex;gap:6px;margin-left:6px}
+.arr{font:inherit;font-size:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(244,240,232,.3);background:none;color:#F4F0E8;cursor:pointer}
+.arr:hover{background:#F4F0E8;color:var(--ink)}
+.slides{overflow:hidden}
+.track{display:flex;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.slide{flex:0 0 100%;min-width:0;opacity:0;transition:opacity .5s}
+.slide.on{opacity:1}
+.slide .sec-title{margin:0 0 18px}
+.dots{display:flex;justify-content:center;gap:8px;margin:18px 0 6px}
+.dots i{width:8px;height:8px;border-radius:99px;background:rgba(244,240,232,.3);transition:width .3s,background .3s}
+.dots i.on{width:26px;background:var(--brass-lt)}
+.motion .bars i{animation:none}
+.motion .slide.on .bars i{animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+@media (max-width:640px){.arrows{display:none}.case-nav .tab{font-size:13px;padding:8px 13px}}
+@media (prefers-reduced-motion:reduce){.track,.slide{transition:none}}
