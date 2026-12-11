@@ -1,9 +1,11 @@
-/* off-the-clock logo: a sticker, not the deck */
-.oc .bar .oc-logo svg{display:block;overflow:visible;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.oc .bar .oc-logo:hover svg{transform:rotate(-3deg) scale(1.06)}
-.oc .bar .oc-logo .nt{animation:bop 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-@keyframes bop{to{transform:translateY(-4px) rotate(12deg)}}
-@media (max-width:700px){.oc .bar .oc-logo svg{width:150px;height:56px}}
+/* off-the-clock logo: just the RK 8-ball */
+.oc8-logo{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.oc8-logo .ball{display:block;flex:none;line-height:0;filter:drop-shadow(3px 3px 0 var(--neon))}
+.oc8-logo .ball svg{display:block}
+.oc8:hover .oc8-logo .ball{animation:roll8 .7s cubic-bezier(.3,1.3,.5,1)}
+@keyframes roll8{to{rotate:360deg}}
+@media (max-width:600px){.oc8-logo .ball svg{width:46px;height:46px}}
+@media (prefers-reduced-motion:reduce){.oc8:hover .oc8-logo .ball{animation:none}}
 
 /* the cookie pop-up (the edible kind) */
 .cookie{position:fixed;left:clamp(12px,3vw,28px);bottom:clamp(12px,3vw,28px);z-index:60;width:min(360px,calc(100vw - 24px));background:#F4F0E8;color:#0A1424;border:3px solid #0A1424;border-radius:20px;padding:22px 22px 20px;box-shadow:8px 8px 0 var(--neon);transform:translateY(140%) rotate(-3deg);transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
@@ -19,3 +21,40 @@
 .cookie .x{position:absolute;top:10px;right:12px;padding:6px 9px;border:0;background:none;font-size:20px;line-height:1}
 .sweet-rain{position:fixed;top:-40px;z-index:61;pointer-events:none;font-size:28px}
 @media (prefers-reduced-motion:reduce){.cookie{transition:none}}
+
+/* leaving the page: the 8-ball rolls off and the page crashes */
+.crashing{pointer-events:none}
+.crashing main,.crashing .oc-foot{animation:shake .32s steps(2) 2}
+@keyframes shake{0%{translate:0 0}25%{translate:-10px 6px}50%{translate:8px -8px}75%{translate:-6px -4px}100%{translate:6px 8px}}
+.crashing.glitch main,.crashing.glitch .oc-foot{filter:drop-shadow(6px 0 0 rgba(255,107,139,.8)) drop-shadow(-6px 0 0 rgba(110,231,249,.8))}
+.crash-screen{position:fixed;inset:0;z-index:80;display:grid;place-content:center;gap:18px;padding:0 24px;text-align:center;background:#0A1424;color:#F4F0E8;opacity:0;transition:opacity .25s}
+.crash-screen.on{opacity:1}
+.crash-screen b{font-family:"Sedgwick Ave Display",cursive;font-weight:400;font-size:clamp(46px,8vw,96px);line-height:.95;color:var(--neon);text-shadow:4px 4px 0 #0A1424,7px 7px 0 var(--cyan);transform:rotate(-4deg);animation:jitter .12s steps(2) infinite}
+.crash-screen span{font:700 13px/1 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+@keyframes jitter{50%{translate:2px -1px}}
+
+/* HAVOC! album teaser */
+.havoc{position:relative;margin-top:clamp(70px,9vw,130px);overflow:clip}
+.tape-strip{background:repeating-linear-gradient(-45deg,#D6B970 0 22px,#0A1424 22px 44px);padding:6px 0;transform:rotate(-1.5deg);margin:0 -20px;overflow:hidden}
+.tape-strip.alt{transform:rotate(1deg)}
+.tape-strip span{display:block;width:max-content;background:#D6B970;color:#0A1424;font:800 14px/1 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;padding:9px 0;white-space:nowrap;animation:slide 40s linear infinite}
+.tape-strip.alt span{animation-direction:reverse}
+.havoc-in{max-width:1560px;margin:0 auto;padding:clamp(40px,6vw,80px) var(--pad);text-align:center}
+.havoc-k{font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.havoc-t{position:relative;display:inline-block;font-size:clamp(90px,19vw,280px);line-height:.85;margin:18px 0 0;color:var(--neon);text-shadow:5px 5px 0 #0A1424,10px 10px 0 var(--gold);transform:rotate(-3deg);animation:havoc 3.2s infinite}
+.havoc-t::before,.havoc-t::after{content:attr(data-t);position:absolute;inset:0;pointer-events:none;opacity:0;text-shadow:none}
+.havoc-t::before{color:var(--cyan);animation:glitchA 3.2s infinite}
+.havoc-t::after{color:#F4F0E8;animation:glitchB 3.2s infinite}
+@keyframes havoc{0%,86%,100%{translate:0 0}88%{translate:-6px 3px}90%{translate:7px -4px}92%{translate:-3px -2px}94%{translate:0 0}}
+@keyframes glitchA{0%,86%,96%,100%{opacity:0}88%{opacity:.85;translate:-9px 0;clip-path:inset(10% 0 55% 0)}92%{opacity:.85;translate:7px 0;clip-path:inset(60% 0 8% 0)}}
+@keyframes glitchB{0%,87%,95%,100%{opacity:0}89%{opacity:.7;translate:8px 0;clip-path:inset(35% 0 40% 0)}93%{opacity:.7;translate:-6px 0;clip-path:inset(5% 0 80% 0)}}
+.havoc-p{font-size:clamp(18px,1.7vw,22px);color:#C9D2DE;margin:clamp(24px,3vw,40px) auto 0;max-width:44ch}
+.load{width:min(420px,100%);height:18px;margin:30px auto 0;border:3px solid #F4F0E8;border-radius:99px;padding:2px;overflow:hidden}
+.load i{display:block;height:100%;width:99%;border-radius:99px;background:repeating-linear-gradient(-45deg,var(--neon) 0 10px,#FF8FA8 10px 20px);background-size:28px 28px;animation:fill 2.6s cubic-bezier(.2,.8,.3,1) both,stripes .8s linear infinite,stall 1.4s 2.6s ease-in-out infinite}
+@keyframes fill{from{width:0}}
+@keyframes stripes{to{background-position:28px 0}}
+@keyframes stall{50%{width:97.5%}}
+.load-l{margin-top:12px;font:700 14px/1 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#8E9AAB}
+.load-l b{color:var(--gold)}
+.havoc-fine{margin:34px auto 0;max-width:52ch;font-size:14px;font-style:italic;color:#7F8CA0}
+@media (prefers-reduced-motion:reduce){.havoc-t,.havoc-t::before,.havoc-t::after,.tape-strip span,.load i{animation:none}}
