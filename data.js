@@ -15,7 +15,7 @@
    - Any .gif you upload (anywhere in the repo) shows up in GIFs by itself.
    - Upload into a category folder and it lands in that category:
        images/emails/  images/flows/  images/popups/  images/gifs/  images/web/
-       images/banners/  images/stories/  images/products/
+       images/banners/  images/stories/  images/products/  images/logos/
      Optional sub-folder for the filter, e.g. images/emails/black-friday/
    - The file name becomes the title: "bf-early-access.png" -> "Bf early access".
    - Brand: put smm, fds or whitchurch in the file or folder name
@@ -40,6 +40,7 @@ const CATEGORIES = [
   { id: "banners",  label: "Banners", shape: "banner", blurb: "Homepage slideshows, collection banners and promo strips.", subs: [] },
   { id: "stories",  label: "Stories", shape: "story", blurb: "Instagram stories for launches, flash sales and delivery cut-offs.", subs: [] },
   { id: "products", label: "Product design", shape: "product", blurb: "Product images, packaging and labels.", subs: [] },
+  { id: "logos",    label: "Logos", shape: "product", blurb: "Logos and brand marks for shops, product ranges and campaigns.", subs: [] },
 ];
 
 const WORK = [
@@ -86,6 +87,9 @@ const WORK = [
   { cat: "products", title: "Product images with dietary badges", img: "", brand: "", year: "", note: "" },
   { cat: "products", title: "Pick 'n' mix bag design", img: "", brand: "", year: "", note: "" },
   { cat: "products", title: "Wholesale back-of-bag label", img: "", brand: "", year: "", note: "" },
+  // ---- Logos
+  { cat: "logos", title: "Brand logo", img: "", brand: "", year: "", note: "" },
+  { cat: "logos", title: "Product range mark", img: "", brand: "", year: "", note: "" },
 ];
 
 const TOOLS = [
