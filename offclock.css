@@ -120,3 +120,7 @@ iframe.screen{display:block;border:0}
 @media (prefers-reduced-motion:reduce){
   #record,.eq i,.marquee div,.reels i,.oc-hero .kicker i{animation:none}
 }
+
+.screen.file{display:grid;place-content:center;gap:14px;padding:18px;aspect-ratio:16/10;height:auto;background:#0A1424}
+.screen.file b{font:400 clamp(20px,2.4vw,26px)/1.1 "Sedgwick Ave Display",cursive;color:var(--gold);text-align:center}
+.screen.file audio{width:100%;max-width:300px}
