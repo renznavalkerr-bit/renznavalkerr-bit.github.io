@@ -1,0 +1,21 @@
+/* off-the-clock logo: a sticker, not the deck */
+.oc .bar .oc-logo svg{display:block;overflow:visible;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.oc .bar .oc-logo:hover svg{transform:rotate(-3deg) scale(1.06)}
+.oc .bar .oc-logo .nt{animation:bop 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes bop{to{transform:translateY(-4px) rotate(12deg)}}
+@media (max-width:700px){.oc .bar .oc-logo svg{width:150px;height:56px}}
+
+/* the cookie pop-up (the edible kind) */
+.cookie{position:fixed;left:clamp(12px,3vw,28px);bottom:clamp(12px,3vw,28px);z-index:60;width:min(360px,calc(100vw - 24px));background:#F4F0E8;color:#0A1424;border:3px solid #0A1424;border-radius:20px;padding:22px 22px 20px;box-shadow:8px 8px 0 var(--neon);transform:translateY(140%) rotate(-3deg);transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+.cookie.in{transform:translateY(0) rotate(-1.5deg)}
+.cookie.out{transform:translateY(160%) rotate(6deg);transition-duration:.4s}
+.cookie h3{font-family:"Sedgwick Ave Display",cursive;font-weight:400;font-size:30px;line-height:1;margin:0 0 10px}
+.cookie p{font-size:15.5px;line-height:1.45;margin:0;color:#3A4658}
+.cookie .row{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;min-height:46px}
+.cookie button{font:600 15px/1 var(--sans);padding:13px 16px;border-radius:99px;border:2px solid #0A1424;cursor:pointer;white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
+.cookie .yes{background:#0A1424;color:#F4F0E8}
+.cookie .yes:hover{background:var(--neon);color:#0A1424;transform:rotate(-2deg) scale(1.05)}
+.cookie .no{background:transparent;color:#0A1424}
+.cookie .x{position:absolute;top:10px;right:12px;padding:6px 9px;border:0;background:none;font-size:20px;line-height:1}
+.sweet-rain{position:fixed;top:-40px;z-index:61;pointer-events:none;font-size:28px}
+@media (prefers-reduced-motion:reduce){.cookie{transition:none}}
