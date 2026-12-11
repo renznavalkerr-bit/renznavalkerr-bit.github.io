@@ -128,6 +128,15 @@ if (isHome) {
 if ($("#toolList")) $("#toolList").innerHTML = TOOLS.map((t) => `<a class="tl" href="${esc(t.link)}" target="_blank" rel="noopener"><div class="top"><b>${esc(t.title)}</b><em aria-hidden="true">↗</em></div><span>${esc(t.note)}</span><small>${esc(t.tech)}</small></a>`).join("");
 if ($("#apps")) $("#apps").innerHTML = APPS.map(([n, d]) => `<span><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=64" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">${esc(n)}</span>`).join("");
 if ($("#skills")) $("#skills").innerHTML = SKILLS.map((s) => `<span>${esc(s)}</span>`).join("");
+if ($("#quotes") && typeof TESTIMONIALS !== "undefined") {
+  const QC = [["#E8D6D4", "var(--smm)"], ["#DCDEEA", "var(--fds)"], ["#D6DFE8", "var(--whit)"]];
+  $("#quotes").innerHTML = TESTIMONIALS.map((t, i) => {
+    const [lead, ...rest] = t.quote, [tint, col] = QC[i % QC.length];
+    const ini = t.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("");
+    return `<figure class="q" style="--t:${tint};--c:${col}"><blockquote><p class="lead">${esc(lead)}</p>${rest.map((p) => `<p>${esc(p)}</p>`).join("")}</blockquote><figcaption><i aria-hidden="true">${esc(ini)}</i><span><b>${esc(t.name)}</b><small>${esc(t.role)}</small><small>${esc(t.note || "")}</small></span></figcaption></figure>`;
+  }).join("");
+  if (typeof LINKEDIN_RECS !== "undefined" && $("#recsLink")) $("#recsLink").href = LINKEDIN_RECS;
+}
 if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").textContent = EMAIL; }
 
 // Auto-add images from the repo (only on the live github.io site)
@@ -158,7 +167,7 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
       if (/smm|sweet[-_ ]?mouthful/.test(p)) brands.push("SMM");
       if (/fds|freeze[-_ ]?dried/.test(p)) brands.push("FDS");
       if (/whitchurch/.test(p)) brands.push("Whitchurch");
-      let title = name.replace(/[-_ ]?ezgif\.com|[-_ ]?resize[-_ ]to[-_ ]kb[-_ ]converter|[-_ ](crop|optimi[sz]e|resize|gif[-_ ]maker|speed|cut|compressed|final|copy)\b/gi, " ").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().replace(/^./, (c) => c.toUpperCase());
+      let title = name.replace(/[-_ ]?ezgif\.com|[-_ ]?resize[-_ ]to[-_ ]kb[-_ ]converter|(?:[-_ ](?:crop|optimi[sz]e|resize|gif[-_ ]maker|speed|cut|compressed|final|copy))+$/gi, " ").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().replace(/^./, (c) => c.toUpperCase());
       if (!title) title = C.label.replace(/s$/, "");
       const at = WORK.map((w) => w.cat).lastIndexOf(C.id);
       WORK.splice(at + 1, 0, { cat: C.id, sub: subName, title, img: f.path, brand: brands.length > 1 ? brands : brands[0] || "", year: "", note: "" });
