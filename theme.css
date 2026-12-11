@@ -73,3 +73,13 @@
 .peek-logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.03em;font-size:22px;white-space:nowrap}
 .peek-logo svg{display:block;flex:none}
 @media (max-width:600px){.bar .name.wm .deck{margin-top:-25px}.peek-logo{font-size:19px;gap:8px}.peek-logo svg{width:40px;height:40px}}
+
+/* Homepage fun (fun.js) */
+.fun-layer{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.fun-layer span{position:absolute;line-height:1;will-change:transform}
+.stats b{font-variant-numeric:tabular-nums}
+.hero .sweet.poppable{pointer-events:auto;cursor:pointer;z-index:2;transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .25s}
+.hero .sweet.poppable:hover{transform:scale(1.08)}
+.hero .sweet.popped{transform:scale(0);opacity:0;transition:transform .2s ease-in,opacity .2s}
+.foot .psst{opacity:.7}
+@media (hover:none){.foot .psst{display:none}}
