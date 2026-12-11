@@ -1,0 +1,21 @@
+/* contact: enquiry form */
+.contact .inner{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,70px);align-items:start}
+.contact h2{font-size:clamp(44px,6vw,96px)}
+.contact .big{font-size:clamp(18px,1.9vw,28px);overflow-wrap:normal;max-width:100%}
+.contact .foot{grid-column:1/-1;margin-top:30px}
+.links .wa{background:#25D366;color:#0B1026;box-shadow:none}
+.links .wa:hover{background:#fff;box-shadow:none}
+.enq{background:var(--paper);color:var(--ink);border-radius:26px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:14px}
+.enq h3{font-size:clamp(24px,2.2vw,32px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.enq label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--ink2)}
+.enq input,.enq textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 14px;resize:vertical}
+.enq input:focus,.enq textarea:focus{outline:0;border-color:var(--ink)}
+.enq .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.enq-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.enq-btns button{font-weight:600;font-size:16px;padding:12px 20px;border-radius:99px;background:var(--ink);color:#fff}
+.enq-btns button:hover{background:var(--maroon)}
+.enq-btns .wa{background:#25D366;color:var(--ink)}
+.enq-btns .wa:hover{background:#1EBE5A;color:var(--ink)}
+.enq-note{font-size:13px;color:var(--mute)}
+@media (max-width:900px){.contact .inner{grid-template-columns:1fr}}
+@media (max-width:600px){.enq .row2{grid-template-columns:1fr}}
