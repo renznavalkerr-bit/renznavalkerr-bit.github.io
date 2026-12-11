@@ -60,3 +60,17 @@ html{scrollbar-gutter:stable}
 
 /* Work page: hold room for the grid while the work loads, so the footer doesn't flash up and jump down */
 #grid:empty{min-height:90vh}
+
+/* Work page, Everything: tiles come in lots of 15, each lot in its own block so nothing already on screen moves */
+.grid{columns:auto}
+.grid > .chunk{columns:3 320px;column-gap:20px}
+.grid.fixed > .chunk,.grid.hscroll > .chunk{display:contents}
+@media (max-width:600px){.grid > .chunk{columns:2;column-gap:12px}}
+.morewrap{display:flex;justify-content:center;margin:8px 0 10px}
+.morewrap:has(.morebtn[hidden]){display:none}
+.morebtn{display:inline-flex;align-items:center;gap:12px;padding:15px 28px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:17px;transition:background .2s,transform .2s}
+.morebtn span{font-weight:500;font-size:14px;color:rgba(255,255,255,.65)}
+.morebtn:hover{background:var(--maroon);transform:translateY(-2px)}
+.morebtn[hidden]{display:none}
+.tile.pop{animation:tilepop .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes tilepop{from{opacity:0;transform:translateY(18px)}}

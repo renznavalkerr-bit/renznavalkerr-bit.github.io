@@ -12,6 +12,9 @@ const RATIO = { email: "3/4", popup: "1/1", gif: "3/2", web: "16/10", banner: "1
 function prep() { WORK.forEach((w, i) => { w.n = i + 1; w.C = CATEGORIES.find((c) => c.id === w.cat); }); }
 prep();
 let cat = "all", sub = "All", brand = "all", shown = [], open = -1;
+// "Everything" on the work page shows this many pieces at first, then a "View more" button adds the next lot
+const PAGE = 15;
+let limit = PAGE;
 
 function brandsOf(w) { return [...new Set([].concat(w.brand || []).map((b) => (b === "FDS Wholesale" ? "FDS" : b)).filter((b) => BRAND_GROUPS.some((g) => g.id === b)))]; }
 const group = (id) => BRAND_GROUPS.find((g) => g.id === id);
@@ -84,16 +87,40 @@ function render() {
   if (!shown.length) {
     const g = group(brand);
     $("#grid").innerHTML = `<div class="empty">No ${esc(C ? C.label.toLowerCase() : "work")}${g ? " for " + esc(g.label) : ""} here yet. Try another brand or type.</div>`;
+    $("#moreBtn").hidden = true;
     return;
   }
-  $("#grid").innerHTML = shown.map((w, i) => {
-    const img = firstImg(w), bs = brandsOf(w), g = group(bs[0]);
-    const tint = g ? g.tint : TINTS[w.n % TINTS.length];
-    const media = img ? imgTag(img, w.title, ' loading="lazy"', false, cat === "emails" ? "" : w.C.shape) : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Coming soon</div>`;
-    const count = w.steps ? `<span class="count">${w.steps.length} email${w.steps.length === 1 ? "" : "s"}</span>` : "";
-    return `<button class="tile" data-i="${i}"><div class="img" style="--t:${tint}">${media}${count}</div><div class="cap">${graphicOnly(w) ? "" : `<h3>${esc(titleCase(w.title))}</h3>`}<div class="meta">${esc(metaLine(w))}</div></div></button>`;
-  }).join("");
+  // "Everything" shows a page at a time; picking a type shows all of that type
+  limit = cat === "all" ? PAGE : shown.length;
+  $("#grid").innerHTML = chunk(0, limit);
   watchVids($("#grid"));
+  moreBtn();
+}
+function tileHTML(w, i) {
+  const img = firstImg(w), bs = brandsOf(w), g = group(bs[0]);
+  const tint = g ? g.tint : TINTS[w.n % TINTS.length];
+  const media = img ? imgTag(img, w.title, ' loading="lazy"', false, cat === "emails" ? "" : w.C.shape) : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Coming soon</div>`;
+  const count = w.steps ? `<span class="count">${w.steps.length} email${w.steps.length === 1 ? "" : "s"}</span>` : "";
+  return `<button class="tile" data-i="${i}"><div class="img" style="--t:${tint}">${media}${count}</div><div class="cap">${graphicOnly(w) ? "" : `<h3>${esc(titleCase(w.title))}</h3>`}<div class="meta">${esc(metaLine(w))}</div></div></button>`;
+}
+// Each lot sits in its own block, so tiles already on screen stay put when more are added
+function chunk(from, to) { return `<div class="chunk">${shown.slice(from, to).map((w, k) => tileHTML(w, from + k)).join("")}</div>`; }
+function moreBtn() {
+  const left = shown.length - limit, b = $("#moreBtn");
+  b.hidden = left <= 0;
+  b.innerHTML = `View more <span>${left} more to see</span>`;
+}
+function showMore() {
+  const from = limit, grid = $("#grid");
+  limit = Math.min(shown.length, limit + PAGE);
+  grid.insertAdjacentHTML("beforeend", chunk(from, limit));
+  const added = grid.lastElementChild;
+  watchVids(added);
+  if (document.documentElement.classList.contains("motion")) {
+    added.querySelectorAll(".tile").forEach((t, k) => { t.style.animationDelay = Math.min(k, 8) * 50 + "ms"; t.classList.add("pop"); });
+  }
+  const first = added.querySelector(".tile"); if (first) first.focus({ preventScroll: true });
+  moreBtn();
 }
 function setCat(id, keepHash) {
   if (id !== "all" && !CATEGORIES.some((c) => c.id === id)) id = "all";
@@ -105,6 +132,7 @@ function graphicOnly(w) { return w.cat === "emails"; }
 function phBox(shape) { return `<div class="ph" style="aspect-ratio:${RATIO[shape]};width:min(${shape === "story" ? "340px" : shape === "email" || shape === "popup" || shape === "product" ? "460px" : "900px"},calc(100vw - 2 * var(--pad)))">Coming soon</div>`; }
 function view(i) {
   open = (i + shown.length) % shown.length;
+  while (isWork && open >= limit && limit < shown.length) showMore();
   const w = shown[open];
   $("#lbTitle").textContent = graphicOnly(w) ? (w.sub ? `${w.sub} email` : "Email") : titleCase(w.title);
   $("#lbMeta").textContent = metaLine(w);
@@ -143,6 +171,9 @@ if (isWork) {
   $("#catSel").addEventListener("change", (e) => setCat(e.target.value));
   $("#subSel").addEventListener("change", (e) => { sub = e.target.value; render(); });
   $("#grid").addEventListener("click", (e) => { const t = e.target.closest(".tile"); if (t) view(+t.dataset.i); });
+  // "View more" under the grid
+  $("#grid").insertAdjacentHTML("afterend", `<div class="morewrap"><button type="button" class="morebtn" id="moreBtn" hidden></button></div>`);
+  $("#moreBtn").addEventListener("click", showMore);
   // Arrow buttons for the sideways stories row
   $("#grid").insertAdjacentHTML("beforebegin", `<div class="hnav" id="hnav" hidden><button type="button" class="hbtn" data-dir="-1" aria-label="Scroll left">←</button><button type="button" class="hbtn" data-dir="1" aria-label="Scroll right">→</button></div>`);
   $("#hnav").addEventListener("click", (e) => {
