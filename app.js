@@ -157,7 +157,7 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
     RAW.base = `https://raw.githubusercontent.com/${owner}/${repo}/HEAD/`;
     const used = new Set(WORK.flatMap((w) => [w.img, ...(w.steps || []).map((s) => s.img)]).filter(Boolean));
     const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const files = (await r.json()).tree.filter((f) => f.type === "blob" && (/^images\/.+\.(png|jpe?g|gif|webp)$/i.test(f.path) || /\.gif$/i.test(f.path)) && !used.has(f.path))
+    const files = (await r.json()).tree.filter((f) => f.type === "blob" && (/^images\/.+\.(png|jpe?g|gif|webp|svg)$/i.test(f.path) || /\.gif$/i.test(f.path)) && !used.has(f.path))
       .sort((a, b) => a.path.replace(/\.[^.]+$/, "").localeCompare(b.path.replace(/\.[^.]+$/, ""), undefined, { numeric: true }));
     let added = 0;
     for (const f of files) {
