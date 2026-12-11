@@ -1,0 +1,2 @@
+/* Site-wide polish: keep logo animations from making the page scroll sideways */
+html,body{overflow-x:clip}

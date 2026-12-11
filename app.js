@@ -159,13 +159,31 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
   const owner = host.split(".")[0];
   const first = location.pathname.split("/")[1];
   const repo = first && !first.includes(".") ? first : host;
+  // Get the repo's file list. GitHub's API allows 60 calls an hour per visitor, so:
+  // 1) reuse a list cached in this browser for an hour, 2) ask GitHub, 3) fall back to jsDelivr,
+  // 4) as a last resort use an older cached list. Any of these keeps the work images showing.
+  const KEY = `tree:${owner}/${repo}`, HOUR = 36e5;
+  const readCache = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
+  const getTree = async () => {
+    const c = readCache();
+    if (c && Date.now() - c.t < HOUR) return c.tree;
+    try {
+      const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`);
+      if (r.ok) { const tree = (await r.json()).tree; try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), tree })); } catch (e) {} return tree; }
+    } catch (e) {}
+    try {
+      const r = await fetch(`https://data.jsdelivr.com/v1/packages/gh/${owner}/${repo}@main?structure=flat`);
+      if (r.ok) return (await r.json()).files.map((f) => ({ path: f.name.replace(/^\//, ""), type: "blob" }));
+    } catch (e) {}
+    return c ? c.tree : null;
+  };
   try {
-    const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`);
-    if (!r.ok) return;
+    const tree = await getTree();
+    if (!tree) return;
     RAW.base = `https://raw.githubusercontent.com/${owner}/${repo}/HEAD/`;
     const used = new Set(WORK.flatMap((w) => [w.img, ...(w.steps || []).map((s) => s.img)]).filter(Boolean));
     const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const files = (await r.json()).tree.filter((f) => f.type === "blob" && (/^images\/.+\.(png|jpe?g|gif|webp|svg|mp4|webm|mov|m4v)$/i.test(f.path) || /\.gif$/i.test(f.path)) && !used.has(f.path))
+    const files = tree.filter((f) => f.type === "blob" && (/^images\/.+\.(png|jpe?g|gif|webp|svg|mp4|webm|mov|m4v)$/i.test(f.path) || /\.gif$/i.test(f.path)) && !used.has(f.path))
       .sort((a, b) => a.path.replace(/\.[^.]+$/, "").localeCompare(b.path.replace(/\.[^.]+$/, ""), undefined, { numeric: true }));
     let added = 0;
     for (const f of files) {
