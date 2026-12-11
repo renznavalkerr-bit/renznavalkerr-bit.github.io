@@ -1,0 +1,169 @@
+/* Shared code for index.html (home) and work.html. Your content lives in data.js. */
+const BRAND_GROUPS = [
+  { id: "SMM", label: "Sweet Mouthful Mixes", short: "SMM", color: "var(--smm)", tint: "#E8D6D4" },
+  { id: "FDS", label: "Freeze Dried Sweets", short: "FDS", color: "var(--fds)", tint: "#DCDEEA" },
+  { id: "Whitchurch", label: "Whitchurch Sweets", short: "Whitchurch", color: "var(--whit)", tint: "#D6DFE8" },
+];
+const TINTS = ["#D6DFE8", "#DCDEEA", "#E8D6D4", "#E9DDD8", "#D8DAE2"];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const RATIO = { email: "3/4", popup: "1/1", gif: "3/2", web: "16/10", banner: "12/5", story: "9/16", product: "1/1" };
+
+function prep() { WORK.forEach((w, i) => { w.n = i + 1; w.C = CATEGORIES.find((c) => c.id === w.cat); }); }
+prep();
+let cat = "all", sub = "All", brand = "all", shown = [], open = -1;
+
+function brandsOf(w) { return [...new Set([].concat(w.brand || []).map((b) => (b === "FDS Wholesale" ? "FDS" : b)).filter((b) => BRAND_GROUPS.some((g) => g.id === b)))]; }
+const group = (id) => BRAND_GROUPS.find((g) => g.id === id);
+const RAW = { base: "" };
+function src(p) { return encodeURI(p); }
+function imgTag(p, alt, extra = "") { return `<img src="${esc(src(p))}" alt="${esc(alt)}"${extra}${RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : ""}>`; }
+function firstImg(w) { return w.img || (w.steps || []).map((s) => s.img).find(Boolean) || ""; }
+function brandNames(w) { return [].concat(w.brand || []).map((b) => BRANDS[b] || "").filter(Boolean).join(" + "); }
+function metaLine(w) { return [w.C.label, w.sub && w.sub !== w.title ? w.sub : "", brandNames(w), w.year].filter(Boolean).join(" · "); }
+
+// Placeholders show only while a category has no real work, and never when a brand is picked.
+function pieces(catId, brandId, subName) {
+  const list = WORK.filter((w) => (catId === "all" || w.cat === catId) && (!subName || subName === "All" || w.sub === subName));
+  if (brandId !== "all") return list.filter((w) => firstImg(w) && brandsOf(w).includes(brandId));
+  const real = new Set(WORK.filter(firstImg).map((w) => w.cat));
+  const out = list.filter((w) => firstImg(w) || !real.has(w.cat));
+  return [...out.filter(firstImg), ...out.filter((w) => !firstImg(w))]; // real work first
+}
+
+/* ---------- Home: one card per category, linking to the work page ---------- */
+function renderCards() {
+  $("#catCards").innerHTML = CATEGORIES.map((c, i) => {
+    const list = pieces(c.id, "all");
+    const cover = list.map(firstImg).find(Boolean);
+    const real = WORK.some((w) => w.cat === c.id && firstImg(w));
+    const n = real ? list.length : 0;
+    return `<a class="card" href="work.html#${c.id}" style="--t:${TINTS[i % TINTS.length]}"><div class="cv${cover ? " has" : ""}">${cover ? imgTag(cover, c.label, ' loading="lazy"') : "Coming soon"}</div><b>${esc(c.label)}<small>${n ? n + " piece" + (n === 1 ? "" : "s") : ""}</small></b><span>${esc(c.blurb)}</span></a>`;
+  }).join("");
+}
+
+/* ---------- Work page: filters, grid and viewer ---------- */
+function opt(v, label, n, sel) { return `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(label)}${n == null ? "" : ` (${n})`}</option>`; }
+function renderNav() {
+  $("#brandSel").innerHTML = opt("all", "All brands", null, brand === "all") + BRAND_GROUPS.map((g) => opt(g.id, g.label, pieces("all", g.id).length, brand === g.id)).join("");
+  $("#brandWrap").style.setProperty("--c", group(brand) ? group(brand).color : "var(--ink)");
+  $("#catSel").innerHTML = opt("all", "Everything", pieces("all", brand).length, cat === "all") + CATEGORIES.map((c) => opt(c.id, c.label, pieces(c.id, brand).length, c.id === cat)).join("");
+  const C = CATEGORIES.find((c) => c.id === cat);
+  $("#subWrap").hidden = !(C && C.subs.length);
+  $("#subSel").innerHTML = C && C.subs.length ? ["All", ...C.subs].map((x) => opt(x, x === "All" ? "All " + C.label.toLowerCase() : x, null, x === sub)).join("") : "";
+}
+function render() {
+  renderNav();
+  const C = CATEGORIES.find((c) => c.id === cat);
+  $("#blurb").textContent = C ? C.blurb : "A mix of everything. Pick a brand or a type above to narrow it down.";
+  shown = pieces(cat, brand, sub);
+  $("#shownCount").textContent = `${shown.length} piece${shown.length === 1 ? "" : "s"}`;
+  if (!shown.length) {
+    const g = group(brand);
+    $("#grid").innerHTML = `<div class="empty">No ${esc(C ? C.label.toLowerCase() : "work")}${g ? " for " + esc(g.label) : ""} here yet. Try another brand or type.</div>`;
+    return;
+  }
+  $("#grid").innerHTML = shown.map((w, i) => {
+    const img = firstImg(w), bs = brandsOf(w), g = group(bs[0]);
+    const tint = g ? g.tint : TINTS[w.n % TINTS.length];
+    const media = img ? imgTag(img, w.title, ' loading="lazy"') : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Coming soon</div>`;
+    const tags = bs.length ? `<span class="tag" style="--c:${g.color}">${bs.map((b) => esc(group(b).short)).join(" + ")}</span>` : "";
+    const count = w.steps ? `<span class="count">${w.steps.length} email${w.steps.length === 1 ? "" : "s"}</span>` : "";
+    return `<button class="tile" data-i="${i}"><div class="img" style="--t:${tint}">${media}${tags}${count}</div><div class="cap"><h3>${esc(w.title)}</h3><div class="meta">${esc(metaLine(w))}</div></div></button>`;
+  }).join("");
+}
+function setCat(id, keepHash) {
+  if (id !== "all" && !CATEGORIES.some((c) => c.id === id)) id = "all";
+  cat = id; sub = "All"; render();
+  if (!keepHash) history.replaceState(null, "", id === "all" ? location.pathname : "#" + id);
+}
+function phBox(shape) { return `<div class="ph" style="aspect-ratio:${RATIO[shape]};width:min(${shape === "story" ? "340px" : shape === "email" || shape === "popup" || shape === "product" ? "460px" : "900px"},calc(100vw - 2 * var(--pad)))">Coming soon</div>`; }
+function view(i) {
+  open = (i + shown.length) % shown.length;
+  const w = shown[open];
+  $("#lbTitle").textContent = w.title;
+  $("#lbMeta").textContent = metaLine(w);
+  const body = $("#lbBody");
+  body.className = "lbbody" + (w.steps && w.steps.length > 1 ? " steps" : "");
+  let h = "";
+  if (w.steps) h = w.steps.map((s, k) => `<figure><figcaption>Email ${k + 1}: ${esc(s.label)}</figcaption>${s.img ? imgTag(s.img, `${w.title}, email ${k + 1}`) : phBox("email")}</figure>`).join("");
+  else h = `<figure>${w.img ? imgTag(w.img, w.title) : phBox(w.C.shape)}</figure>`;
+  body.innerHTML = h;
+  const old = document.querySelector(".lbnote"); if (old) old.remove();
+  if (w.note) body.insertAdjacentHTML("afterend", `<p class="lbnote">${esc(w.note)}</p>`);
+  body.scrollTop = 0; body.scrollLeft = 0;
+  $("#lb").hidden = false; document.body.style.overflow = "hidden"; $("#lbClose").focus();
+}
+function closeView() {
+  $("#lb").hidden = true; document.body.style.overflow = "";
+  const t = document.querySelector(`.tile[data-i="${open}"]`); if (t) t.focus({ preventScroll: true });
+  open = -1;
+}
+
+const isWork = !!$("#grid"), isHome = !!$("#catCards");
+if (isWork) {
+  $("#brandSel").addEventListener("change", (e) => { brand = e.target.value; render(); });
+  $("#catSel").addEventListener("change", (e) => setCat(e.target.value));
+  $("#subSel").addEventListener("change", (e) => { sub = e.target.value; render(); });
+  $("#grid").addEventListener("click", (e) => { const t = e.target.closest(".tile"); if (t) view(+t.dataset.i); });
+  $("#lbPrev").onclick = () => view(open - 1);
+  $("#lbNext").onclick = () => view(open + 1);
+  $("#lbClose").onclick = closeView;
+  document.addEventListener("keydown", (e) => {
+    if ($("#lb").hidden) return;
+    if (e.key === "Escape") closeView();
+    else if (e.key === "ArrowRight") view(open + 1);
+    else if (e.key === "ArrowLeft") view(open - 1);
+  });
+  const fromHash = () => { const h = location.hash.slice(1); setCat(CATEGORIES.some((c) => c.id === h) ? h : "all", true); };
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+}
+if (isHome) {
+  // Old links like index.html#gifs now live on the work page
+  if (CATEGORIES.some((c) => c.id === location.hash.slice(1))) location.replace("work.html" + location.hash);
+  renderCards();
+}
+
+if ($("#toolList")) $("#toolList").innerHTML = TOOLS.map((t) => `<a class="tl" href="${esc(t.link)}" target="_blank" rel="noopener"><div class="top"><b>${esc(t.title)}</b><em aria-hidden="true">↗</em></div><span>${esc(t.note)}</span><small>${esc(t.tech)}</small></a>`).join("");
+if ($("#apps")) $("#apps").innerHTML = APPS.map(([n, d]) => `<span><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=64" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">${esc(n)}</span>`).join("");
+if ($("#skills")) $("#skills").innerHTML = SKILLS.map((s) => `<span>${esc(s)}</span>`).join("");
+if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").textContent = EMAIL; }
+
+// Auto-add images from the repo (only on the live github.io site)
+(async function autoAdd() {
+  const host = location.hostname;
+  if (!host.endsWith(".github.io")) return;
+  const owner = host.split(".")[0];
+  const first = location.pathname.split("/")[1];
+  const repo = first && !first.includes(".") ? first : host;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`);
+    if (!r.ok) return;
+    RAW.base = `https://raw.githubusercontent.com/${owner}/${repo}/HEAD/`;
+    const used = new Set(WORK.flatMap((w) => [w.img, ...(w.steps || []).map((s) => s.img)]).filter(Boolean));
+    const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const files = (await r.json()).tree.filter((f) => f.type === "blob" && (/^images\/.+\.(png|jpe?g|gif|webp)$/i.test(f.path) || /\.gif$/i.test(f.path)) && !used.has(f.path))
+      .sort((a, b) => a.path.localeCompare(b.path));
+    let added = 0;
+    for (const f of files) {
+      const parts = f.path.split("/");
+      const name = parts.pop().replace(/\.[^.]+$/, "");
+      const folder = parts[0] === "images" && parts[1] && CATEGORIES.find((c) => c.id === parts[1].toLowerCase());
+      const C = folder || (/\.gif$/i.test(f.path) ? CATEGORIES.find((c) => c.id === "gifs") : null);
+      if (!C) continue;
+      const subName = folder ? C.subs.find((s) => parts.slice(2).some((p) => slug(p) === slug(s))) || "" : "";
+      const p = f.path.toLowerCase();
+      const brands = [];
+      if (/smm|sweet[-_ ]?mouthful/.test(p)) brands.push("SMM");
+      if (/fds|freeze[-_ ]?dried/.test(p)) brands.push("FDS");
+      if (/whitchurch/.test(p)) brands.push("Whitchurch");
+      let title = name.replace(/[-_ ]?ezgif\.com|[-_ ]?resize[-_ ]to[-_ ]kb[-_ ]converter|[-_ ](crop|optimi[sz]e|resize|gif[-_ ]maker|speed|cut|compressed|final|copy)\b/gi, " ").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().replace(/^./, (c) => c.toUpperCase());
+      if (!title) title = C.label.replace(/s$/, "");
+      const at = WORK.map((w) => w.cat).lastIndexOf(C.id);
+      WORK.splice(at + 1, 0, { cat: C.id, sub: subName, title, img: f.path, brand: brands.length > 1 ? brands : brands[0] || "", year: "", note: "" });
+      added++;
+    }
+    if (added) { prep(); if (isWork) render(); if (isHome) renderCards(); }
+  } catch (e) { /* offline or rate-limited: keep the manual list */ }
+})();

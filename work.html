@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="Renz Kerr portfolio: ecommerce and email marketing work for Sweet Mouthful Mixes, Freeze Dried Sweets and Whitchurch Sweets. Email campaigns, flows, pop-ups, GIFs, website updates, banners, Instagram stories, product designs and tools.">
+<meta name="description" content="Renz Kerr: ecommerce and email marketing for UK sweet brands. Campaigns, flows, pop-ups, homepages, banners, stories and product design.">
+<title>Work · Renz Kerr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="name" href="index.html"><i aria-hidden="true"></i>Renz Kerr</a>
+    <nav aria-label="Main">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="index.html#about">About</a>
+      <a class="mail" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="pagehead wrap">
+    <h1 class="sec-title">The work</h1>
+    <p>Emails, flows, pop-ups, GIFs, website takeovers, banners, stories and product design for Sweet Mouthful Mixes, Freeze Dried Sweets and Whitchurch Sweets.</p>
+  </section>
+  <section id="work">
+    <div class="worknav">
+      <div class="wrap">
+        <div class="filters">
+          <label class="sel" id="brandWrap"><span>Brand</span><i class="dot" aria-hidden="true"></i><select id="brandSel"></select></label>
+          <label class="sel"><span>Type</span><select id="catSel"></select></label>
+          <label class="sel" id="subWrap" hidden><span>Show</span><select id="subSel"></select></label>
+          <span class="shown" id="shownCount"></span>
+        </div>
+      </div>
+    </div>
+    <div class="work wrap">
+      <p class="blurb" id="blurb"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact block" id="contact">
+  <span class="sweet s1" aria-hidden="true"></span>
+  <div class="inner">
+    <h2>Got a shop that needs <span>more orders?</span></h2>
+    <a class="big" id="mailLink" href="mailto:renatonavalkerr@gmail.com">renatonavalkerr@gmail.com</a>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/renznavalkerr" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://www.behance.net/renzkerr" target="_blank" rel="noopener">Behance ↗</a>
+      <a href="https://github.com/renznavalkerr-bit" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="foot"><span>© 2026 Renz Kerr</span><span>San Fernando, Pampanga · working UK hours</span></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lbtop">
+    <div class="t"><b id="lbTitle"></b><small id="lbMeta"></small></div>
+    <button class="lbbtn" id="lbPrev" aria-label="Previous">←</button>
+    <button class="lbbtn" id="lbNext" aria-label="Next">→</button>
+    <button class="lbbtn" id="lbClose">Close</button>
+  </div>
+  <div class="lbbody" id="lbBody"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
