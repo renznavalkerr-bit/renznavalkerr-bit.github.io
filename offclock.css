@@ -34,6 +34,8 @@ html:has(body.oc),body.oc{overflow-x:clip}
 .listen a:first-child{background:var(--neon);border-color:var(--neon);color:#0A1424}
 .listen a:hover{transform:rotate(-2deg) scale(1.04);background:var(--gold);border-color:var(--gold);color:#0A1424}
 @keyframes blink{50%{opacity:.35}}
+body:not(.playing) .oc-hero .kicker{color:#8E9AAB}
+body:not(.playing) .oc-hero .kicker i{background:#5B6678;box-shadow:none;animation:none}
 
 /* the record */
 .deckwrap{position:relative;justify-self:center;width:min(100%,460px);aspect-ratio:1}

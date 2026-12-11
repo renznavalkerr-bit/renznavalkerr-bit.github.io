@@ -37,11 +37,13 @@ const COVERS = [
       const side = i % 2 ? "B" : "A";
       const label = `<div class="tape-label"><small>Side ${side} · Track ${String(i + 1).padStart(2, "0")}</small><b>${esc(c.title || "Cover Coming Soon")}</b><span>${esc(c.artist ? "orig. " + c.artist : c.link ? "Renz Kerr" : "Renz on vocals")}</span></div>`;
       let screen;
-      if (p) screen = `<button class="screen${p.tall ? " tall" : ""}${p.audio ? " audio" : ""}" data-src="${esc(p.src)}" aria-label="Play ${esc(c.title || "cover")}">${c.art || p.thumb ? `<img src="${esc(c.art || p.thumb)}" alt="" loading="lazy">` : ""}<i class="play" aria-hidden="true"></i><em>${p.via}</em></button>`;
+      if (p) screen = `<button class="screen${p.tall ? " tall" : ""}${p.audio ? " audio" : ""}" data-src="${esc(p.src)}" data-title="${esc(c.title || "a cover")}" aria-label="Play ${esc(c.title || "cover")}">${c.art || p.thumb ? `<img src="${esc(c.art || p.thumb)}" alt="" loading="lazy">` : ""}<i class="play" aria-hidden="true"></i><em>${p.via}</em></button>`;
       else if (c.link) screen = `<a class="screen" href="${esc(c.link)}" target="_blank" rel="noopener"><i class="play" aria-hidden="true"></i><em>Open ↗</em></a>`;
       else screen = `<div class="screen empty"><div class="reels" aria-hidden="true"><i></i><i></i></div><em>Recording…</em></div>`;
       return `<article class="tape" style="--tilt:${[-2, 1.5, -1, 2, -1.5, 1][i % 6]}deg">${screen}${label}</article>`;
     }).join("");
+    const np = $("#np");
+    if (np && !list.some((c) => c.link)) np.textContent = "Off air · tapes coming soon";
     grid.addEventListener("click", (e) => {
       const b = e.target.closest(".screen[data-src]");
       if (!b) return;
@@ -51,6 +53,8 @@ const COVERS = [
       f.className = "screen live" + (b.classList.contains("tall") ? " tall" : "") + (b.classList.contains("audio") ? " audio" : "");
       b.replaceWith(f);
       document.body.classList.add("playing");
+      const np = $("#np");
+      if (np) np.textContent = "Now playing · " + b.dataset.title;
     });
   }
 
