@@ -26,8 +26,13 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run();
 
   // Leaving: roll right, crash, then go
-  let leaving = false;
-  addEventListener("pageshow", (e) => { if (e.persisted) { leaving = false; document.body.classList.remove("crashing", "glitch"); document.querySelectorAll(".crash-screen").forEach((x) => x.remove()); } });
+  let leaving = false, timers = [], anims = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    leaving = false; timers.forEach(clearTimeout); timers = []; anims.forEach((a) => a.cancel()); anims = [];
+    document.body.classList.remove("crashing", "glitch"); document.querySelectorAll(".crash-screen").forEach((x) => x.remove());
+  });
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[href]");
     if (!a || leaving || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === "_blank" || a.hasAttribute("download")) return;
@@ -39,24 +44,24 @@
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !ball.animate) return go();
     const bar = document.querySelector(".bar"); if (bar) bar.classList.remove("open");
     const r = ball.getBoundingClientRect();
-    ball.animate([
+    anims.push(ball.animate([
       { transform: "translateX(0) rotate(0deg)" },
       { transform: "translateX(-10px) rotate(-30deg)", offset: 0.12, easing: "ease-in" },
       { transform: `translateX(${innerWidth - r.left + 60}px) rotate(${Math.round((innerWidth - r.left) / 1.2)}deg)` }
-    ], { duration: 650, fill: "forwards" });
-    setTimeout(() => document.body.classList.add("crashing"), 380);
-    setTimeout(() => document.body.classList.add("glitch"), 520);
-    setTimeout(() => {
-      document.querySelectorAll("main, .oc-foot").forEach((el, i) => el.animate(
+    ], { duration: 650, fill: "forwards" }));
+    later(() => document.body.classList.add("crashing"), 380);
+    later(() => document.body.classList.add("glitch"), 520);
+    later(() => {
+      document.querySelectorAll("main, .oc-foot").forEach((el, i) => anims.push(el.animate(
         [{ transform: "none" }, { transform: `translateY(${innerHeight * 1.2}px) rotate(${i ? -6 : 7}deg)` }],
-        { duration: 650, easing: "cubic-bezier(.5,0,.9,.6)", fill: "forwards" }));
+        { duration: 650, easing: "cubic-bezier(.5,0,.9,.6)", fill: "forwards" })));
     }, 640);
-    setTimeout(() => {
+    later(() => {
       const s = document.createElement("div");
       s.className = "crash-screen"; s.setAttribute("role", "status");
       s.innerHTML = "<b>Off the Clock<br>crashed</b><span>Clocking back in…</span>";
       document.body.appendChild(s); requestAnimationFrame(() => s.classList.add("on"));
     }, 1050);
-    setTimeout(go, 3300);
+    later(go, 3300);
   });
 })();

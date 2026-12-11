@@ -1,5 +1,8 @@
 /* Site-wide polish: keep logo animations from making the page scroll sideways */
 html,body{overflow-x:clip}
+/* Menu links glide to their section; the page keeps its width when the viewer locks scrolling */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{scrollbar-gutter:stable}
 
 /* Download CV link in contact */
 .links .cv{background:var(--paper);color:var(--ink);box-shadow:none}
@@ -54,3 +57,6 @@ html,body{overflow-x:clip}
 @keyframes ocpress{0%,12%{fill:#F4F0E8}6%,100%{fill:#D6B970}}
 @media (prefers-reduced-motion:reduce){.offclock .oc-ic .vinyl,.offclock .oc-ic .pad,.offclock .oc-ic .pad circle{animation:none}}
 @media (max-width:600px){.offclock .oc-ic .pad{width:46px;height:32px}.offclock .oc-ic .cup{width:30px;height:42px}.offclock .oc-ic{gap:6px}.offclock .oc-ic .vinyl{width:44px;height:44px}.offclock .oc-ic .vinyl b{font-size:8px}}
+
+/* Work page: hold room for the grid while the work loads, so the footer doesn't flash up and jump down */
+#grid:empty{min-height:90vh}

@@ -4,7 +4,7 @@
   const root = document.documentElement;
   root.classList.add("motion");
   const groups = [".sec-h", ".pagehead > *", ".card", ".q", ".tl", ".about .inner > div:not(.about-apps)", ".xp > div",
-    ".about-apps .mini", ".apps span", ".skills span", ".contact h2", ".contact .big", ".links", ".enq"];
+    ".about-apps .mini", ".apps span", ".skills span", ".contact h2", ".links", ".enq"];
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
