@@ -57,6 +57,6 @@
       s.innerHTML = "<b>Off the Clock<br>crashed</b><span>Clocking back in…</span>";
       document.body.appendChild(s); requestAnimationFrame(() => s.classList.add("on"));
     }, 1050);
-    setTimeout(go, 1750);
+    setTimeout(go, 3300);
   });
 })();
