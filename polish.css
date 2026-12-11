@@ -37,3 +37,20 @@ html,body{overflow-x:clip}
 .grid.hscroll{columns:auto;display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:6px 2px 18px;scrollbar-width:thin}
 .grid.hscroll .tile{flex:0 0 clamp(220px,21vw,290px);margin:0;scroll-snap-align:start}
 @media (max-width:600px){.grid.hscroll{gap:12px}.grid.hscroll .tile{flex-basis:62vw}.hnav{display:none}}
+
+/* Home, Off the Clock strip: spinning RK vinyl, controller in play, iced latte */
+.offclock .oc-ic{flex:none;display:flex;align-items:center;gap:clamp(8px,1.2vw,14px)}
+.offclock .oc-ic .vinyl{position:relative;background:radial-gradient(circle,#0A1424 0 4%,var(--gold,#D6B970) 4.5% 33%,#111 34% 36%,transparent 37%),repeating-radial-gradient(circle,#141414 0 1.5px,#262626 1.5px 3px);box-shadow:0 0 0 2px #F4F0E8,0 0 0 5px rgba(214,185,112,.35);animation:ocspin 4s linear infinite;animation-play-state:running}
+.offclock .oc-ic .vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 10%,rgba(255,255,255,.16) 14%,transparent 20% 60%,rgba(255,255,255,.1) 64%,transparent 70%)}
+.offclock .oc-ic .vinyl b{position:absolute;inset:0;display:grid;place-items:center;font:400 9px/1 "Sedgwick Ave Display",cursive;color:#0A1424;letter-spacing:.02em;padding-top:1px}
+.offclock:hover .oc-ic .vinyl{animation-duration:1.2s}
+.offclock .oc-ic svg{display:block;flex:none}
+.offclock .oc-ic .pad{rotate:-8deg;animation:ocplay 2.4s ease-in-out infinite;transform-origin:50% 60%}
+.offclock .oc-ic .pad circle[class^="b"]{animation:ocpress 2.4s steps(1) infinite}
+.offclock .oc-ic .pad .b2{animation-delay:.3s}.offclock .oc-ic .pad .b3{animation-delay:.9s}.offclock .oc-ic .pad .b4{animation-delay:1.5s}
+.offclock .oc-ic .cup{rotate:6deg;transition:transform .3s}
+.offclock:hover .oc-ic .cup{transform:translateY(-3px) rotate(-6deg)}
+@keyframes ocplay{0%,100%{transform:none}8%{transform:translate(-1px,1px) rotate(-4deg)}14%{transform:translate(1px,-1px) rotate(3deg)}20%{transform:translate(-1px,0) rotate(-3deg)}26%{transform:none}50%{transform:translateY(-1px) rotate(2deg)}58%{transform:translate(1px,1px) rotate(-2deg)}64%{transform:translate(-1px,-1px) rotate(4deg)}70%{transform:translate(1px,0) rotate(-3deg)}76%{transform:none}}
+@keyframes ocpress{0%,12%{fill:#F4F0E8}6%,100%{fill:#D6B970}}
+@media (prefers-reduced-motion:reduce){.offclock .oc-ic .vinyl,.offclock .oc-ic .pad,.offclock .oc-ic .pad circle{animation:none}}
+@media (max-width:600px){.offclock .oc-ic .pad{width:46px;height:32px}.offclock .oc-ic .cup{width:30px;height:42px}.offclock .oc-ic{gap:6px}.offclock .oc-ic .vinyl{width:44px;height:44px}.offclock .oc-ic .vinyl b{font-size:8px}}
