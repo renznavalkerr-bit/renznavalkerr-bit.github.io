@@ -25,6 +25,8 @@ function imgTag(p, alt, extra = "", full = false) {
   }
   return `<img src="${esc(src(p))}" alt="${esc(alt)}"${extra}${RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : ""}>`;
 }
+// Titles show with each word capitalised: "Best sellers" -> "Best Sellers"
+const titleCase = (t) => String(t || "").replace(/(^|[\s(\/-])([a-z])/g, (m, p, c) => p + c.toUpperCase());
 function firstImg(w) { return w.img || (w.steps || []).map((s) => s.img).find(Boolean) || ""; }
 function brandNames(w) { return [].concat(w.brand || []).map((b) => BRANDS[b] || "").filter(Boolean).join(" + "); }
 function metaLine(w) { return [w.C.label, w.sub && w.sub !== w.title ? w.sub : "", brandNames(w), w.year].filter(Boolean).join(" · "); }
@@ -74,7 +76,7 @@ function render() {
     const media = img ? imgTag(img, w.title, ' loading="lazy"') : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Coming soon</div>`;
     const tags = bs.length ? `<span class="tag" style="--c:${g.color}">${bs.map((b) => esc(group(b).short)).join(" + ")}</span>` : "";
     const count = w.steps ? `<span class="count">${w.steps.length} email${w.steps.length === 1 ? "" : "s"}</span>` : "";
-    return `<button class="tile" data-i="${i}"><div class="img" style="--t:${tint}">${media}${tags}${count}</div><div class="cap">${graphicOnly(w) ? "" : `<h3>${esc(w.title)}</h3>`}<div class="meta">${esc(metaLine(w))}</div></div></button>`;
+    return `<button class="tile" data-i="${i}"><div class="img" style="--t:${tint}">${media}${tags}${count}</div><div class="cap">${graphicOnly(w) ? "" : `<h3>${esc(titleCase(w.title))}</h3>`}<div class="meta">${esc(metaLine(w))}</div></div></button>`;
   }).join("");
 }
 function setCat(id, keepHash) {
@@ -88,7 +90,7 @@ function phBox(shape) { return `<div class="ph" style="aspect-ratio:${RATIO[shap
 function view(i) {
   open = (i + shown.length) % shown.length;
   const w = shown[open];
-  $("#lbTitle").textContent = graphicOnly(w) ? (w.sub ? `${w.sub} email` : "Email") : w.title;
+  $("#lbTitle").textContent = graphicOnly(w) ? (w.sub ? `${w.sub} email` : "Email") : titleCase(w.title);
   $("#lbMeta").textContent = metaLine(w);
   const body = $("#lbBody");
   body.className = "lbbody" + (w.steps && w.steps.length > 1 ? " steps" : "");
