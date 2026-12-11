@@ -18,13 +18,21 @@ const group = (id) => BRAND_GROUPS.find((g) => g.id === id);
 const RAW = { base: "" };
 function src(p) { return encodeURI(p); }
 const isVid = (p) => /\.(mp4|webm|mov|m4v)$/i.test(p || "");
-function imgTag(p, alt, extra = "", full = false) {
+function imgTag(p, alt, extra = "", full = false, shape = "") {
+  // In the grid, hold a space the rough shape of the piece until it loads, so nothing jumps about
+  const box = shape && RATIO[shape] ? ` style="aspect-ratio:auto ${RATIO[shape]}"` : "";
   if (isVid(p)) { // videos: silent loop in the grid, sound and controls in the viewer
     const fb = RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : "";
-    return `<video src="${esc(src(p))}" aria-label="${esc(alt)}" playsinline loop ${full ? "controls autoplay" : 'muted autoplay preload="metadata"'}${fb}></video>`;
+    return `<video src="${esc(src(p))}" aria-label="${esc(alt)}" playsinline loop ${full ? "controls autoplay" : 'muted autoplay preload="metadata"'}${box}${fb}></video>`;
   }
-  return `<img src="${esc(src(p))}" alt="${esc(alt)}"${extra}${RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : ""}>`;
+  return `<img src="${esc(src(p))}" alt="${esc(alt)}" decoding="async"${extra}${box}${RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : ""}>`;
 }
+// Grid videos only play while they're on screen, which keeps scrolling smooth
+const vidIO = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
+  const v = e.target;
+  if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+}), { rootMargin: "200px 0px" }) : null;
+function watchVids(root) { if (vidIO && root) root.querySelectorAll("video").forEach((v) => vidIO.observe(v)); }
 // Titles show with each word capitalised: "Best sellers" -> "Best Sellers"
 const titleCase = (t) => String(t || "").replace(/(^|[\s(\/-])([a-z])/g, (m, p, c) => p + c.toUpperCase());
 function firstImg(w) { return w.img || (w.steps || []).map((s) => s.img).find(Boolean) || ""; }
@@ -47,6 +55,7 @@ function renderCards() {
     const cover = list.map(firstImg).find(Boolean);
     return `<a class="card" href="work.html#${c.id}" style="--t:${TINTS[i % TINTS.length]}"><div class="cv${cover ? " has" : ""}">${cover ? imgTag(cover, c.label, ' loading="lazy"') : "Coming soon"}</div><b>${esc(c.label)}</b><span>${esc(c.blurb)}</span></a>`;
   }).join("");
+  watchVids($("#catCards"));
 }
 
 /* ---------- Work page: filters, grid and viewer ---------- */
@@ -80,10 +89,11 @@ function render() {
   $("#grid").innerHTML = shown.map((w, i) => {
     const img = firstImg(w), bs = brandsOf(w), g = group(bs[0]);
     const tint = g ? g.tint : TINTS[w.n % TINTS.length];
-    const media = img ? imgTag(img, w.title, ' loading="lazy"') : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Coming soon</div>`;
+    const media = img ? imgTag(img, w.title, ' loading="lazy"', false, cat === "emails" ? "" : w.C.shape) : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Coming soon</div>`;
     const count = w.steps ? `<span class="count">${w.steps.length} email${w.steps.length === 1 ? "" : "s"}</span>` : "";
     return `<button class="tile" data-i="${i}"><div class="img" style="--t:${tint}">${media}${count}</div><div class="cap">${graphicOnly(w) ? "" : `<h3>${esc(titleCase(w.title))}</h3>`}<div class="meta">${esc(metaLine(w))}</div></div></button>`;
   }).join("");
+  watchVids($("#grid"));
 }
 function setCat(id, keepHash) {
   if (id !== "all" && !CATEGORIES.some((c) => c.id === id)) id = "all";
@@ -108,7 +118,9 @@ function view(i) {
   if (w.note) body.insertAdjacentHTML("afterend", `<p class="lbnote">${esc(w.note)}</p>`);
   body.scrollTop = 0; body.scrollLeft = 0;
   zoom(false); $("#lbZoom").hidden = !body.querySelector("img");
-  $("#lb").hidden = false; document.body.style.overflow = "hidden"; $("#lbClose").focus();
+  const wasOpen = !$("#lb").hidden;
+  $("#lb").hidden = false; document.body.style.overflow = "hidden";
+  if (!wasOpen) $("#lbClose").focus();
 }
 function zoom(on) {
   const body = $("#lbBody"), z = on === undefined ? !body.classList.contains("zoom") : on;
@@ -147,6 +159,14 @@ if (isWork) {
   document.addEventListener("keydown", (e) => {
     if ($("#lb").hidden) return;
     if (e.key === "Escape") closeView();
+    else if (e.key === "Tab") { // keep Tab inside the viewer
+      const f = [...$("#lb").querySelectorAll("button:not([hidden]), video[controls]")].filter((x) => x.offsetParent);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!$("#lb").contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
     else if (e.key === "ArrowRight") view(open + 1);
     else if (e.key === "ArrowLeft") view(open - 1);
   });
@@ -182,7 +202,7 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
 // Auto-add images from the repo (only on the live github.io site)
 (async function autoAdd() {
   const host = location.hostname;
-  if (!host.endsWith(".github.io")) return;
+  if (!host.endsWith(".github.io") || (!isWork && !isHome)) return;
   const owner = host.split(".")[0];
   const first = location.pathname.split("/")[1];
   const repo = first && !first.includes(".") ? first : host;
