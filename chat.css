@@ -1,6 +1,6 @@
 .chat{position:fixed;right:clamp(14px,2vw,26px);bottom:clamp(14px,2vw,26px);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
-.chat-btn{position:relative;width:60px;height:60px;border-radius:50%;background:var(--ink);color:var(--brass-lt,#D6B970);display:grid;place-items:center;box-shadow:0 8px 24px rgba(15,30,51,.3);transition:transform .2s,background .2s}
-.chat-btn:hover{transform:translateY(-2px) scale(1.04);background:var(--maroon)}
+.chat-btn{position:relative;width:60px;height:60px;border-radius:50%;background:var(--parch,#D8CEBE);color:var(--midnight,#0F1E33);display:grid;place-items:center;box-shadow:0 8px 24px rgba(15,30,51,.3);transition:transform .2s,background .2s}
+.chat-btn:hover{transform:translateY(-2px) scale(1.04);background:#CDBFA8}
 .chat-dot{position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;background:#9AA3B2;border:3px solid var(--cream,#F4F0E8)}
 .chat.on .chat-dot{background:#3DBE6B}
 .chat.on:not(.open) .chat-dot{animation:chatping 2.2s ease-out infinite}
