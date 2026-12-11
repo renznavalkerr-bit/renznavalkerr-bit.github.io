@@ -81,9 +81,8 @@ function render() {
     const img = firstImg(w), bs = brandsOf(w), g = group(bs[0]);
     const tint = g ? g.tint : TINTS[w.n % TINTS.length];
     const media = img ? imgTag(img, w.title, ' loading="lazy"') : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Coming soon</div>`;
-    const tags = bs.length ? `<span class="tag" style="--c:${g.color}">${bs.map((b) => esc(group(b).short)).join(" + ")}</span>` : "";
     const count = w.steps ? `<span class="count">${w.steps.length} email${w.steps.length === 1 ? "" : "s"}</span>` : "";
-    return `<button class="tile" data-i="${i}"><div class="img" style="--t:${tint}">${media}${tags}${count}</div><div class="cap">${graphicOnly(w) ? "" : `<h3>${esc(titleCase(w.title))}</h3>`}<div class="meta">${esc(metaLine(w))}</div></div></button>`;
+    return `<button class="tile" data-i="${i}"><div class="img" style="--t:${tint}">${media}${count}</div><div class="cap">${graphicOnly(w) ? "" : `<h3>${esc(titleCase(w.title))}</h3>`}<div class="meta">${esc(metaLine(w))}</div></div></button>`;
   }).join("");
 }
 function setCat(id, keepHash) {
