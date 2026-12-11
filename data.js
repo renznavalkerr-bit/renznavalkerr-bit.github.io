@@ -105,13 +105,14 @@ const APPS = [
   ["Canva", "canva.com"], ["Photoshop", "adobe.com"], ["Meta Business Suite", "meta.com"], ["TikTok Shop", "tiktok.com"],
   ["Etsy", "etsy.com"], ["Faire", "faire.com"], ["Recharge", "rechargepayments.com"], ["ShipStation", "shipstation.com"],
   ["Airtable", "airtable.com"], ["Trello", "trello.com"], ["Google Workspace", "workspace.google.com"], ["Python", "python.org"],
+  ["Claude", "claude.ai"], ["ChatGPT", "chatgpt.com"],
 ];
 const SKILLS = ["Flows & segmentation", "Pop-ups & forms", "A/B testing", "Liquid & theme edits", "HTML & CSS"];
 
 // Kind words: copied word for word from my LinkedIn recommendations.
 const LINKEDIN_RECS = "https://www.linkedin.com/in/renznavalkerr/details/recommendations/";
 const TESTIMONIALS = [
-  { name: "Katrina Haldane", role: "Former CEO, Sweet Mouthful Mixes & Freeze Dried Sweets", note: "Managed Renz directly · September 2026",
+  { name: "Katrina Haldane", photo: "images/people/katrina.svg", role: "Former CEO, Sweet Mouthful Mixes & Freeze Dried Sweets", note: "Managed Renz directly · September 2026",
     quote: [
       "I had the pleasure of working with Renz across both Sweet Mouthful Mixes and Freeze Dried Sweets, and I genuinely cannot recommend him highly enough.",
       "He was an absolutely invaluable part of the businesses and someone we could always rely on. Deadlines were consistently met, tasks were completed to a high standard, and he was the kind of person who would often identify important work that needed doing and take care of it before we even had to ask.",
@@ -120,7 +121,7 @@ const TESTIMONIALS = [
       "Anyone looking for someone who can be trusted to take ownership, meet deadlines and genuinely care about the work they are doing would be very lucky to have him on their team.",
       "I would happily work with Renz again in the future and would recommend him without hesitation.",
     ] },
-  { name: "Oliwia Andrzejewska", role: "Brand Growth Strategist & Content Director", note: "Worked with Renz at Sweet Mouthful Mixes & Freeze Dried Sweets · September 2026",
+  { name: "Oliwia Andrzejewska", photo: "images/people/oliwia.svg", role: "Brand Growth Strategist & Content Director", note: "Worked with Renz at Sweet Mouthful Mixes & Freeze Dried Sweets · September 2026",
     quote: [
       "I worked with Renz across Sweet Mouthful Mixes and Freeze Dried Sweets and always found him really reliable, thoughtful and easy to work with. He has a strong understanding of ecommerce and email marketing, brings good judgement to campaigns and works well across different areas of the business. He’s someone who adds real value to a team and would be a great asset in any ecommerce or marketing role.",
     ] },

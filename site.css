@@ -193,4 +193,5 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .q figcaption i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;flex:none;background:var(--c)}
 .q figcaption b{display:block;font-weight:600}
 .q figcaption small{display:block;font-size:14px;color:var(--ink2);line-height:1.35}
+.q figcaption .av{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #fff}
 @media (max-width:900px){.qgrid{grid-template-columns:1fr}}

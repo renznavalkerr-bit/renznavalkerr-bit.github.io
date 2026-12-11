@@ -133,7 +133,7 @@ if ($("#quotes") && typeof TESTIMONIALS !== "undefined") {
   $("#quotes").innerHTML = TESTIMONIALS.map((t, i) => {
     const [lead, ...rest] = t.quote, [tint, col] = QC[i % QC.length];
     const ini = t.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("");
-    return `<figure class="q" style="--t:${tint};--c:${col}"><blockquote><p class="lead">${esc(lead)}</p>${rest.map((p) => `<p>${esc(p)}</p>`).join("")}</blockquote><figcaption><i aria-hidden="true">${esc(ini)}</i><span><b>${esc(t.name)}</b><small>${esc(t.role)}</small><small>${esc(t.note || "")}</small></span></figcaption></figure>`;
+    return `<figure class="q" style="--t:${tint};--c:${col}"><blockquote><p class="lead">${esc(lead)}</p>${rest.map((p) => `<p>${esc(p)}</p>`).join("")}</blockquote><figcaption>${t.photo ? `<img class="av" src="${esc(t.photo)}" alt="" width="56" height="56" loading="lazy">` : `<i aria-hidden="true">${esc(ini)}</i>`}<span><b>${esc(t.name)}</b><small>${esc(t.role)}</small><small>${esc(t.note || "")}</small></span></figcaption></figure>`;
   }).join("");
   if (typeof LINKEDIN_RECS !== "undefined" && $("#recsLink")) $("#recsLink").href = LINKEDIN_RECS;
 }
