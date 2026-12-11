@@ -1,8 +1,6 @@
 /* Site-wide polish: keep logo animations from making the page scroll sideways */
 html,body{overflow-x:clip}
 
-/* Download CV buttons */
-.cv-btn{display:inline-flex;align-items:center;gap:8px;margin-top:26px;background:var(--cream);color:var(--ink);text-decoration:none;font-weight:600;font-size:17px;padding:11px 22px;border-radius:99px;transition:transform .2s,background .2s}
-.cv-btn:hover{transform:rotate(-1.5deg) scale(1.03);background:#E7BFB4}
+/* Download CV link in contact */
 .links .cv{background:var(--paper);color:var(--ink);box-shadow:none}
 .links .cv:hover{background:#E7BFB4;box-shadow:none}
