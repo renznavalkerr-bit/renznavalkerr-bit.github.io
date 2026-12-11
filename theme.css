@@ -1,0 +1,47 @@
+/* Palette: Midnight Cobalt & Parchment. Swap this one file to change the colours. */
+:root{
+  --ink:#0F1E33; --ink2:#3A4F68; --mute:#7B8494; --cream:#F4F0E8; --line:#D8CEBE; --paper:#FBF9F5;
+  --midnight:#0F1E33; --maroon:#2E4A67; --slate:#2E4A67; --lavender:#B8943B; --rose:#D8CEBE;
+  --brass:#B8943B; --brass-lt:#D6B970; --parch:#D8CEBE;
+}
+.bar{background:rgba(244,240,232,.92)}
+.bar .name i{background:conic-gradient(var(--midnight) 0 33%,var(--maroon) 0 66%,var(--brass) 0)}
+.hero h1 span{color:var(--brass-lt)}
+.hero p{color:#C3CCD8}
+.stats div:nth-child(1){background:var(--cream)}
+.stats div:nth-child(2){background:var(--parch)}
+.stats div:nth-child(3){background:var(--brass)}
+.stats div:nth-child(4){background:var(--maroon);color:#F4F0E8}
+.hero .s1{background:var(--maroon)}
+.hero .s2{background:var(--brass)}
+.hero .s3{background:var(--parch)}
+.tools .sec-h{color:#F4F0E8}
+.tools .sec-h p{color:#D3DAE3}
+.about{background:var(--parch)}
+.about .skills span{background:var(--paper)}
+.contact{background:var(--midnight)}
+.contact .s1{background:var(--brass)}
+.contact h2 span{color:var(--brass-lt)}
+.contact .big:hover{background:var(--brass-lt)}
+.foot{color:#AEB8C6}
+.more:hover,.bar nav .mail:hover,.enq-btns button:hover{background:var(--maroon)}
+.q{--t:#ECE5D8!important}
+.card{--t:#E8E1D3!important}
+.card:nth-child(4n+2),.card:nth-child(4n+4){--t:#DDE2E9!important}
+
+/* motion (only when motion.js is running) */
+.motion .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.motion .rv.in{opacity:1;transform:none}
+.motion .card.rv.in:hover{transform:translateY(-4px) rotate(-.6deg);transition-delay:0ms}
+.motion .card.rv.in:nth-child(even):hover{transform:translateY(-4px) rotate(.6deg)}
+.motion .tl.rv.in:hover{transform:translateY(-4px) rotate(-.4deg);transition-delay:0ms}
+.motion .hero .avail,.motion .hero h1,.motion .hero p,.motion .hero .stats > div{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.motion .hero h1{animation-delay:.08s}
+.motion .hero p{animation-delay:.18s}
+.motion .hero .stats > div:nth-child(1){animation-delay:.28s}
+.motion .hero .stats > div:nth-child(2){animation-delay:.34s}
+.motion .hero .stats > div:nth-child(3){animation-delay:.40s}
+.motion .hero .stats > div:nth-child(4){animation-delay:.46s}
+.motion .sweet{animation:pop 1.1s cubic-bezier(.2,.8,.2,1) both .2s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
