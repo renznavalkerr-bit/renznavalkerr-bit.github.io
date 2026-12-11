@@ -54,3 +54,13 @@
   };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run();
 })();
+
+/* Mobile menu toggle */
+(() => {
+  const bar = document.querySelector(".bar"), btn = document.querySelector(".menu-btn");
+  if (!bar || !btn) return;
+  const set = (open) => { bar.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); };
+  btn.addEventListener("click", () => set(!bar.classList.contains("open")));
+  document.querySelectorAll(".mnav a").forEach((a) => a.addEventListener("click", () => set(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+})();
