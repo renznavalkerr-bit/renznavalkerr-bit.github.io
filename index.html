@@ -256,6 +256,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
       year (e.g. "2025") and note (one line shown when it's opened).
    A piece with no img shows a grey placeholder, so fill them in any order.
    Copy a line to add more pieces; delete a line to remove one.
+
+   EASIER: AUTO-ADD (works on the live GitHub Pages site)
+   - Any .gif you upload (anywhere in the repo) shows up in GIFs by itself.
+   - Upload into a category folder and it lands in that category:
+       images/emails/  images/flows/  images/popups/  images/gifs/  images/web/
+       images/banners/  images/stories/  images/products/
+     Optional sub-folder for the filter, e.g. images/emails/black-friday/
+   - The file name becomes the title: "bf-early-access.png" -> "Bf early access".
+   - Once a category has real work, its grey placeholders are hidden.
    ===================================================================== */
 const EMAIL = "renatonavalkerr@gmail.com";
 
@@ -342,21 +351,24 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const RATIO = { email: "3/4", popup: "1/1", gif: "3/2", web: "16/10", banner: "12/5", story: "9/16", product: "1/1" };
 const pad = (n) => String(n).padStart(2, "0");
 
-WORK.forEach((w, i) => { w.n = i + 1; w.C = CATEGORIES.find((c) => c.id === w.cat); });
+function prep() { WORK.forEach((w, i) => { w.n = i + 1; w.C = CATEGORIES.find((c) => c.id === w.cat); }); }
+prep();
 let cat = "all", sub = "All", shown = [], open = -1;
 
 function firstImg(w) { return w.img || (w.steps || []).map((s) => s.img).find(Boolean) || ""; }
 function metaLine(w) { return [w.C.label, w.sub && w.sub !== w.title ? w.sub : "", BRANDS[w.brand] || "", w.year].filter(Boolean).join(" · "); }
 
+function visible(id) { const list = WORK.filter((w) => w.cat === id); return list.some(firstImg) ? list.filter(firstImg) : list; }
 function renderCats() {
-  const all = `<button class="cat" data-cat="all" aria-pressed="${cat === "all"}"><span>All</span><sup>${WORK.length}</sup></button>`;
-  $("#cats").innerHTML = all + CATEGORIES.map((c) => `<button class="cat" data-cat="${c.id}" aria-pressed="${c.id === cat}"><span>${esc(c.label)}</span><sup>${WORK.filter((w) => w.cat === c.id).length}</sup></button>`).join("");
+  const all = `<button class="cat" data-cat="all" aria-pressed="${cat === "all"}"><span>All</span><sup>${CATEGORIES.reduce((n, c) => n + visible(c.id).length, 0)}</sup></button>`;
+  $("#cats").innerHTML = all + CATEGORIES.map((c) => `<button class="cat" data-cat="${c.id}" aria-pressed="${c.id === cat}"><span>${esc(c.label)}</span><sup>${visible(c.id).length}</sup></button>`).join("");
 }
 function render() {
   const C = CATEGORIES.find((c) => c.id === cat);
   $("#blurb").textContent = C ? C.blurb : "A mix of everything. Pick a category above to narrow it down.";
   $("#subs").innerHTML = C && C.subs.length ? ["All", ...C.subs].map((s) => `<button class="sub" data-sub="${esc(s)}" aria-pressed="${s === sub}">${esc(s)}</button>`).join("") : "";
-  shown = WORK.filter((w) => (cat === "all" || w.cat === cat) && (sub === "All" || w.sub === sub));
+  const real = new Set(WORK.filter((w) => firstImg(w)).map((w) => w.cat));
+  shown = WORK.filter((w) => (cat === "all" || w.cat === cat) && (sub === "All" || w.sub === sub) && (firstImg(w) || !real.has(w.cat)));
   $("#grid").innerHTML = shown.map((w, i) => {
     const img = firstImg(w);
     const media = img ? `<img src="${esc(img)}" alt="${esc(w.title)}" loading="lazy">` : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Image coming soon</div>`;
@@ -416,6 +428,36 @@ function fromHash() {
 }
 window.addEventListener("hashchange", fromHash);
 renderCats(); render(); fromHash();
+
+// Auto-add images from the repo's images folder (only on the live github.io site)
+(async function autoAdd() {
+  const host = location.hostname;
+  if (!host.endsWith(".github.io")) return;
+  const owner = host.split(".")[0];
+  const repo = location.pathname.split("/")[1] && !location.pathname.split("/")[1].includes(".") ? location.pathname.split("/")[1] : host;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`);
+    if (!r.ok) return;
+    const used = new Set(WORK.flatMap((w) => [w.img, ...(w.steps || []).map((s) => s.img)]).filter(Boolean));
+    const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const files = (await r.json()).tree.filter((f) => f.type === "blob" && (/^images\/.+\.(png|jpe?g|gif|webp)$/i.test(f.path) || /\.gif$/i.test(f.path)) && !used.has(f.path))
+      .sort((a, b) => a.path.localeCompare(b.path));
+    let added = 0;
+    for (const f of files) {
+      const parts = f.path.split("/");
+      const name = parts.pop().replace(/\.[^.]+$/, "");
+      const folder = parts[0] === "images" && parts[1] && CATEGORIES.find((c) => c.id === parts[1].toLowerCase());
+      let C = folder || (/\.gif$/i.test(f.path) ? CATEGORIES.find((c) => c.id === "gifs") : null);
+      if (!C) continue;
+      const subName = folder && parts[2] ? C.subs.find((s) => slug(s) === slug(parts[2])) || "" : "";
+      const title = name.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().replace(/^./, (c) => c.toUpperCase());
+      const at = WORK.map((w) => w.cat).lastIndexOf(C.id);
+      WORK.splice(at + 1, 0, { cat: C.id, sub: subName, title, img: f.path, brand: "", year: "", note: "" });
+      added++;
+    }
+    if (added) { prep(); renderCats(); render(); }
+  } catch (e) { /* offline or rate-limited: keep the manual list */ }
+})();
 </script>
 </body>
 </html>
