@@ -158,10 +158,11 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
     const used = new Set(WORK.flatMap((w) => [w.img, ...(w.steps || []).map((s) => s.img)]).filter(Boolean));
     const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const files = (await r.json()).tree.filter((f) => f.type === "blob" && (/^images\/.+\.(png|jpe?g|gif|webp)$/i.test(f.path) || /\.gif$/i.test(f.path)) && !used.has(f.path))
-      .sort((a, b) => a.path.localeCompare(b.path));
+      .sort((a, b) => a.path.replace(/\.[^.]+$/, "").localeCompare(b.path.replace(/\.[^.]+$/, ""), undefined, { numeric: true }));
     let added = 0;
     for (const f of files) {
       const parts = f.path.split("/");
+      while (parts[0] === "images" && parts[1] === "images") parts.shift(); // tolerate images/images/... uploads
       const name = parts.pop().replace(/\.[^.]+$/, "");
       const folder = parts[0] === "images" && parts[1] && CATEGORIES.find((c) => c.id === parts[1].toLowerCase());
       const C = folder || (/\.gif$/i.test(f.path) ? CATEGORIES.find((c) => c.id === "gifs") : null);
@@ -173,6 +174,7 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
       if (/fds|freeze[-_ ]?dried/.test(p)) brands.push("FDS");
       if (/whitchurch/.test(p)) brands.push("Whitchurch");
       let title = name.replace(/[-_ ]?ezgif\.com|[-_ ]?resize[-_ ]to[-_ ]kb[-_ ]converter|(?:[-_ ](?:crop|optimi[sz]e|resize|gif[-_ ]maker|speed|cut|compressed|final|copy))+$/gi, " ").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().replace(/^./, (c) => c.toUpperCase());
+      title = title.replace(/^(?:(?:smm|fds|whitchurch|sweet mouthful mixes|freeze dried sweets)\s+)+/i, "").replace(/^./, (c) => c.toUpperCase());
       if (!title) title = C.label.replace(/s$/, "");
       const at = WORK.map((w) => w.cat).lastIndexOf(C.id);
       WORK.splice(at + 1, 0, { cat: C.id, sub: subName, title, img: f.path, brand: brands.length > 1 ? brands : brands[0] || "", year: "", note: "" });
