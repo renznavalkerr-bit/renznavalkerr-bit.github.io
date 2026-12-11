@@ -1,10 +1,10 @@
 /* Off the clock page. Your covers live in COVERS below.
-   Paste the link from YouTube, Instagram (reel or post) or TikTok; the page turns it into a player.
-   title = song name, artist = who did the original. Delete a line to remove one, copy a line to add more. */
+   Paste the link from BandLab, SoundCloud, YouTube, Instagram (reel or post) or TikTok; the page turns it into a player.
+   title = song name, artist = who did the original (leave it empty for your own songs), art = optional cover image.
+   Delete a line to remove one, copy a line to add more. Empty "coming soon" tapes fill the row up to 3. */
 const COVERS = [
-  { title: "", artist: "", link: "" },
-  { title: "", artist: "", link: "" },
-  { title: "", artist: "", link: "" },
+  { title: "Sci-Fi", artist: "", link: "https://www.bandlab.com/track/9775491e-7eea-ef11-88f6-6045bd3473c0?revId=9675491e-7eea-ef11-88f6-6045bd3473c0",
+    art: "https://images.cdn.bandlab.com/v1.0/songs/4221e7e1-13a8-40ab-ac9e-f0b2e48bba96/360x360" },
 ];
 
 (() => {
@@ -19,6 +19,10 @@ const COVERS = [
       return { src: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0`, thumb: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`, tall: /shorts\//.test(link), via: "YouTube" };
     if ((m = link.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/)))
       return { src: `https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/embed`, tall: true, via: "Instagram" };
+    if ((m = link.match(/bandlab\.com\/(?:track|post)\/[\w-]+\?(?:.*&)?revId=([\w-]+)/)) || (m = link.match(/bandlab\.com\/embed\/?\?id=([\w-]+)/)))
+      return { src: `https://www.bandlab.com/embed/?id=${m[1]}`, via: "BandLab", audio: true };
+    if (/soundcloud\.com\//.test(link) && !/w\.soundcloud\.com/.test(link))
+      return { src: `https://w.soundcloud.com/player/?url=${encodeURIComponent(link.split("?")[0])}&color=%23ff6b8b&auto_play=true&visual=true`, via: "SoundCloud", audio: true };
     if ((m = link.match(/tiktok\.com\/.*video\/(\d+)/)))
       return { src: `https://www.tiktok.com/embed/v2/${m[1]}`, tall: true, via: "TikTok" };
     return null;
@@ -26,14 +30,14 @@ const COVERS = [
 
   const grid = $("#covers");
   if (grid) {
-    const real = COVERS.filter((c) => c.link);
-    const list = real.length ? real : COVERS.length ? COVERS : [{}, {}, {}];
+    const list = COVERS.filter((c) => c.link);
+    while (list.length < 3) list.push({});
     grid.innerHTML = list.map((c, i) => {
       const p = c.link ? player(c.link) : null;
       const side = i % 2 ? "B" : "A";
-      const label = `<div class="tape-label"><small>Side ${side} · Track ${String(i + 1).padStart(2, "0")}</small><b>${esc(c.title || "Cover Coming Soon")}</b><span>${esc(c.artist ? "orig. " + c.artist : "Renz on vocals")}</span></div>`;
+      const label = `<div class="tape-label"><small>Side ${side} · Track ${String(i + 1).padStart(2, "0")}</small><b>${esc(c.title || "Cover Coming Soon")}</b><span>${esc(c.artist ? "orig. " + c.artist : c.link ? "Renz Kerr" : "Renz on vocals")}</span></div>`;
       let screen;
-      if (p) screen = `<button class="screen${p.tall ? " tall" : ""}" data-src="${esc(p.src)}" aria-label="Play ${esc(c.title || "cover")}">${p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy">` : ""}<i class="play" aria-hidden="true"></i><em>${p.via}</em></button>`;
+      if (p) screen = `<button class="screen${p.tall ? " tall" : ""}${p.audio ? " audio" : ""}" data-src="${esc(p.src)}" aria-label="Play ${esc(c.title || "cover")}">${c.art || p.thumb ? `<img src="${esc(c.art || p.thumb)}" alt="" loading="lazy">` : ""}<i class="play" aria-hidden="true"></i><em>${p.via}</em></button>`;
       else if (c.link) screen = `<a class="screen" href="${esc(c.link)}" target="_blank" rel="noopener"><i class="play" aria-hidden="true"></i><em>Open ↗</em></a>`;
       else screen = `<div class="screen empty"><div class="reels" aria-hidden="true"><i></i><i></i></div><em>Recording…</em></div>`;
       return `<article class="tape" style="--tilt:${[-2, 1.5, -1, 2, -1.5, 1][i % 6]}deg">${screen}${label}</article>`;
@@ -44,7 +48,7 @@ const COVERS = [
       const f = document.createElement("iframe");
       f.src = b.dataset.src; f.title = b.getAttribute("aria-label");
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
-      f.className = "screen live" + (b.classList.contains("tall") ? " tall" : "");
+      f.className = "screen live" + (b.classList.contains("tall") ? " tall" : "") + (b.classList.contains("audio") ? " audio" : "");
       b.replaceWith(f);
       document.body.classList.add("playing");
     });
