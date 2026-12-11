@@ -102,7 +102,7 @@ const TOOLS = [
 // Apps I use: the icon is each app's own site icon, looked up from its domain.
 const APPS = [
   ["Shopify", "shopify.com"], ["Klaviyo", "klaviyo.com"], ["Spoks", "spoks.com"], ["EmailOctopus", "emailoctopus.com"],
-  ["Canva", "canva.com"], ["Photoshop", "adobe.com"], ["Meta Business Suite", "meta.com"], ["TikTok Shop", "tiktok.com"],
+  ["Canva", "canva.com"], ["Photoshop", "adobe.com"], ["Meta Business", "meta.com"], ["TikTok Shop", "tiktok.com"],
   ["Etsy", "etsy.com"], ["Faire", "faire.com"], ["Recharge", "rechargepayments.com"], ["ShipStation", "shipstation.com"],
   ["Airtable", "airtable.com"], ["Trello", "trello.com"], ["Google Workspace", "workspace.google.com"], ["Python", "python.org"],
   ["Claude", "claude.ai"], ["ChatGPT", "chatgpt.com"],
