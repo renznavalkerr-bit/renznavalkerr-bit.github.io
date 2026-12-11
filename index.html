@@ -63,22 +63,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 /* work */
 #work{padding-top:clamp(40px,6vw,80px)}
 .sec-title{font-size:clamp(40px,6vw,88px);letter-spacing:-.05em;line-height:.9;font-weight:800}
-.worknav{position:sticky;top:68px;z-index:10;background:rgba(238,235,231,.95);backdrop-filter:blur(10px);padding:16px 0 14px;margin-top:22px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.row + .row{margin-top:10px}
-.lbl{font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin-right:4px;min-width:66px}
-.chip{font-weight:600;font-size:16px;border-radius:99px;padding:8px 16px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);display:inline-flex;align-items:center;gap:8px;transition:transform .15s}
-.chip:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--ink)}
-.chip sup{font-size:12px;font-weight:600;opacity:.6;vertical-align:baseline}
-.chip[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
-.chip .dot{width:12px;height:12px;border-radius:50%;background:var(--c)}
-.brand[aria-pressed="true"]{background:var(--c);color:#fff}
-.brand[aria-pressed="true"] .dot{background:#fff}
-.subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.subs:empty{display:none}
-.sub{font-size:14px;font-weight:600;border-radius:99px;padding:5px 12px;color:var(--ink2);background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
-.sub:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
-.sub[aria-pressed="true"]{background:var(--rose);color:#fff;box-shadow:none}
+.worknav{position:sticky;top:68px;z-index:10;background:rgba(238,235,231,.95);backdrop-filter:blur(10px);padding:12px 0;margin-top:18px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sel{position:relative;display:inline-flex;align-items:center;gap:8px;background:var(--paper);border-radius:99px;box-shadow:inset 0 0 0 2px var(--line);padding-left:16px}
+.sel:hover,.sel:focus-within{box-shadow:inset 0 0 0 2px var(--ink)}
+.sel > span{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.sel select{appearance:none;-webkit-appearance:none;font:inherit;font-weight:600;font-size:16px;color:var(--ink);background:transparent;border:0;padding:9px 38px 9px 0;cursor:pointer;outline:0}
+.sel::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sel .dot{width:11px;height:11px;border-radius:50%;background:var(--c,var(--ink));flex:none}
+.shown{font-size:14px;font-weight:600;color:var(--mute);margin-left:6px}
 .work{padding-top:22px;padding-bottom:clamp(50px,7vw,90px)}
 .blurb{color:var(--ink2);max-width:60ch;margin-bottom:24px;font-size:18px}
 .empty{background:var(--paper);border-radius:24px;padding:40px;text-align:center;color:var(--ink2);font-size:18px}
@@ -163,10 +156,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 }
 @media (max-width:600px){
   .bar nav a:not(.mail){display:none}
-  .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:2px var(--pad)}
-  .row::-webkit-scrollbar{display:none}
-  .chip{white-space:nowrap;font-size:15px;padding:7px 13px}
-  .lbl{display:none}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .sel{padding-left:12px;min-width:0}
+  .sel > span,.shown{display:none}
+  .sel select{font-size:15px;padding:8px 30px 8px 0;width:100%;min-width:0;text-overflow:ellipsis}
   .grid{columns:2;column-gap:12px}
   .tile{margin-bottom:18px}
   .tile .img{border-radius:16px;padding:8px}
@@ -214,9 +207,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
     <div class="wrap"><h2 class="sec-title">The work</h2></div>
     <div class="worknav">
       <div class="wrap">
-        <div class="row" id="brands" role="toolbar" aria-label="Brands"></div>
-        <div class="row" id="cats" role="toolbar" aria-label="Work categories"></div>
-        <div class="subs" id="subs" role="toolbar" aria-label="Filter"></div>
+        <div class="filters">
+          <label class="sel" id="brandWrap"><span>Brand</span><i class="dot" aria-hidden="true"></i><select id="brandSel"></select></label>
+          <label class="sel"><span>Type</span><select id="catSel"></select></label>
+          <label class="sel" id="subWrap" hidden><span>Show</span><select id="subSel"></select></label>
+          <span class="shown" id="shownCount"></span>
+        </div>
       </div>
     </div>
     <div class="work wrap">
@@ -420,18 +416,21 @@ function pieces(catId, brandId, subName) {
   const out = list.filter((w) => firstImg(w) || !real.has(w.cat));
   return [...out.filter(firstImg), ...out.filter((w) => !firstImg(w))]; // real work first
 }
+function opt(v, label, n, sel) { return `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(label)}${n == null ? "" : ` (${n})`}</option>`; }
 function renderNav() {
-  $("#brands").innerHTML = `<span class="lbl">Brand</span><button class="chip brand" style="--c:var(--ink)" data-brand="all" aria-pressed="${brand === "all"}">All brands</button>` +
-    BRAND_GROUPS.map((g) => `<button class="chip brand" style="--c:${g.color}" data-brand="${g.id}" aria-pressed="${brand === g.id}"><span class="dot"></span>${esc(g.label)}<sup>${pieces("all", g.id).length}</sup></button>`).join("");
-  $("#cats").innerHTML = `<span class="lbl">Type</span><button class="chip" data-cat="all" aria-pressed="${cat === "all"}">Everything<sup>${pieces("all", brand).length}</sup></button>` +
-    CATEGORIES.map((c) => `<button class="chip" data-cat="${c.id}" aria-pressed="${c.id === cat}">${esc(c.label)}<sup>${pieces(c.id, brand).length}</sup></button>`).join("");
+  $("#brandSel").innerHTML = opt("all", "All brands", null, brand === "all") + BRAND_GROUPS.map((g) => opt(g.id, g.label, pieces("all", g.id).length, brand === g.id)).join("");
+  $("#brandWrap").style.setProperty("--c", group(brand) ? group(brand).color : "var(--ink)");
+  $("#catSel").innerHTML = opt("all", "Everything", pieces("all", brand).length, cat === "all") + CATEGORIES.map((c) => opt(c.id, c.label, pieces(c.id, brand).length, c.id === cat)).join("");
+  const C = CATEGORIES.find((c) => c.id === cat);
+  $("#subWrap").hidden = !(C && C.subs.length);
+  $("#subSel").innerHTML = C && C.subs.length ? ["All", ...C.subs].map((x) => opt(x, x === "All" ? "All " + C.label.toLowerCase() : x, null, x === sub)).join("") : "";
 }
 function render() {
   renderNav();
   const C = CATEGORIES.find((c) => c.id === cat);
   $("#blurb").textContent = C ? C.blurb : "A mix of everything. Pick a brand or a type above to narrow it down.";
-  $("#subs").innerHTML = C && C.subs.length ? ["All", ...C.subs].map((s) => `<button class="sub" data-sub="${esc(s)}" aria-pressed="${s === sub}">${esc(s)}</button>`).join("") : "";
   shown = pieces(cat, brand, sub);
+  $("#shownCount").textContent = `${shown.length} piece${shown.length === 1 ? "" : "s"}`;
   if (!shown.length) {
     const g = group(brand);
     $("#grid").innerHTML = `<div class="empty">No ${esc(C ? C.label.toLowerCase() : "work")}${g ? " for " + esc(g.label) : ""} here yet. Try another brand or type.</div>`;
@@ -475,9 +474,9 @@ function closeView() {
   open = -1;
 }
 
-$("#brands").addEventListener("click", (e) => { const b = e.target.closest("[data-brand]"); if (b) { brand = b.dataset.brand; render(); } });
-$("#cats").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (b) setCat(b.dataset.cat); });
-$("#subs").addEventListener("click", (e) => { const b = e.target.closest("[data-sub]"); if (b) { sub = b.dataset.sub; render(); } });
+$("#brandSel").addEventListener("change", (e) => { brand = e.target.value; render(); });
+$("#catSel").addEventListener("change", (e) => setCat(e.target.value));
+$("#subSel").addEventListener("change", (e) => { sub = e.target.value; render(); });
 $("#grid").addEventListener("click", (e) => { const t = e.target.closest(".tile"); if (t) view(+t.dataset.i); });
 $("#lbPrev").onclick = () => view(open - 1);
 $("#lbNext").onclick = () => view(open + 1);
