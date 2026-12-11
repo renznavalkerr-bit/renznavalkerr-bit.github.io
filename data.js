@@ -16,7 +16,7 @@
    - Upload into a category folder and it lands in that category:
        images/emails/  images/flows/  images/popups/  images/gifs/  images/web/
        images/banners/  images/stories/  images/products/  images/logos/
-     Optional sub-folder for the filter, e.g. images/emails/black-friday/
+     Optional sub-folder for the filter, e.g. images/emails/bfcm-2026/
    - The file name becomes the title: "bf-early-access.png" -> "Bf early access".
    - Brand: put smm, fds or whitchurch in the file or folder name
        (e.g. "smm-bf-countdown.gif" or images/gifs/whitchurch/xmas.gif).
@@ -29,7 +29,7 @@ const BRANDS = { "SMM": "Sweet Mouthful Mixes", "FDS": "Freeze Dried Sweets", "F
 const CATEGORIES = [
   { id: "emails",   label: "Emails", shape: "email",
     blurb: "The weekly calendar (Sweets of the Week on Monday, new sweets on Thursday, a Sunday promo) plus the big seasonal pushes.",
-    subs: ["Promotional", "Product launch", "Holidays", "Black Friday", "Cyber Monday"] },
+    subs: ["Promotional", "Product launch", "Holidays", "BFCM 2026"] },
   { id: "flows",    label: "Flows", shape: "email",
     blurb: "Automated series that bring in orders every day. Open one to see every email in it.",
     subs: ["Welcome series", "Abandoned cart", "Post-purchase", "Win-back"] },
@@ -45,9 +45,9 @@ const CATEGORIES = [
 
 const WORK = [
   // ---- Emails
-  { cat: "emails", sub: "Black Friday", title: "Black Friday early access", img: "", brand: "", year: "", note: "" },
-  { cat: "emails", sub: "Black Friday", title: "Black Friday: final hours", img: "", brand: "", year: "", note: "" },
-  { cat: "emails", sub: "Cyber Monday", title: "Cyber Monday last chance", img: "", brand: "", year: "", note: "" },
+  { cat: "emails", sub: "BFCM 2026", title: "Black Friday early access", img: "", brand: "", year: "", note: "" },
+  { cat: "emails", sub: "BFCM 2026", title: "Black Friday: final hours", img: "", brand: "", year: "", note: "" },
+  { cat: "emails", sub: "BFCM 2026", title: "Cyber Monday last chance", img: "", brand: "", year: "", note: "" },
   { cat: "emails", sub: "Holidays", title: "Christmas gift guide", img: "", brand: "", year: "", note: "" },
   { cat: "emails", sub: "Holidays", title: "Christmas delivery cut-off", img: "", brand: "", year: "", note: "" },
   { cat: "emails", sub: "Holidays", title: "Halloween pick 'n' mix", img: "", brand: "", year: "", note: "" },

@@ -195,7 +195,9 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
       const folder = parts[0] === "images" && parts[1] && CATEGORIES.find((c) => c.id === parts[1].toLowerCase());
       const C = folder || (/\.gif$/i.test(f.path) ? CATEGORIES.find((c) => c.id === "gifs") : null);
       if (!C) continue;
-      const subName = folder ? C.subs.find((s) => parts.slice(2).some((p) => slug(p) === slug(s))) || "" : "";
+      // Old email folders black-friday/ and cyber-monday/ now count as BFCM 2026
+      const ALIAS = C.id === "emails" ? { "black-friday": "bfcm-2026", "cyber-monday": "bfcm-2026" } : {};
+      const subName = folder ? C.subs.find((s) => parts.slice(2).some((p) => (ALIAS[slug(p)] || slug(p)) === slug(s))) || "" : "";
       const p = f.path.toLowerCase();
       // A brand folder (smm, fds, whitchurch, smm-fds) wins; otherwise guess from the path.
       const FOLDER_BRANDS = { smm: ["SMM"], fds: ["FDS"], whitchurch: ["Whitchurch"], "smm-fds": ["SMM", "FDS"] };
