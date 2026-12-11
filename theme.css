@@ -65,3 +65,11 @@
   .bar nav.mnav a:last-child{border-bottom:0}
   .bar nav.mnav a[aria-current="page"]{color:var(--brass);background:none}
 }
+
+/* Work page: Peek (work mode) logo; the deck only appears to skate away */
+.bar .name.wm{position:relative}
+.bar .name.wm .deck{display:none!important;position:absolute;left:0;top:50%;margin-top:-31px;z-index:5}
+.bar .name.wm.go .deck{display:block!important}
+.peek-logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.03em;font-size:22px;white-space:nowrap}
+.peek-logo svg{display:block;flex:none}
+@media (max-width:600px){.bar .name.wm .deck{margin-top:-25px}.peek-logo{font-size:19px;gap:8px}.peek-logo svg{width:40px;height:40px}}

@@ -64,3 +64,27 @@
   document.querySelectorAll(".mnav a").forEach((a) => a.addEventListener("click", () => set(false)));
   addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
 })();
+
+/* Work page: the deck skates off to the right ("work mode"), then Peek pops in. */
+(() => {
+  const name = document.querySelector(".bar .name.wm");
+  if (!name) return;
+  const deck = name.querySelector(".deck"), peek = name.querySelector(".peek-logo");
+  if (!deck || !peek || !deck.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const run = () => {
+    name.classList.add("go");
+    const r = deck.getBoundingClientRect();
+    const away = innerWidth - r.left + 40;
+    peek.animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: 0, transform: "scale(.6)", offset: 0.55 },
+      { opacity: 1, transform: "scale(1.08)", offset: 0.85 }, { opacity: 1, transform: "scale(1)" }],
+      { duration: 1700, easing: "ease-out" });
+    const a = deck.animate([
+      { transform: "translateX(0) rotate(0deg)" },
+      { transform: "translateX(-14px) rotate(0deg)", offset: 0.15, easing: "ease-in-out" },
+      { transform: "translateX(30px) translateY(-6px) rotate(-10deg)", offset: 0.32, easing: "ease-in" },
+      { transform: `translateX(${away}px) rotate(0deg)` }
+    ], { duration: 1300, easing: "linear" });
+    a.onfinish = () => name.classList.remove("go");
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run();
+})();
