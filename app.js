@@ -69,7 +69,7 @@ function render() {
     const media = img ? imgTag(img, w.title, ' loading="lazy"') : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Coming soon</div>`;
     const tags = bs.length ? `<span class="tag" style="--c:${g.color}">${bs.map((b) => esc(group(b).short)).join(" + ")}</span>` : "";
     const count = w.steps ? `<span class="count">${w.steps.length} email${w.steps.length === 1 ? "" : "s"}</span>` : "";
-    return `<button class="tile" data-i="${i}"><div class="img" style="--t:${tint}">${media}${tags}${count}</div><div class="cap"><h3>${esc(w.title)}</h3><div class="meta">${esc(metaLine(w))}</div></div></button>`;
+    return `<button class="tile" data-i="${i}"><div class="img" style="--t:${tint}">${media}${tags}${count}</div><div class="cap">${graphicOnly(w) ? "" : `<h3>${esc(w.title)}</h3>`}<div class="meta">${esc(metaLine(w))}</div></div></button>`;
   }).join("");
 }
 function setCat(id, keepHash) {
@@ -77,11 +77,13 @@ function setCat(id, keepHash) {
   cat = id; sub = "All"; render();
   if (!keepHash) history.replaceState(null, "", id === "all" ? location.pathname : "#" + id);
 }
+// Emails are graphics with their own hero, so their tiles show no title
+function graphicOnly(w) { return w.cat === "emails"; }
 function phBox(shape) { return `<div class="ph" style="aspect-ratio:${RATIO[shape]};width:min(${shape === "story" ? "340px" : shape === "email" || shape === "popup" || shape === "product" ? "460px" : "900px"},calc(100vw - 2 * var(--pad)))">Coming soon</div>`; }
 function view(i) {
   open = (i + shown.length) % shown.length;
   const w = shown[open];
-  $("#lbTitle").textContent = w.title;
+  $("#lbTitle").textContent = graphicOnly(w) ? (w.sub ? `${w.sub} email` : "Email") : w.title;
   $("#lbMeta").textContent = metaLine(w);
   const body = $("#lbBody");
   body.className = "lbbody" + (w.steps && w.steps.length > 1 ? " steps" : "");
