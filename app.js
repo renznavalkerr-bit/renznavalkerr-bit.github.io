@@ -162,9 +162,9 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
   const first = location.pathname.split("/")[1];
   const repo = first && !first.includes(".") ? first : host;
   // Get the repo's file list. GitHub's API allows 60 calls an hour per visitor, so:
-  // 1) reuse a list cached in this browser for an hour, 2) ask GitHub, 3) fall back to jsDelivr,
-  // 4) as a last resort use an older cached list. Any of these keeps the work images showing.
-  const KEY = `tree:${owner}/${repo}`, HOUR = 36e5;
+  // 1) reuse a list cached in this browser for 5 minutes (new uploads show up quickly),
+  // 2) ask GitHub, 3) fall back to jsDelivr, 4) as a last resort use an older cached list.
+  const KEY = `tree:${owner}/${repo}`, HOUR = 5 * 6e4;
   const readCache = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
   const getTree = async () => {
     const c = readCache();
