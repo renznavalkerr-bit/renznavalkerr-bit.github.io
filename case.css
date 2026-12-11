@@ -31,3 +31,4 @@
 @keyframes grow{from{transform:scaleY(0)}}
 @media (max-width:900px){.case-stats{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}.bars i.pk::after{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.motion .bars i{animation:none}}
+.case + .quotes{padding-top:clamp(56px,7vw,96px)}
