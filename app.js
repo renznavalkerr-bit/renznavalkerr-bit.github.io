@@ -43,9 +43,7 @@ function renderCards() {
   $("#catCards").innerHTML = CATEGORIES.map((c, i) => {
     const list = pieces(c.id, "all");
     const cover = list.map(firstImg).find(Boolean);
-    const real = WORK.some((w) => w.cat === c.id && firstImg(w));
-    const n = real ? list.length : 0;
-    return `<a class="card" href="work.html#${c.id}" style="--t:${TINTS[i % TINTS.length]}"><div class="cv${cover ? " has" : ""}">${cover ? imgTag(cover, c.label, ' loading="lazy"') : "Coming soon"}</div><b>${esc(c.label)}<small>${n ? n + " piece" + (n === 1 ? "" : "s") : ""}</small></b><span>${esc(c.blurb)}</span></a>`;
+    return `<a class="card" href="work.html#${c.id}" style="--t:${TINTS[i % TINTS.length]}"><div class="cv${cover ? " has" : ""}">${cover ? imgTag(cover, c.label, ' loading="lazy"') : "Coming soon"}</div><b>${esc(c.label)}</b><span>${esc(c.blurb)}</span></a>`;
   }).join("");
 }
 
