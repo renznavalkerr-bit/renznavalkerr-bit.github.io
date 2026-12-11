@@ -39,7 +39,7 @@ const CATEGORIES = [
     subs: ["Black Friday", "Christmas", "Landing pages"] },
   { id: "banners",  label: "Banners", shape: "banner", blurb: "Homepage slideshows, collection banners and promo strips.", subs: [] },
   { id: "stories",  label: "Stories", shape: "story", blurb: "Instagram stories for launches, flash sales and delivery cut-offs.", subs: [] },
-  { id: "products", label: "Product design", shape: "product", blurb: "Product images, packaging and labels.", subs: [] },
+  { id: "products", label: "Product Design", shape: "product", blurb: "Product images, packaging and labels.", subs: [] },
   { id: "logos",    label: "Logos", shape: "product", blurb: "Logos and brand marks for shops, product ranges and campaigns.", subs: [] },
 ];
 
