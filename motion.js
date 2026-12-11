@@ -30,3 +30,27 @@
     });
   }, { passive: true });
 })();
+
+/* Logo skate-in: on the homepage the deck rolls in from the left to the middle,
+   does an ollie, then rolls back to its spot in the top bar. */
+(() => {
+  const deck = document.querySelector(".bar .deck");
+  if (!deck || !deck.animate || !document.getElementById("featured")) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const run = () => {
+    const r = deck.getBoundingClientRect();
+    const start = -(r.right + 40);
+    const mid = innerWidth / 2 - (r.left + r.width / 2);
+    deck.style.position = "relative";
+    deck.style.zIndex = "5";
+    deck.animate([
+      { transform: `translateX(${start}px)`, easing: "cubic-bezier(.2,.7,.3,1)" },
+      { transform: `translateX(${mid}px) rotate(0deg)`, offset: 0.38, easing: "ease-out" },
+      { transform: `translateX(${mid}px) translateY(-7px) rotate(-12deg)`, offset: 0.5, easing: "ease-in" },
+      { transform: `translateX(${mid}px) translateY(0) rotate(0deg)`, offset: 0.6 },
+      { transform: `translateX(${mid}px) translateY(0) rotate(0deg)`, offset: 0.66, easing: "cubic-bezier(.5,0,.3,1)" },
+      { transform: "translateX(0) rotate(0deg)" }
+    ], { duration: 2600, fill: "backwards" });
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run();
+})();
