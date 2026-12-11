@@ -47,4 +47,4 @@
 @keyframes pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
 /* 9 categories: 3 per row so every row is full */
 .cards{grid-template-columns:repeat(3,1fr)}
-@media (max-width:900px){.cards{gap:10px}}
+@media (max-width:900px){.cards{grid-template-columns:repeat(3,1fr);gap:10px}}
