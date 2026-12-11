@@ -355,6 +355,9 @@ function prep() { WORK.forEach((w, i) => { w.n = i + 1; w.C = CATEGORIES.find((c
 prep();
 let cat = "all", sub = "All", shown = [], open = -1;
 
+const RAW = { base: "" };
+function src(p) { return encodeURI(p); }
+function imgTag(p, alt, extra = "") { return `<img src="${esc(src(p))}" alt="${esc(alt)}"${extra}${RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : ""}>`; }
 function firstImg(w) { return w.img || (w.steps || []).map((s) => s.img).find(Boolean) || ""; }
 function metaLine(w) { return [w.C.label, w.sub && w.sub !== w.title ? w.sub : "", BRANDS[w.brand] || "", w.year].filter(Boolean).join(" · "); }
 
@@ -371,7 +374,7 @@ function render() {
   shown = WORK.filter((w) => (cat === "all" || w.cat === cat) && (sub === "All" || w.sub === sub) && (firstImg(w) || !real.has(w.cat)));
   $("#grid").innerHTML = shown.map((w, i) => {
     const img = firstImg(w);
-    const media = img ? `<img src="${esc(img)}" alt="${esc(w.title)}" loading="lazy">` : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Image coming soon</div>`;
+    const media = img ? imgTag(img, w.title, ' loading="lazy"') : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Image coming soon</div>`;
     const count = w.steps ? `<span class="count">${w.steps.length} email${w.steps.length === 1 ? "" : "s"}</span>` : "";
     return `<button class="tile" data-i="${i}"><div class="img">${media}${count}</div><div class="cap"><span class="n">${pad(w.n)}</span><h3>${esc(w.title)}</h3><span class="meta">${esc(metaLine(w))}</span></div></button>`;
   }).join("");
@@ -391,8 +394,8 @@ function view(i) {
   const body = $("#lbBody");
   body.className = "lbbody" + (w.steps && w.steps.length > 1 ? " steps" : "");
   let h = "";
-  if (w.steps) h = w.steps.map((s, k) => `<figure><figcaption>Email ${k + 1}: ${esc(s.label)}</figcaption>${s.img ? `<img src="${esc(s.img)}" alt="${esc(w.title)}, email ${k + 1}">` : phBox("email")}</figure>`).join("");
-  else h = `<figure>${w.img ? `<img src="${esc(w.img)}" alt="${esc(w.title)}">` : phBox(w.C.shape)}</figure>`;
+  if (w.steps) h = w.steps.map((s, k) => `<figure><figcaption>Email ${k + 1}: ${esc(s.label)}</figcaption>${s.img ? imgTag(s.img, `${w.title}, email ${k + 1}`) : phBox("email")}</figure>`).join("");
+  else h = `<figure>${w.img ? imgTag(w.img, w.title) : phBox(w.C.shape)}</figure>`;
   body.innerHTML = h;
   const old = document.querySelector(".lbnote"); if (old) old.remove();
   if (w.note) body.insertAdjacentHTML("afterend", `<p class="lbnote">${esc(w.note)}</p>`);
@@ -438,6 +441,7 @@ renderCats(); render(); fromHash();
   try {
     const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`);
     if (!r.ok) return;
+    RAW.base = `https://raw.githubusercontent.com/${owner}/${repo}/HEAD/`;
     const used = new Set(WORK.flatMap((w) => [w.img, ...(w.steps || []).map((s) => s.img)]).filter(Boolean));
     const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const files = (await r.json()).tree.filter((f) => f.type === "blob" && (/^images\/.+\.(png|jpe?g|gif|webp)$/i.test(f.path) || /\.gif$/i.test(f.path)) && !used.has(f.path))
@@ -450,7 +454,8 @@ renderCats(); render(); fromHash();
       let C = folder || (/\.gif$/i.test(f.path) ? CATEGORIES.find((c) => c.id === "gifs") : null);
       if (!C) continue;
       const subName = folder && parts[2] ? C.subs.find((s) => slug(s) === slug(parts[2])) || "" : "";
-      const title = name.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().replace(/^./, (c) => c.toUpperCase());
+      let title = name.replace(/[-_ ]?ezgif\.com|[-_ ]?resize[-_ ]to[-_ ]kb[-_ ]converter|[-_ ](crop|optimi[sz]e|resize|gif[-_ ]maker|speed|cut|compressed|final|copy)\b/gi, " ").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().replace(/^./, (c) => c.toUpperCase());
+      if (!title) title = C.label.replace(/s$/, "");
       const at = WORK.map((w) => w.cat).lastIndexOf(C.id);
       WORK.splice(at + 1, 0, { cat: C.id, sub: subName, title, img: f.path, brand: "", year: "", note: "" });
       added++;
