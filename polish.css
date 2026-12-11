@@ -22,3 +22,9 @@ html,body{overflow-x:clip}
 .grid.fixed .tile .img::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--t,var(--paper)));pointer-events:none}
 .grid.fixed .tile .ph{height:100%;aspect-ratio:auto!important}
 @media (max-width:600px){.grid.fixed{grid-template-columns:repeat(2,1fr);gap:20px 12px}}
+
+/* Viewer zoom: click the picture or the Zoom button to see it full size, then scroll */
+.lbbody img{cursor:zoom-in}
+.lbbody.zoom img{cursor:zoom-out;max-height:none;width:min(100%,720px);max-width:none}
+.lbbody.zoom.steps img{width:min(86vw,720px)}
+@media (max-width:600px){#lbZoom .zt{display:none}#lbZoom{font-size:20px}}

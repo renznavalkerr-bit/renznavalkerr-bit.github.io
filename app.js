@@ -103,7 +103,16 @@ function view(i) {
   const old = document.querySelector(".lbnote"); if (old) old.remove();
   if (w.note) body.insertAdjacentHTML("afterend", `<p class="lbnote">${esc(w.note)}</p>`);
   body.scrollTop = 0; body.scrollLeft = 0;
+  zoom(false); $("#lbZoom").hidden = !body.querySelector("img");
   $("#lb").hidden = false; document.body.style.overflow = "hidden"; $("#lbClose").focus();
+}
+function zoom(on) {
+  const body = $("#lbBody"), z = on === undefined ? !body.classList.contains("zoom") : on;
+  body.classList.toggle("zoom", z);
+  $("#lbZoom").innerHTML = z ? '<span class="zt">Fit </span>−' : '<span class="zt">Zoom </span>+';
+  $("#lbZoom").setAttribute("aria-label", z ? "Fit to screen" : "Zoom in");
+  $("#lbZoom").setAttribute("aria-pressed", z);
+  if (on === undefined) body.scrollTop = 0;
 }
 function closeView() {
   $("#lbBody").querySelectorAll("video").forEach((v) => v.pause());
@@ -121,6 +130,9 @@ if (isWork) {
   $("#lbPrev").onclick = () => view(open - 1);
   $("#lbNext").onclick = () => view(open + 1);
   $("#lbClose").onclick = closeView;
+  // Zoom: the button or a click on the picture switches between fit-to-screen and full size
+  $("#lbZoom").onclick = () => zoom();
+  $("#lbBody").addEventListener("click", (e) => { if (e.target.tagName === "IMG") zoom(); });
   document.addEventListener("keydown", (e) => {
     if ($("#lb").hidden) return;
     if (e.key === "Escape") closeView();
