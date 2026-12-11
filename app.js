@@ -169,10 +169,13 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
       if (!C) continue;
       const subName = folder ? C.subs.find((s) => parts.slice(2).some((p) => slug(p) === slug(s))) || "" : "";
       const p = f.path.toLowerCase();
-      const brands = [];
-      if (/smm|sweet[-_ ]?mouthful/.test(p)) brands.push("SMM");
-      if (/fds|freeze[-_ ]?dried/.test(p)) brands.push("FDS");
-      if (/whitchurch/.test(p)) brands.push("Whitchurch");
+      // A brand folder (smm, fds, whitchurch, smm-fds) wins; otherwise guess from the path.
+      const FOLDER_BRANDS = { smm: ["SMM"], fds: ["FDS"], whitchurch: ["Whitchurch"], "smm-fds": ["SMM", "FDS"] };
+      const fromFolder = parts.map((x) => FOLDER_BRANDS[slug(x)]).find(Boolean);
+      const brands = fromFolder ? [...fromFolder] : [];
+      if (!fromFolder && /smm|sweet[-_ ]?mouthful/.test(p)) brands.push("SMM");
+      if (!fromFolder && /fds|freeze[-_ ]?dried/.test(p)) brands.push("FDS");
+      if (!fromFolder && /whitchurch/.test(p)) brands.push("Whitchurch");
       let title = name.replace(/[-_ ]?ezgif\.com|[-_ ]?resize[-_ ]to[-_ ]kb[-_ ]converter|(?:[-_ ](?:crop|optimi[sz]e|resize|gif[-_ ]maker|speed|cut|compressed|final|copy))+$/gi, " ").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().replace(/^./, (c) => c.toUpperCase());
       title = title.replace(/^(?:(?:smm|fds|whitchurch|sweet mouthful mixes|freeze dried sweets)\s+)+/i, "").replace(/^./, (c) => c.toUpperCase());
       if (!title) title = C.label.replace(/s$/, "");
