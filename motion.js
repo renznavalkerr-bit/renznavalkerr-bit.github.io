@@ -71,6 +71,8 @@
   if (!name) return;
   const deck = name.querySelector(".deck"), peek = name.querySelector(".peek-logo");
   if (!deck || !peek || !deck.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // Coming from Off the Clock (the 8-ball already crashed the party): skip the deck, Peek is already there
+  try { if (document.referrer && /\/offclock\.html$/.test(new URL(document.referrer).pathname)) return; } catch (e) {}
   const run = () => {
     name.classList.add("go");
     const r = deck.getBoundingClientRect();
