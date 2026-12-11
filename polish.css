@@ -61,12 +61,15 @@ html{scrollbar-gutter:stable}
 /* Work page: hold room for the grid while the work loads, so the footer doesn't flash up and jump down */
 #grid:empty{min-height:90vh}
 
-/* Work page, Everything: tiles come in lots of 15, each lot in its own block so nothing already on screen moves */
-.grid{columns:auto}
-.grid > .chunk{columns:3 320px;column-gap:20px}
-.grid.fixed > .chunk,.grid.hscroll > .chunk{display:contents}
-@media (max-width:600px){.grid > .chunk{columns:2;column-gap:12px}}
-.morewrap{display:flex;justify-content:center;margin:8px 0 10px}
+/* Work page: tiles fill the shortest column, so there are no gaps; tighter spacing */
+.grid:not(.fixed):not(.hscroll){columns:auto;display:flex;gap:18px;align-items:flex-start}
+.grid .col{flex:1 1 0;min-width:0}
+.grid .empty{flex:1}
+.grid > .chunk{display:contents}
+.tile{margin-bottom:18px}
+.grid.fixed{gap:18px 18px}
+@media (max-width:600px){.grid:not(.fixed):not(.hscroll){gap:10px}.tile{margin-bottom:12px}}
+.morewrap{display:flex;justify-content:center;margin:4px 0 10px}
 .morewrap:has(.morebtn[hidden]){display:none}
 .morebtn{display:inline-flex;align-items:center;gap:12px;padding:15px 28px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:17px;transition:background .2s,transform .2s}
 .morebtn span{font-weight:500;font-size:14px;color:rgba(255,255,255,.65)}

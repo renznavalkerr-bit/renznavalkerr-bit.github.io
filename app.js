@@ -92,9 +92,33 @@ function render() {
   }
   // "Everything" shows a page at a time; picking a type shows all of that type
   limit = cat === "all" ? PAGE : shown.length;
-  $("#grid").innerHTML = chunk(0, limit);
-  watchVids($("#grid"));
+  layout();
   moreBtn();
+}
+// Normal grid: tiles go into whichever column is shortest, so there are no gaps.
+// Emails (fixed grid) and stories (sideways row) just list their tiles.
+const flat = () => $("#grid").classList.contains("fixed") || $("#grid").classList.contains("hscroll");
+const colCount = () => (innerWidth <= 600 ? 2 : Math.max(2, Math.min(3, Math.floor($("#grid").clientWidth / 320))));
+let heights = [], nCols = 0;
+function estimate(w) { const r = RATIO[w.C.shape].split("/"); return +r[1] / +r[0] + 0.24; }
+function layout() {
+  const grid = $("#grid");
+  if (flat()) { grid.innerHTML = `<div class="chunk">${shown.slice(0, limit).map((w, i) => tileHTML(w, i)).join("")}</div>`; nCols = 0; watchVids(grid); return; }
+  nCols = colCount(); heights = Array(nCols).fill(0);
+  grid.innerHTML = Array.from({ length: nCols }, () => '<div class="col"></div>').join("");
+  place(0, limit, false);
+}
+function place(from, to, pop) {
+  const cols = [...$("#grid").querySelectorAll(":scope > .col")], added = [];
+  for (let i = from; i < to; i++) {
+    let m = 0; heights.forEach((h, j) => { if (h < heights[m]) m = j; });
+    cols[m].insertAdjacentHTML("beforeend", tileHTML(shown[i], i));
+    added.push(cols[m].lastElementChild);
+    heights[m] += estimate(shown[i]);
+  }
+  watchVids($("#grid"));
+  if (pop) added.forEach((t, k) => { t.style.animationDelay = Math.min(k, 8) * 50 + "ms"; t.classList.add("pop"); });
+  return added;
 }
 function tileHTML(w, i) {
   const img = firstImg(w), bs = brandsOf(w), g = group(bs[0]);
@@ -103,25 +127,19 @@ function tileHTML(w, i) {
   const count = w.steps ? `<span class="count">${w.steps.length} email${w.steps.length === 1 ? "" : "s"}</span>` : "";
   return `<button class="tile" data-i="${i}"><div class="img" style="--t:${tint}">${media}${count}</div><div class="cap">${graphicOnly(w) ? "" : `<h3>${esc(titleCase(w.title))}</h3>`}<div class="meta">${esc(metaLine(w))}</div></div></button>`;
 }
-// Each lot sits in its own block, so tiles already on screen stay put when more are added
-function chunk(from, to) { return `<div class="chunk">${shown.slice(from, to).map((w, k) => tileHTML(w, from + k)).join("")}</div>`; }
 function moreBtn() {
   const left = shown.length - limit, b = $("#moreBtn");
   b.hidden = left <= 0;
   b.innerHTML = `View more <span>${left} more to see</span>`;
 }
 function showMore() {
-  const from = limit, grid = $("#grid");
+  const from = limit;
   limit = Math.min(shown.length, limit + PAGE);
-  grid.insertAdjacentHTML("beforeend", chunk(from, limit));
-  const added = grid.lastElementChild;
-  watchVids(added);
-  if (document.documentElement.classList.contains("motion")) {
-    added.querySelectorAll(".tile").forEach((t, k) => { t.style.animationDelay = Math.min(k, 8) * 50 + "ms"; t.classList.add("pop"); });
-  }
-  const first = added.querySelector(".tile"); if (first) first.focus({ preventScroll: true });
+  const added = place(from, limit, document.documentElement.classList.contains("motion"));
+  if (added[0]) added[0].focus({ preventScroll: true });
   moreBtn();
 }
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (typeof isWork !== "undefined" && isWork && shown.length && !flat() && colCount() !== nCols) layout(); }, 200); });
 function setCat(id, keepHash) {
   if (id !== "all" && !CATEGORIES.some((c) => c.id === id)) id = "all";
   cat = id; sub = "All"; render();
