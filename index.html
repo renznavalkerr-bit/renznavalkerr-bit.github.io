@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="Renz Kerr portfolio: ecommerce and email marketing work for UK sweet brands, shown as an email inbox. Email campaigns, flows, pop-ups, GIFs, website updates, banners, Instagram stories, product designs and tools.">
+<title>Renz Kerr portfolio</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#18151F; --ink2:#4A4556; --mute:#8A8494; --line:#E4DFD5; --line2:#EFEBE3;
+  --side:#F3EFE7; --list:#FFFFFF; --read:#FAF8F4; --hover:#F7F3EC; --sel:#FCE9EE;
+  --red:#E2345E; --red-ink:#B81E47;
+  --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Charter,"Book Antiqua",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:14px/1.45 var(--sans);color:var(--ink);background:var(--side);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+
+.app{display:grid;grid-template-columns:236px 380px 1fr;grid-template-rows:56px 1fr;height:100vh;height:100dvh}
+
+/* top bar */
+.top{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--side)}
+.who{display:flex;align-items:center;gap:10px;width:204px;flex:none;font-weight:700;letter-spacing:-.01em}
+.av{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 12px var(--mono);flex:none}
+.who small{display:block;font:500 11px var(--mono);color:var(--mute);letter-spacing:0}
+.menu{display:none;width:36px;height:36px;border-radius:8px;place-items:center}
+.menu:hover{background:var(--hover)}
+.search{flex:1;max-width:620px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 12px;height:38px}
+.search input{flex:1;border:0;outline:0;font:inherit;background:none;color:var(--ink);min-width:0}
+.search kbd{font:11px var(--mono);color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.status{margin-left:auto;display:flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--ink2);white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:#22A06B;box-shadow:0 0 0 3px #22A06B22}
+
+/* sidebar */
+.side{overflow:auto;padding:14px 10px 20px;display:flex;flex-direction:column;gap:2px}
+.compose{display:flex;align-items:center;gap:10px;background:var(--red);color:#fff;font-weight:700;border-radius:12px;padding:12px 16px;margin:0 4px 14px;box-shadow:0 1px 0 var(--red-ink)}
+.compose:hover{background:var(--red-ink)}
+.f{display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:8px;color:var(--ink2);width:100%}
+.f:hover{background:var(--hover);color:var(--ink)}
+.f[aria-current="true"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 1px var(--line)}
+.f svg{flex:none;opacity:.75}
+.f span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f small{font:11px var(--mono);color:var(--mute)}
+.f.sub{padding-left:38px;font-size:13px}
+.f.sub::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--dot,var(--mute));flex:none;margin-left:-16px}
+.sh{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);padding:16px 12px 6px}
+.f.lab i{width:10px;height:10px;border-radius:3px;flex:none}
+.quota{margin:auto 8px 0;padding-top:18px;font:11px/1.5 var(--mono);color:var(--ink2)}
+.quota .bar{height:5px;border-radius:3px;background:#E2DCD0;margin:6px 0 4px;overflow:hidden}
+.quota .bar b{display:block;height:100%;width:100%;background:var(--ink)}
+.quota a{color:var(--mute)}
+
+/* list */
+.list{background:var(--list);border-left:1px solid var(--line);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.lhead{padding:14px 16px 10px;border-bottom:1px solid var(--line2)}
+.lhead h2{font:700 17px var(--sans);letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px}
+.lhead h2 small{font:500 12px var(--mono);color:var(--mute)}
+.lhead p{color:var(--mute);font-size:12.5px;margin-top:3px}
+.rows{overflow:auto;flex:1}
+.row{display:grid;grid-template-columns:10px 1fr auto;gap:2px 10px;padding:12px 16px 12px 12px;border-bottom:1px solid var(--line2);width:100%;position:relative}
+.row:hover{background:var(--hover)}
+.row[aria-selected="true"]{background:var(--sel)}
+.row[aria-selected="true"]::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red)}
+.row .dot{width:7px;height:7px;border-radius:50%;background:var(--red);margin-top:6px;grid-row:1/4}
+.row.read .dot{visibility:hidden}
+.row .from{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.row.read .from,.row.read .subj{font-weight:500}
+.row .when{font:11px var(--mono);color:var(--mute);display:flex;align-items:center;gap:6px;justify-self:end}
+.row .subj{grid-column:2/4;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.row .prev{grid-column:2/4;color:var(--mute);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row .chips{grid-column:2/4;display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.chip{font:600 10.5px var(--mono);letter-spacing:.02em;padding:2px 7px;border-radius:5px;background:var(--line2);color:var(--ink2);white-space:nowrap}
+.chip.b{background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 70%,#000)}
+.pin{color:var(--red)}
+.empty{padding:40px 20px;text-align:center;color:var(--mute)}
+
+/* reader */
+.reader{background:var(--read);overflow:auto;min-height:0;position:relative}
+.rbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;padding:8px 18px;background:color-mix(in srgb,var(--read) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.ib{height:34px;min-width:34px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 9px;color:var(--ink2);font-size:13px}
+.ib:hover{background:var(--hover);color:var(--ink)}
+.ib.back{display:none}
+.rbar .sp{flex:1}
+.rbar .pos{font:11px var(--mono);color:var(--mute);margin-right:6px}
+.msg{max-width:880px;margin:0 auto;padding:26px 34px 60px}
+.msg h1{font:600 30px/1.15 var(--serif);letter-spacing:-.01em;margin-bottom:14px;text-wrap:balance}
+.hdr{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.hdr .av{width:38px;height:38px;font-size:13px;grid-row:1/3}
+.hdr b{font-weight:700}
+.hdr .addr{font:12px var(--mono);color:var(--mute)}
+.hdr .to{font-size:12.5px;color:var(--ink2)}
+.hdr .fromline{grid-column:2;grid-row:1}
+.hdr .to{grid-column:2;grid-row:2}
+.hdr .meta{grid-column:3;grid-row:1/3;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.body p{font-size:15.5px;line-height:1.65;max-width:62ch;margin-bottom:14px;color:#2B2733}
+.body .sig{color:var(--ink2);margin-top:22px}
+.att{margin:8px 0 22px}
+.att img{display:block;max-width:100%;border-radius:6px;box-shadow:0 0 0 1px var(--line),0 10px 30px -12px rgba(24,21,31,.25);background:#fff;margin:0 auto}
+.ph{margin:0 auto;border-radius:6px;border:1.5px dashed #C9C1B3;background:repeating-linear-gradient(135deg,#F3EFE7 0 12px,#EEE9DF 12px 24px);display:grid;place-items:center;text-align:center;padding:20px;color:var(--ink2)}
+.ph b{display:block;font:600 13px var(--sans);margin-bottom:4px}
+.ph code{font:12px var(--mono);background:#fff;border:1px solid var(--line);border-radius:5px;padding:2px 6px;color:var(--ink)}
+.attline{display:flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--mute);margin:10px auto 0;justify-content:center}
+
+/* thread (flows) */
+.thread{display:flex;flex-direction:column;gap:12px}
+.tm{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tm summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer}
+.tm summary::-webkit-details-marker{display:none}
+.tm summary .av{width:28px;height:28px;font-size:10px}
+.tm summary b{flex:1;min-width:0}
+.tm summary small{font:11px var(--mono);color:var(--mute)}
+.tm .tb{padding:4px 16px 18px}
+
+/* report table in hello */
+.report{border:1px solid var(--line);border-radius:10px;background:#fff;margin:6px 0 24px;overflow:hidden;max-width:620px}
+.report .rh{display:flex;justify-content:space-between;padding:10px 16px;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--mute);border-bottom:1px solid var(--line2)}
+.report .grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.report .grid div{padding:14px 16px;border-right:1px solid var(--line2)}
+.report .grid div:last-child{border-right:0}
+.report .grid b{display:block;font:600 22px var(--serif);letter-spacing:-.01em}
+.report .grid span{font-size:12px;color:var(--mute);line-height:1.35;display:block;margin-top:2px}
+.xp{border-top:1px solid var(--line);margin:4px 0 24px;max-width:620px}
+.xp div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.xp small{font:12px var(--mono);color:var(--mute);padding-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;max-width:620px;margin-bottom:24px}
+.tags span{font-size:12.5px;padding:4px 10px;border:1px solid var(--line);background:#fff;border-radius:99px}
+.h3{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:26px 0 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
+.btn:hover{background:var(--red)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{background:var(--hover)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tool{border:1px solid var(--line);border-radius:10px;background:#fff;padding:18px 20px;margin-bottom:22px;max-width:620px;font:13px/1.6 var(--mono);color:var(--ink2)}
+.tool b{color:var(--ink)}
+
+/* compose */
+.cmp{position:fixed;right:24px;bottom:0;width:min(460px,calc(100vw - 24px));background:#fff;border-radius:12px 12px 0 0;box-shadow:0 0 0 1px var(--line),0 20px 60px -10px rgba(24,21,31,.35);z-index:30;display:flex;flex-direction:column}
+.cmp .ch{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;padding:10px 14px;border-radius:12px 12px 0 0;font-weight:700}
+.cmp .ch button{color:#fff;opacity:.8;padding:2px 6px;border-radius:6px}
+.cmp .ch button:hover{opacity:1;background:#ffffff22}
+.cmp label{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line2);padding:9px 14px;color:var(--mute);font-size:13px}
+.cmp label input{flex:1;border:0;outline:0;font:inherit;color:var(--ink);background:#fff;min-width:0}
+.cmp textarea{border:0;outline:0;resize:none;font:inherit;font-size:14px;padding:12px 14px;height:190px;color:var(--ink);background:#fff}
+.cmp ::selection,.search ::selection{background:#FCE9EE;color:var(--ink)}
+.cmp .cf{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line2);flex-wrap:wrap}
+.cmp .cf .send{background:var(--red);color:#fff;font-weight:700;padding:9px 18px;border-radius:99px;text-decoration:none}
+.cmp .cf .send:hover{background:var(--red-ink)}
+.cmp .cf .elsewhere{margin-left:auto;display:flex;gap:4px;font:12px var(--mono)}
+.cmp .cf .elsewhere a{color:var(--ink2);text-decoration:none;padding:4px 7px;border-radius:6px}
+.cmp .cf .elsewhere a:hover{background:var(--hover);color:var(--ink)}
+
+.scrim{display:none}
+
+/* responsive */
+@media (max-width:1180px){
+  .app{grid-template-columns:340px 1fr}
+  .side{position:fixed;left:0;top:56px;bottom:0;width:260px;background:var(--side);z-index:20;transform:translateX(-100%);transition:transform .2s ease;border-right:1px solid var(--line)}
+  .app.drawer .side{transform:none;box-shadow:20px 0 60px -20px rgba(24,21,31,.3)}
+  .app.drawer .scrim{display:block;position:fixed;inset:56px 0 0 0;background:rgba(24,21,31,.25);z-index:15}
+  .menu{display:grid}
+  .who{width:auto}
+  .list{border-left:0}
+}
+@media (max-width:780px){
+  .app{grid-template-columns:1fr}
+  .reader{position:fixed;inset:56px 0 0 0;z-index:10;transform:translateX(100%);transition:transform .2s ease}
+  .app.reading .reader{transform:none}
+  .ib.back{display:inline-flex}
+  .status,.search kbd,.who small,.who>span:last-child{display:none}
+  .top{gap:8px;padding:0 10px}
+  .search{min-width:0}
+  .msg{padding:20px 18px 50px}
+  .msg h1{font-size:24px}
+  .hdr{grid-template-columns:auto 1fr}
+  .hdr .meta{grid-row:3;grid-column:1/-1;justify-content:flex-start;margin-top:10px}
+  .report .grid{grid-template-columns:1fr 1fr}
+  .report .grid div:nth-child(2){border-right:0}
+  .report .grid div:nth-child(-n+2){border-bottom:1px solid var(--line2)}
+  .xp div{grid-template-columns:1fr;gap:2px}
+  .cmp{right:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <button class="menu" id="menu" aria-label="Folders"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+    <div class="who"><span class="av">RK</span><span>Renz Kerr<small>ecommerce &amp; email</small></span></div>
+    <label class="search"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg><input id="q" type="search" placeholder="Search my work: black friday, welcome, gif…" aria-label="Search work"><kbd>/</kbd></label>
+    <div class="status"><i></i>Open to ecommerce &amp; email roles</div>
+  </header>
+
+  <nav class="side" id="side" aria-label="Folders">
+    <button class="compose" id="composeBtn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2.5 13.5 5 6 12.5H3.5V10z"/></svg>Hire me</button>
+    <div id="folders"></div>
+    <div class="quota">
+      <div>£800K+ sent from this inbox</div>
+      <div class="bar"><b></b></div>
+      <a href="#hello" data-open="hello">placed-order value from email, two years</a>
+    </div>
+  </nav>
+  <div class="scrim" id="scrim"></div>
+
+  <section class="list" aria-label="Messages">
+    <div class="lhead"><h2 id="lTitle"></h2><p id="lBlurb"></p></div>
+    <div class="rows" id="rows" role="listbox" aria-label="Work"></div>
+  </section>
+
+  <article class="reader" id="reader" aria-live="polite">
+    <div class="rbar">
+      <button class="ib back" id="back" aria-label="Back to list"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>Back</button>
+      <span class="sp"></span>
+      <span class="pos" id="pos"></span>
+      <button class="ib" id="prev" aria-label="Previous (k)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4-4 4 4"/></svg></button>
+      <button class="ib" id="next" aria-label="Next (j)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button>
+      <button class="ib" id="reply"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 2 8l4 4M2 8h8a4 4 0 0 1 4 4"/></svg>Reply</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </article>
+</div>
+
+<div class="cmp" id="cmp" hidden role="dialog" aria-label="New message to Renz">
+  <div class="ch">New message<button id="cmpX" aria-label="Close">✕</button></div>
+  <label>To <input value="Renz Kerr <renatonavalkerr@gmail.com>" readonly></label>
+  <label>Subject <input id="cSubj" value="Let's talk about a role"></label>
+  <textarea id="cBody" aria-label="Message">Hi Renz,
+
+</textarea>
+  <div class="cf">
+    <a class="send" id="cSend" href="#">Send</a>
+    <span class="elsewhere">
+      <a href="https://www.linkedin.com/in/renznavalkerr" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.behance.net/renzkerr" target="_blank" rel="noopener">Behance</a>
+      <a href="https://github.com/renznavalkerr-bit" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   HOW TO ADD YOUR WORK
+   1. Put the image in the "images" folder (PNG, JPG, WebP or GIF).
+   2. Find the slot in WORK below and set img: "images/your-file.png".
+      For a flow, put one image per email in steps: [{label, img}, ...].
+   3. Optional: brand ("SMM", "FDS", "FDS Wholesale", "Whitchurch"),
+      date (e.g. "Nov 2025") and a note (shows as the email's text).
+   A slot with no img shows a placeholder, so fill them in any order.
+   Copy a line to add more pieces; delete a line to remove one.
+   ===================================================================== */
+const ME = { name: "Renz Kerr", email: "renatonavalkerr@gmail.com" };
+
+const BRANDS = {
+  "SMM": { name: "Sweet Mouthful Mixes", c: "#E2345E" },
+  "FDS": { name: "Freeze Dried Sweets", c: "#2F7DE1" },
+  "FDS Wholesale": { name: "FDS Wholesale", c: "#7A55D6" },
+  "Whitchurch": { name: "Whitchurch Sweets", c: "#1F9A6E" },
+};
+
+const CATEGORIES = [
+  { id: "emails",   label: "Email campaigns", shape: "email", icon: "mail",
+    blurb: "The weekly calendar (Sweets of the Week on Monday, new sweets on Thursday, a Sunday promo) plus the big seasonal pushes.",
+    subs: ["Promotional", "Product launch", "Holidays", "Black Friday", "Cyber Monday"] },
+  { id: "flows",    label: "Flows", shape: "email", icon: "flow",
+    blurb: "Automated series that run in the background and bring in orders every day. Open one to read the whole thread.",
+    subs: ["Welcome series", "Abandoned cart", "Post-purchase", "Win-back"] },
+  { id: "popups",   label: "Pop-ups & forms", shape: "popup", icon: "pop",
+    blurb: "Sign-up pop-ups and forms that grow the list.", subs: [] },
+  { id: "gifs",     label: "Email GIFs", shape: "gif", icon: "gif",
+    blurb: "Animated heroes, countdowns and product spins made for the inbox.", subs: [] },
+  { id: "web",      label: "Website updates", shape: "web", icon: "web",
+    blurb: "Homepage takeovers and landing pages for the big moments of the year.",
+    subs: ["Black Friday", "Christmas", "Landing pages"] },
+  { id: "banners",  label: "Banners & slideshows", shape: "banner", icon: "banner",
+    blurb: "Homepage slideshows, collection banners and promo strips.", subs: [] },
+  { id: "stories",  label: "Instagram stories", shape: "story", icon: "story",
+    blurb: "Promo stories for launches, flash sales and delivery cut-offs.", subs: [] },
+  { id: "products", label: "Product designs", shape: "product", icon: "bag",
+    blurb: "Product images, packaging and labels.", subs: [] },
+];
+
+const WORK = [
+  // ---- Email campaigns
+  { cat: "emails", sub: "Black Friday", title: "Black Friday early access", img: "", brand: "", date: "", note: "" },
+  { cat: "emails", sub: "Black Friday", title: "Black Friday: final hours", img: "", brand: "", date: "", note: "" },
+  { cat: "emails", sub: "Cyber Monday", title: "Cyber Monday last chance", img: "", brand: "", date: "", note: "" },
+  { cat: "emails", sub: "Holidays", title: "Christmas gift guide", img: "", brand: "", date: "", note: "" },
+  { cat: "emails", sub: "Holidays", title: "Christmas delivery cut-off", img: "", brand: "", date: "", note: "" },
+  { cat: "emails", sub: "Holidays", title: "Halloween pick 'n' mix", img: "", brand: "", date: "", note: "" },
+  { cat: "emails", sub: "Promotional", title: "Sunday flash sale", img: "", brand: "", date: "", note: "" },
+  { cat: "emails", sub: "Product launch", title: "New sweets Thursday", img: "", brand: "", date: "", note: "" },
+  { cat: "emails", sub: "Product launch", title: "Sweets of the Week", img: "", brand: "", date: "", note: "" },
+  // ---- Flows (one image per email in steps)
+  { cat: "flows", sub: "Welcome series", title: "Welcome series", brand: "", date: "", note: "",
+    steps: [{ label: "Welcome + discount", when: "Day 0", img: "" }, { label: "Bestsellers", when: "Day 2", img: "" }, { label: "Build your mix", when: "Day 5", img: "" }] },
+  { cat: "flows", sub: "Abandoned cart", title: "Abandoned cart", brand: "", date: "", note: "",
+    steps: [{ label: "Still thinking?", when: "4 hours", img: "" }, { label: "Last call", when: "Day 1", img: "" }] },
+  { cat: "flows", sub: "Post-purchase", title: "Post-purchase thank you", brand: "", date: "", note: "",
+    steps: [{ label: "Thank you", when: "Day 0", img: "" }, { label: "Review request", when: "Day 10", img: "" }] },
+  { cat: "flows", sub: "Win-back", title: "Win-back", brand: "", date: "", note: "",
+    steps: [{ label: "We miss you", when: "Day 90", img: "" }] },
+  // ---- Pop-ups
+  { cat: "popups", title: "Welcome discount pop-up", img: "", brand: "", date: "", note: "" },
+  { cat: "popups", title: "Black Friday early-access sign-up", img: "", brand: "", date: "", note: "" },
+  { cat: "popups", title: "Exit-intent offer", img: "", brand: "", date: "", note: "" },
+  // ---- GIFs
+  { cat: "gifs", title: "Animated email hero", img: "", brand: "", date: "", note: "" },
+  { cat: "gifs", title: "Sale countdown", img: "", brand: "", date: "", note: "" },
+  // ---- Website updates
+  { cat: "web", sub: "Black Friday", title: "Black Friday homepage takeover", img: "", brand: "", date: "", note: "" },
+  { cat: "web", sub: "Christmas", title: "Christmas homepage", img: "", brand: "", date: "", note: "" },
+  { cat: "web", sub: "Landing pages", title: "Campaign landing page", img: "", brand: "", date: "", note: "" },
+  // ---- Banners
+  { cat: "banners", title: "Homepage slideshow", img: "", brand: "", date: "", note: "" },
+  { cat: "banners", title: "Collection banners", img: "", brand: "", date: "", note: "" },
+  { cat: "banners", title: "Wholesale banners", img: "", brand: "", date: "", note: "" },
+  // ---- Instagram stories
+  { cat: "stories", title: "Flash sale story", img: "", brand: "", date: "", note: "" },
+  { cat: "stories", title: "New sweets story", img: "", brand: "", date: "", note: "" },
+  { cat: "stories", title: "Christmas cut-off story", img: "", brand: "", date: "", note: "" },
+  { cat: "stories", title: "Black Friday story", img: "", brand: "", date: "", note: "" },
+  // ---- Product designs
+  { cat: "products", title: "Product images with dietary badges", img: "", brand: "", date: "", note: "" },
+  { cat: "products", title: "Pick 'n' mix bag design", img: "", brand: "", date: "", note: "" },
+  { cat: "products", title: "Wholesale back-of-bag label", img: "", brand: "", date: "", note: "" },
+];
+
+// The "Sent" folder: tools I built (real, on GitHub)
+const TOOLS = [
+  { title: "Stockroom", tech: "Python · Shopify Admin API", link: "https://github.com/renznavalkerr-bit/stockroom",
+    note: "Turns the warehouse's sold-out and back-in-stock list into Shopify updates, with a preview first and one-click undo." },
+  { title: "Stamp", tech: "JavaScript · Canvas", link: "https://github.com/renznavalkerr-bit/stamp",
+    note: "Batch-adds the watermark and dietary badges (GF, Vegan, Vegetarian, Dairy free, Halal) to product photos, ready for Shopify." },
+  { title: "Labelmaker", tech: "Python · PDF", link: "https://github.com/renznavalkerr-bit/labelmaker",
+    note: "Makes print-ready label sheets with barcodes, nutrition tables and bold allergens for wholesale bags." },
+  { title: "Mixreel", tech: "Python · ffmpeg · Whisper", link: "https://github.com/renznavalkerr-bit/mixreel",
+    note: "A local video editor for promo reels: trim, join, captions, auto subtitles and music, sized for Reels and TikTok." },
+];
+
+/* ===================================================================== */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ICON = {
+  inbox: '<path d="M2.5 9.5 4.5 3h7l2 6.5V13h-11z"/><path d="M2.5 9.5H6l.8 1.5h2.4l.8-1.5h3.5"/>',
+  mail: '<rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/>',
+  flow: '<circle cx="4" cy="4" r="1.8"/><circle cx="4" cy="12" r="1.8"/><circle cx="12" cy="8" r="1.8"/><path d="M4 6v4M5.6 4.8 10.4 7M5.6 11.2 10.4 9"/>',
+  pop: '<rect x="2" y="2.5" width="12" height="11" rx="1.5"/><rect x="5" y="5.5" width="6" height="5" rx="1"/>',
+  gif: '<rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m6.5 6 3.5 2-3.5 2z"/>',
+  web: '<rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 5.5h12"/>',
+  banner: '<rect x="1.5" y="5" width="13" height="6" rx="1.2"/><path d="M4 8h4"/>',
+  story: '<rect x="4.5" y="1.5" width="7" height="13" rx="1.6"/><path d="M6.5 3.5h3"/>',
+  bag: '<path d="M3 5.5h10l-.8 8H3.8z"/><path d="M5.8 5.5V4.2a2.2 2.2 0 0 1 4.4 0v1.3"/>',
+  sent: '<path d="M14 2 2 7l5 2 2 5z"/><path d="m7 9 7-7"/>',
+  star: '<path d="m8 2 1.8 3.8 4.2.5-3.1 2.9.8 4.1L8 11.3 4.3 13.3l.8-4.1L2 6.3l4.2-.5z"/>',
+};
+const svg = (k) => `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICON[k]}</svg>`;
+const SUBDOT = { "Black Friday": "#18151F", "Cyber Monday": "#2F7DE1", "Holidays": "#1F9A6E", "Christmas": "#1F9A6E", "Promotional": "#E2345E", "Product launch": "#D9921A" };
+const RATIO = { email: [600, 860], popup: [560, 560], gif: [600, 400], web: [1200, 760], banner: [1200, 420], story: [360, 640], product: [600, 600] };
+
+// Build the message list
+const MSGS = [];
+MSGS.push({ id: "hello", kind: "hello", pinned: true, from: ME.name, title: "Hi, I'm Renz. Here's my work.",
+  prev: "Ecommerce & email marketing for UK sweet brands since 2022. £800K+ attributed to email, 24,000+ orders, 200K+ subscribers. Start here." });
+WORK.forEach((w, i) => {
+  const C = CATEGORIES.find((c) => c.id === w.cat);
+  const b = BRANDS[w.brand];
+  const hasImg = !!(w.img || (w.steps || []).some((s) => s.img));
+  MSGS.push({ id: w.cat + "-" + i, kind: w.steps ? "thread" : "piece", w, C, hasImg,
+    from: b ? b.name : ME.name, title: w.title,
+    prev: w.note || (hasImg ? C.blurb : `${C.label}${w.sub ? " · " + w.sub : ""}. Image coming soon.`) });
+});
+TOOLS.forEach((t, i) => MSGS.push({ id: "tool-" + i, kind: "tool", t, from: ME.name, title: `${t.title}: ${t.tech.split(" · ")[0]} tool`, prev: t.note }));
+
+let folder = "inbox", sub = "", query = "", sel = "hello", shown = [];
+const read = new Set();
+
+function folderCount(id) {
+  if (id === "inbox") return MSGS.filter((m) => m.kind !== "tool").length;
+  if (id === "sent") return TOOLS.length;
+  if (id.startsWith("brand:")) return MSGS.filter((m) => m.w && m.w.brand === id.slice(6)).length;
+  return WORK.filter((w) => w.cat === id).length;
+}
+function renderFolders() {
+  const f = (id, label, icon, extra = "") => `<button class="f" data-f="${id}" aria-current="${folder === id && !sub}">${svg(icon)}<span>${esc(label)}</span><small>${folderCount(id)}</small></button>${extra}`;
+  let h = f("inbox", "Inbox", "inbox");
+  h += `<div class="sh">Folders</div>`;
+  for (const c of CATEGORIES) {
+    let subs = "";
+    if (c.subs.length && folder === c.id) subs = c.subs.map((s) => `<button class="f sub" data-f="${c.id}" data-sub="${esc(s)}" style="--dot:${SUBDOT[s] || "#8A8494"}" aria-current="${sub === s}"><span>${esc(s)}</span><small>${WORK.filter((w) => w.cat === c.id && w.sub === s).length}</small></button>`).join("");
+    h += f(c.id, c.label, c.icon, subs);
+  }
+  h += f("sent", "Sent: tools I built", "sent");
+  const used = Object.keys(BRANDS).filter((k) => WORK.some((w) => w.brand === k));
+  h += `<div class="sh">Brands</div>`;
+  h += Object.entries(BRANDS).map(([k, b]) => `<button class="f lab" data-f="brand:${esc(k)}" aria-current="${folder === "brand:" + k}"><i style="background:${b.c}"></i><span>${esc(b.name)}</span><small>${folderCount("brand:" + k) || ""}</small></button>`).join("");
+  $("#folders").innerHTML = h;
+}
+
+function inFolder(m) {
+  if (folder === "inbox") return m.kind !== "tool";
+  if (folder === "sent") return m.kind === "tool";
+  if (folder.startsWith("brand:")) return m.w && m.w.brand === folder.slice(6);
+  return m.w && m.w.cat === folder && (!sub || m.w.sub === sub);
+}
+function matches(m) {
+  if (!query) return true;
+  const hay = [m.title, m.prev, m.from, m.w && m.w.sub, m.C && m.C.label, m.t && m.t.tech].join(" ").toLowerCase();
+  return query.toLowerCase().split(/\s+/).every((t) => hay.includes(t));
+}
+function chipsFor(m) {
+  const out = [];
+  if (m.C) out.push(`<span class="chip">${esc(m.C.label)}</span>`);
+  if (m.w && m.w.sub && m.w.sub !== m.w.title) out.push(`<span class="chip b" style="--c:${SUBDOT[m.w.sub] || "#8A8494"}">${esc(m.w.sub)}</span>`);
+  if (m.w && BRANDS[m.w.brand]) out.push(`<span class="chip b" style="--c:${BRANDS[m.w.brand].c}">${esc(m.w.brand)}</span>`);
+  if (m.t) out.push(`<span class="chip">${esc(m.t.tech)}</span>`);
+  return out.join("");
+}
+function renderList() {
+  shown = MSGS.filter((m) => (query ? (m.kind !== "tool" || true) : inFolder(m)) && matches(m));
+  if (query) shown = shown.filter((m) => folder === "inbox" || folder === "sent" ? true : inFolder(m));
+  const C = CATEGORIES.find((c) => c.id === folder);
+  const title = query ? `Search: “${query}”` : folder === "inbox" ? "Inbox" : folder === "sent" ? "Sent: tools I built" : folder.startsWith("brand:") ? BRANDS[folder.slice(6)].name : (sub ? `${C.label} / ${sub}` : C.label);
+  const unread = shown.filter((m) => !read.has(m.id)).length;
+  $("#lTitle").innerHTML = `${esc(title)} <small>${shown.length} · ${unread} unread</small>`;
+  $("#lBlurb").textContent = query ? "Across every folder." : folder === "inbox" ? "Everything I've made, newest work first. Pick a folder on the left to narrow it down." : folder === "sent" ? "Small apps I built to speed up my own ecommerce work. The code is on GitHub." : folder.startsWith("brand:") ? "Work for this brand." : C.blurb;
+  $("#rows").innerHTML = shown.length ? shown.map((m) => {
+    const thread = m.kind === "thread" ? `<span>${m.w.steps.length}</span>` : "";
+    const clip = m.hasImg ? `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m13 7.5-5.3 5.3a3.2 3.2 0 0 1-4.5-4.5l5.8-5.8a2.1 2.1 0 0 1 3 3L6.3 11.2a1 1 0 0 1-1.5-1.5L10 4.5"/></svg>` : "";
+    const when = m.pinned ? `<span class="pin">${svg("star")}</span>` : esc(m.w ? m.w.date : "");
+    return `<button class="row${read.has(m.id) ? " read" : ""}" role="option" data-id="${m.id}" aria-selected="${m.id === sel}">
+      <span class="dot"></span><span class="from">${esc(m.from)}${thread ? ` <span style="color:var(--mute);font-weight:500">(${m.w.steps.length})</span>` : ""}</span><span class="when">${clip}${when}</span>
+      <span class="subj">${esc(m.title)}</span><span class="prev">${esc(m.prev)}</span>
+      ${chipsFor(m) && folder === "inbox" && !query ? `<span class="chips">${chipsFor(m)}</span>` : ""}
+    </button>`;
+  }).join("") : `<div class="empty">Nothing in here yet.</div>`;
+}
+
+function ph(shape, title) {
+  const [w, h] = RATIO[shape] || RATIO.email;
+  const maxW = Math.min(w, shape === "story" ? 320 : shape === "email" ? 560 : 820);
+  return `<div class="ph" style="width:min(100%,${maxW}px);aspect-ratio:${w}/${h}"><div><b>Attachment coming soon</b><span style="font-size:12.5px">Add <code>img: "images/….png"</code><br>to “${esc(title)}”</span></div></div>`;
+}
+function att(img, shape, title) {
+  if (!img) return ph(shape, title);
+  const name = img.split("/").pop();
+  return `<img src="${esc(img)}" alt="${esc(title)}" style="max-width:min(100%,${shape === "story" ? 360 : shape === "email" ? 640 : 1000}px)"><div class="attline">📎 ${esc(name)}</div>`;
+}
+function hdr(m, chips = true) {
+  const b = m.w && BRANDS[m.w.brand];
+  const from = b ? `${esc(ME.name)} <span class="to">for ${esc(b.name)}</span>` : esc(ME.name);
+  return `<div class="hdr"><span class="av">RK</span><div class="fromline"><b>${from}</b> <span class="addr">&lt;${esc(ME.email)}&gt;</span></div><div class="meta">${chips ? chipsFor(m) : ""}</div><div class="to">to you${m.w && m.w.date ? ` · ${esc(m.w.date)}` : ""}</div></div>`;
+}
+function renderMsg() {
+  const m = MSGS.find((x) => x.id === sel) || MSGS[0];
+  read.add(m.id);
+  const i = shown.findIndex((x) => x.id === m.id);
+  $("#pos").textContent = i >= 0 ? `${i + 1} of ${shown.length}` : "";
+  let h = `<h1>${esc(m.title)}</h1>` + hdr(m, m.kind !== "hello");
+  if (m.kind === "hello") {
+    h += `<div class="body">
+      <p>Hi there,</p>
+      <p>I'm Renz, a BSIT graduate who fell for ecommerce. Since March 2022 I've run the online side of three UK sweet brands (Sweet Mouthful Mixes, Freeze Dried Sweets and FDS Wholesale), and since October 2026 I've also led ecommerce and creative part-time for Whitchurch Sweets.</p>
+      <p>I like owning the whole loop: plan the Black Friday calendar, design the emails and the homepage takeover, build the pop-up, set up the discounts, then check what actually sold. When a job gets repetitive, I build a tool for it.</p>
+      <p>Everything I make lives in this inbox. The folders on the left sort it by type: campaigns, flows, pop-ups, GIFs, homepages, banners, stories and product designs.</p>
+    </div>
+    <div class="report"><div class="rh"><span>Campaign report</span><span>Last 2 years</span></div><div class="grid">
+      <div><b>£800K+</b><span>placed-order value attributed to email</span></div>
+      <div><b>24,000+</b><span>orders from those campaigns</span></div>
+      <div><b>200K+</b><span>subscribers across the brands</span></div>
+      <div><b>1,000+</b><span>SKUs managed on Shopify</span></div>
+    </div></div>
+    <div class="h3">Experience</div>
+    <div class="xp">
+      <div><small>2022 – now</small><span><b>Senior Ecommerce &amp; Email Marketing Specialist</b><br>Sweet Mouthful Mixes, Freeze Dried Sweets, FDS Wholesale · UK, remote</span></div>
+      <div><small>2026 – now</small><span><b>Ecommerce &amp; Creative Lead</b> (part-time)<br>Whitchurch Sweets · UK, remote</span></div>
+      <div><small>2021 – 2022</small><span><b>MIS Assistant</b><br>CHED Pampanga</span></div>
+    </div>
+    <div class="h3">What I use</div>
+    <div class="tags">${["Shopify", "Liquid & theme edits", "Klaviyo", "Spoks", "Flows & segmentation", "Pop-ups & sign-up forms", "A/B testing", "Recharge", "TikTok Shop", "Etsy", "Faire", "Meta Business Suite", "Photoshop", "Canva", "HTML & CSS", "Python", "ShipStation", "Airtable", "Google Workspace"].map((s) => `<span>${esc(s)}</span>`).join("")}</div>
+    <p style="font-size:13px;color:var(--mute);margin-bottom:22px">TestGorilla Email Marketing: 96th percentile (2026).</p>
+    <div class="body"><p class="sig">Cheers,<br>Renz<br><span style="font:12px var(--mono);color:var(--mute)">San Fernando, Pampanga · working UK hours</span></p></div>
+    <div class="acts"><button class="btn" data-compose>Reply to Renz</button><button class="btn ghost" data-f="emails">Open Email campaigns</button></div>`;
+  } else if (m.kind === "thread") {
+    if (m.w.note) h += `<div class="body"><p>${esc(m.w.note)}</p></div>`;
+    h += `<div class="thread">${m.w.steps.map((s, k) => `<details class="tm" ${k === 0 ? "open" : ""}><summary><span class="av">RK</span><b>Email ${k + 1}: ${esc(s.label)}</b><small>${esc(s.when || "")}</small></summary><div class="tb">${att(s.img, "email", `${m.w.title}, email ${k + 1}`)}</div></details>`).join("")}</div>`;
+  } else if (m.kind === "tool") {
+    h += `<div class="body"><p>${esc(m.t.note)}</p></div><div class="tool"><b>${esc(m.t.title)}</b><br>${esc(m.t.tech)}<br>Runs locally · open source</div><div class="acts"><a class="btn" href="${esc(m.t.link)}" target="_blank" rel="noopener">View the code on GitHub</a></div>`;
+  } else {
+    if (m.w.note) h += `<div class="body"><p>${esc(m.w.note)}</p></div>`;
+    h += `<div class="att">${att(m.w.img, m.C.shape, m.w.title)}</div>`;
+  }
+  $("#msg").innerHTML = h;
+  $("#reader").scrollTop = 0;
+}
+
+function go(id, { focusRow = false } = {}) {
+  sel = id; renderList(); renderMsg();
+  $("#app").classList.add("reading");
+  const r = document.querySelector(`.row[data-id="${CSS.escape(id)}"]`);
+  if (r) { r.scrollIntoView({ block: "nearest" }); if (focusRow) r.focus(); }
+}
+function setFolder(f, s = "", keepHash) {
+  folder = f; sub = s; query = ""; $("#q").value = "";
+  renderFolders(); renderList();
+  if (!shown.some((m) => m.id === sel) && shown[0]) { sel = shown[0].id; renderList(); renderMsg(); }
+  $("#app").classList.remove("drawer", "reading");
+  const h = f === "inbox" ? "" : f.startsWith("brand:") ? "" : f;
+  if (!keepHash) history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+}
+function step(d) {
+  const i = shown.findIndex((m) => m.id === sel);
+  const n = shown[(i + d + shown.length) % shown.length];
+  if (n) go(n.id, { focusRow: false });
+}
+
+// compose
+function compose(subject) {
+  $("#cmp").hidden = false;
+  if (subject) $("#cSubj").value = subject;
+  const t = $("#cBody"); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+  updateSend();
+}
+function updateSend() {
+  $("#cSend").href = `mailto:${ME.email}?subject=${encodeURIComponent($("#cSubj").value)}&body=${encodeURIComponent($("#cBody").value)}`;
+}
+
+// events
+document.addEventListener("click", (e) => {
+  const f = e.target.closest("[data-f]");
+  if (f) { e.preventDefault(); setFolder(f.dataset.f, f.dataset.sub || ""); return; }
+  const r = e.target.closest(".row");
+  if (r) { go(r.dataset.id); return; }
+  const o = e.target.closest("[data-open]");
+  if (o) { e.preventDefault(); setFolder("inbox"); go(o.dataset.open); return; }
+  if (e.target.closest("[data-compose]")) compose();
+});
+$("#composeBtn").onclick = () => { $("#app").classList.remove("drawer"); compose("Let's talk about a role"); };
+$("#reply").onclick = () => { const m = MSGS.find((x) => x.id === sel); compose("Re: " + m.title); };
+$("#cmpX").onclick = () => { $("#cmp").hidden = true; };
+$("#cSubj").oninput = updateSend; $("#cBody").oninput = updateSend;
+$("#prev").onclick = () => step(-1);
+$("#next").onclick = () => step(1);
+$("#back").onclick = () => { $("#app").classList.remove("reading"); };
+$("#menu").onclick = () => $("#app").classList.toggle("drawer");
+$("#scrim").onclick = () => $("#app").classList.remove("drawer");
+$("#q").addEventListener("input", (e) => {
+  query = e.target.value.trim();
+  if (query) { folder = "inbox"; sub = ""; renderFolders(); }
+  renderList();
+});
+document.addEventListener("keydown", (e) => {
+  const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if (e.key === "Escape") { if (!$("#cmp").hidden) $("#cmp").hidden = true; else if (typing) document.activeElement.blur(); else $("#app").classList.remove("reading", "drawer"); return; }
+  if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "/") { e.preventDefault(); $("#q").focus(); }
+  else if (e.key === "j" || e.key === "ArrowDown") { e.preventDefault(); step(1); }
+  else if (e.key === "k" || e.key === "ArrowUp") { e.preventDefault(); step(-1); }
+  else if (e.key === "c") { e.preventDefault(); compose(); }
+  else if (e.key === "r") { e.preventDefault(); $("#reply").click(); }
+});
+function fromHash() {
+  const h = location.hash.slice(1);
+  if (h === "sent" || CATEGORIES.some((c) => c.id === h)) setFolder(h, "", true);
+  else if (h === "hello" || h === "about") { setFolder("inbox", "", true); go("hello"); }
+  else if (h === "contact") { setFolder("inbox", "", true); compose(); }
+}
+window.addEventListener("hashchange", fromHash);
+
+renderFolders(); renderList(); renderMsg();
+fromHash();
+$("#app").classList.remove("reading");
+</script>
+</body>
+</html>
