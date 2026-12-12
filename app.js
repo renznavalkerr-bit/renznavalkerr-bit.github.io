@@ -39,16 +39,19 @@ function watchVids(root) { if (vidIO && root) root.querySelectorAll("video").for
 // Titles show with each word capitalised: "Best sellers" -> "Best Sellers"
 const titleCase = (t) => String(t || "").replace(/(^|[\s(\/-])([a-z])/g, (m, p, c) => p + c.toUpperCase());
 function firstImg(w) { return w.img || (w.steps || []).map((s) => s.img).find(Boolean) || ""; }
+// A piece counts as real work if it has an image, or is a case study
+const real = (w) => firstImg(w) || w.case;
 function brandNames(w) { return [].concat(w.brand || []).map((b) => BRANDS[b] || "").filter(Boolean).join(" + "); }
 function metaLine(w) { return [w.C.label, w.sub && w.sub !== w.title ? w.sub : "", brandNames(w), w.year].filter(Boolean).join(" · "); }
 
 // Placeholders show only while a category has no real work, and never when a brand is picked.
 function pieces(catId, brandId, subName) {
   const list = WORK.filter((w) => (catId === "all" || w.cat === catId) && (!subName || subName === "All" || w.sub === subName));
-  if (brandId !== "all") return list.filter((w) => firstImg(w) && brandsOf(w).includes(brandId));
-  const real = new Set(WORK.filter(firstImg).map((w) => w.cat));
-  const out = list.filter((w) => firstImg(w) || !real.has(w.cat));
-  return [...out.filter(firstImg), ...out.filter((w) => !firstImg(w))]; // real work first
+  // Case studies show under any brand while the Emails type is picked
+  if (brandId !== "all") return list.filter((w) => real(w) && (brandsOf(w).includes(brandId) || (w.case && catId === "emails")));
+  const hasReal = new Set(WORK.filter(real).map((w) => w.cat));
+  const out = list.filter((w) => real(w) || !hasReal.has(w.cat));
+  return [...out.filter((w) => w.case), ...out.filter((w) => real(w) && !w.case), ...out.filter((w) => !real(w))]; // case studies, then real work, then placeholders
 }
 
 /* ---------- Home: one card per category, linking to the work page ---------- */
@@ -120,7 +123,17 @@ function place(from, to, pop) {
   if (pop) added.forEach((t, k) => { t.style.animationDelay = Math.min(k, 8) * 50 + "ms"; t.classList.add("pop"); });
   return added;
 }
+function caseTile(w, i) {
+  const c = w.case;
+  return `<button class="tile cstile" data-i="${i}"><div class="img cs"><span class="ck">${esc(c.kick)}</span><div class="cm"><b class="cbig">${esc(c.big)}</b><span class="clab">${esc(c.bigLabel)}</span></div><h3>${esc(titleCase(w.title))}</h3><i class="cgo">Read the case study <span aria-hidden="true">→</span></i></div><div class="cap"><div class="meta">${esc(metaLine(w))}</div></div></button>`;
+}
+function caseHTML(w) {
+  const c = w.case, n = (c.stats || []).length;
+  const bars = c.chart ? (() => { const mx = Math.max(...c.chart.bars.map((b) => b[1])); return `<div class="chart"><h3>${esc(c.chart.title)}</h3><p>${esc(c.chart.sub)}</p><div class="cb-row" style="--n:${c.chart.bars.length}">${c.chart.bars.map((b) => `<div class="cb"><span class="cv">${esc(b[2])}</span><div class="cbar"><i class="${b[3] ? "hi" : ""}" style="--h:${Math.max(3, Math.round(b[1] / mx * 100))}%"></i></div><small>${esc(b[0])}</small></div>`).join("")}</div></div>`; })() : "";
+  return `<div class="case csv"><div class="inner"><span class="kick">${esc(c.kick)}${w.year ? " · " + esc(w.year) : ""}</span><h2 class="sec-title">${esc(c.head)}</h2><p class="lede">${esc(c.lede)}</p>${n ? `<div class="case-stats" style="--n:${n}">${c.stats.map((s) => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>` : ""}${bars}<div class="how">${c.points.map((p) => `<div><h4>${esc(p[0])}</h4><p>${esc(p[1])}</p></div>`).join("")}</div>${c.fine ? `<p class="fine">${esc(c.fine)}</p>` : ""}</div></div>`;
+}
 function tileHTML(w, i) {
+  if (w.case) return caseTile(w, i);
   const img = firstImg(w), bs = brandsOf(w), g = group(bs[0]);
   const tint = g ? g.tint : TINTS[w.n % TINTS.length];
   const media = img ? imgTag(img, w.title, ' loading="lazy"', false, cat === "emails" ? "" : w.C.shape) : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Coming soon</div>`;
@@ -146,7 +159,7 @@ function setCat(id, keepHash) {
   if (!keepHash) history.replaceState(null, "", id === "all" ? location.pathname : "#" + id);
 }
 // Emails are graphics with their own hero, so their tiles show no title
-function graphicOnly(w) { return w.cat === "emails"; }
+function graphicOnly(w) { return w.cat === "emails" && !w.case; }
 function phBox(shape) { return `<div class="ph" style="aspect-ratio:${RATIO[shape]};width:min(${shape === "story" ? "340px" : shape === "email" || shape === "popup" || shape === "product" ? "460px" : "900px"},calc(100vw - 2 * var(--pad)))">Coming soon</div>`; }
 function view(i) {
   open = (i + shown.length) % shown.length;
@@ -155,9 +168,10 @@ function view(i) {
   $("#lbTitle").textContent = graphicOnly(w) ? (w.sub ? `${w.sub} email` : "Email") : titleCase(w.title);
   $("#lbMeta").textContent = metaLine(w);
   const body = $("#lbBody");
-  body.className = "lbbody" + (w.steps && w.steps.length > 1 ? " steps" : "");
+  body.className = "lbbody" + (w.case ? " casebody" : w.steps && w.steps.length > 1 ? " steps" : "");
   let h = "";
-  if (w.steps) h = w.steps.map((s, k) => `<figure><figcaption>Email ${k + 1}: ${esc(s.label)}</figcaption>${s.img ? imgTag(s.img, `${w.title}, email ${k + 1}`) : phBox("email")}</figure>`).join("");
+  if (w.case) h = caseHTML(w);
+  else if (w.steps) h = w.steps.map((s, k) => `<figure><figcaption>Email ${k + 1}: ${esc(s.label)}</figcaption>${s.img ? imgTag(s.img, `${w.title}, email ${k + 1}`) : phBox("email")}</figure>`).join("");
   else h = `<figure>${w.img ? imgTag(w.img, w.title, "", true) : phBox(w.C.shape)}</figure>`;
   body.innerHTML = h;
   const old = document.querySelector(".lbnote"); if (old) old.remove();
