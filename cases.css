@@ -86,3 +86,4 @@
 .home-cs .csnav{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:900px){.home-cs .csnav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cspage .back{padding:8px 0;margin-bottom:6px}
+.cslk-wrap{margin:22px 0 0}.cslk{display:inline-block;background:var(--brass-lt);color:var(--ink);border-radius:99px;padding:13px 24px;font-weight:600;text-decoration:none;min-height:44px;transition:transform .2s}.cslk:hover{transform:translateY(-2px)}
