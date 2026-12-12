@@ -237,6 +237,13 @@ if (isHome) {
 
 if ($("#toolList")) $("#toolList").innerHTML = TOOLS.map((t) => `<a class="tl" href="${esc(t.link)}" target="_blank" rel="noopener"><div class="top"><b>${esc(t.title)}</b><em aria-hidden="true">↗</em></div><span>${esc(t.note)}</span><small>${esc(t.tech)}</small></a>`).join("");
 if ($("#apps")) $("#apps").innerHTML = APPS.map(([n, d]) => `<span><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=64" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">${esc(n)}</span>`).join("");
+if ($("#apps")) {
+  const box = $("#apps"); box.classList.add("closed");
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "apps-more";
+  btn.setAttribute("aria-expanded", "false"); btn.textContent = "Show all " + APPS.length + " apps";
+  btn.addEventListener("click", () => { const open = box.classList.toggle("closed") === false; btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "Show fewer apps" : "Show all " + APPS.length + " apps"; });
+  box.after(btn);
+}
 if ($("#skills")) $("#skills").innerHTML = SKILLS.map((s) => `<span>${esc(s)}</span>`).join("");
 if ($("#quotes") && typeof TESTIMONIALS !== "undefined") {
   const QC = [["#E8D6D4", "var(--smm)"], ["#DCDEEA", "var(--fds)"], ["#D6DFE8", "var(--whit)"]];
@@ -254,7 +261,7 @@ if ($("#quotes") && typeof TESTIMONIALS !== "undefined") {
 }
 if ($("#csTeaser")) {
   // Homepage: a few case-study tiles that open the full cards on the case-studies page
-  $("#csTeaser").innerHTML = WORK.filter((w) => w.case).map((w, i) => ({ w, i })).slice(0, 6).map(({ w, i }) => `<a href="case-studies.html#cs${i + 1}"><b>${esc(w.case.big)}</b><span>${esc(titleCase(w.title))}</span><em>${esc(w.case.head)}</em></a>`).join("");
+  $("#csTeaser").innerHTML = WORK.filter((w) => w.case).map((w, i) => ({ w, i })).filter(({ i }) => [0, 1, 2, 4].includes(i)).map(({ w, i }) => `<a href="case-studies.html#cs${i + 1}"><b>${esc(w.case.big)}</b><span>${esc(titleCase(w.title))}</span><em>${esc(w.case.head)}</em></a>`).join("");
 }
 if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").textContent = EMAIL; }
 
