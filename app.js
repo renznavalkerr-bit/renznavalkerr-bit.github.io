@@ -252,6 +252,10 @@ if ($("#quotes") && typeof TESTIMONIALS !== "undefined") {
   });
   if (typeof LINKEDIN_RECS !== "undefined" && $("#recsLink")) $("#recsLink").href = LINKEDIN_RECS;
 }
+if ($("#csTeaser")) {
+  // Homepage: a few case-study tiles that open the full cards on the case-studies page
+  $("#csTeaser").innerHTML = WORK.filter((w) => w.case).map((w, i) => ({ w, i })).slice(0, 6).map(({ w, i }) => `<a href="case-studies.html#cs${i + 1}"><b>${esc(w.case.big)}</b><span>${esc(titleCase(w.title))}</span><em>${esc(w.case.head)}</em></a>`).join("");
+}
 if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").textContent = EMAIL; }
 
 // Auto-add images from the repo (only on the live github.io site)
