@@ -82,3 +82,4 @@
 .home-cs .csnav em{display:block;font-style:normal;margin-top:6px;font-size:13px;line-height:1.3;font-weight:400;color:var(--ink2)}
 .home-cs .lead{max-width:60ch;margin:6px 0 0;color:var(--ink2);font-size:17px}
 .home-cs .csmore{display:inline-block;margin-top:18px;background:var(--midnight);color:#F4F0E8;border-radius:99px;padding:13px 24px;font-weight:600;text-decoration:none}
+.home-cs{margin-bottom:clamp(48px,7vw,96px)}
