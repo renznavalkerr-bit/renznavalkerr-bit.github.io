@@ -111,5 +111,5 @@
 .offclock span{color:#AEB8C6;font-size:16px}
 .offclock em{margin-left:auto;font-style:normal;font-weight:600;color:var(--brass-lt);white-space:nowrap;transition:transform .2s}
 .offclock:hover em{transform:translateX(4px)}
-@media (max-width:600px){.offclock em{display:none}.offclock span{font-size:15px}}
+@media (max-width:600px){.offclock{flex-wrap:wrap}.offclock>span:not(.oc-ic){flex:1 1 0;min-width:0}.offclock em{flex-basis:100%;margin-left:0;padding-left:2px}.offclock span{font-size:15px}}
 @keyframes ocspin{to{rotate:360deg}}
