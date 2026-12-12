@@ -213,12 +213,12 @@ const TOOLS = [
 ];
 
 // Apps I use: the icon is each app's own site icon, looked up from its domain.
+// The first twelve show on desktop (the first six on mobile) until "Show all" is tapped, so the core stack goes first.
 const APPS = [
-  ["Shopify", "shopify.com"], ["Klaviyo", "klaviyo.com"], ["Spoks", "spoks.com"], ["EmailOctopus", "emailoctopus.com"],
-  ["Canva", "canva.com"], ["Photoshop", "adobe.com"], ["Meta Business", "meta.com"], ["TikTok Shop", "tiktok.com"],
-  ["Etsy", "etsy.com"], ["Faire", "faire.com"], ["Recharge", "rechargepayments.com"], ["ShipStation", "shipstation.com"],
-  ["Airtable", "airtable.com"], ["Trello", "trello.com"], ["Google Workspace", "workspace.google.com"], ["Python", "python.org"],
-  ["Claude", "claude.ai"], ["ChatGPT", "chatgpt.com"],
+  ["Shopify", "shopify.com"], ["Klaviyo", "klaviyo.com"], ["Spoks", "spoks.com"], ["Canva", "canva.com"], ["Photoshop", "adobe.com"], ["GitHub", "github.com"],
+  ["EmailOctopus", "emailoctopus.com"], ["Meta Business", "meta.com"], ["TikTok Shop", "tiktok.com"], ["Etsy", "etsy.com"], ["Faire", "faire.com"], ["ShipStation", "shipstation.com"],
+  ["Recharge", "rechargepayments.com"], ["Airtable", "airtable.com"], ["Trello", "trello.com"], ["Google Workspace", "workspace.google.com"], ["Microsoft Office", "office.com"], ["Instagram", "instagram.com"],
+  ["Facebook", "facebook.com"], ["Python", "python.org"], ["ffmpeg", "ffmpeg.org"], ["Whisper", "openai.com"], ["Claude", "claude.ai"], ["ChatGPT", "chatgpt.com"],
 ];
 const SKILLS = ["Flows & segmentation", "Pop-ups & forms", "A/B testing", "Liquid & theme edits", "HTML & CSS"];
 
