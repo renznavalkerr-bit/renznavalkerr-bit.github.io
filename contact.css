@@ -28,3 +28,8 @@
 @media (max-width:1100px){.about .apps{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:600px){.about .apps{grid-template-columns:repeat(2,minmax(0,1fr))}.about .apps span{white-space:normal;font-size:14px}}
 .about .note{font-size:15px}
+
+.about .apps.closed span:nth-child(n+13){display:none}
+@media (max-width:600px){.about .apps.closed span:nth-child(n+7){display:none}}
+.apps-more{margin:12px 0 0;background:transparent;border:1.5px solid currentColor;color:inherit;font:inherit;font-weight:600;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer;opacity:.9}
+.apps-more:hover{opacity:1}
