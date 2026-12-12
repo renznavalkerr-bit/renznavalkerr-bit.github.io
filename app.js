@@ -194,7 +194,7 @@ if (isWork) {
   $("#subSel").addEventListener("change", (e) => { sub = e.target.value; render(); });
   $("#grid").addEventListener("click", (e) => { const t = e.target.closest(".tile"); if (t) view(+t.dataset.i); });
   // "More case studies" strip, shown only under the Emails type
-  $("#grid").insertAdjacentHTML("beforebegin", `<a class="cslink" id="csLink" href="case-studies.html" hidden><span><b>Case studies</b>Real numbers, graphs and playbooks behind the emails</span><i>More case studies <em aria-hidden="true">→</em></i></a>`);
+  $("#grid").insertAdjacentHTML("beforebegin", `<a class="cslink" id="csLink" href="case-studies.html" hidden><span><b>Case studies</b>Real numbers and graphs behind the emails</span><i>More case studies <em aria-hidden="true">→</em></i></a>`);
   // "View more" under the grid
   $("#grid").insertAdjacentHTML("afterend", `<div class="morewrap"><button type="button" class="morebtn" id="moreBtn" hidden></button></div>`);
   $("#moreBtn").addEventListener("click", showMore);
@@ -225,7 +225,7 @@ if (isWork) {
     else if (e.key === "ArrowRight") view(open + 1);
     else if (e.key === "ArrowLeft") view(open - 1);
   });
-  const fromHash = () => { const h = location.hash.slice(1); setCat(CATEGORIES.some((c) => c.id === h) ? h : "all", true); };
+  const fromHash = () => { let raw = location.hash.slice(1); try { raw = decodeURIComponent(raw); } catch (e) {} const [h, s] = raw.split("~"); setCat(CATEGORIES.some((c) => c.id === h) ? h : "all", true); const C = CATEGORIES.find((c) => c.id === h); if (s && C && C.subs.includes(s)) { sub = s; render(); } };
   window.addEventListener("hashchange", fromHash);
   fromHash();
 }
