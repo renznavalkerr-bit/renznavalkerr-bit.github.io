@@ -193,8 +193,8 @@ if (isWork) {
   $("#catSel").addEventListener("change", (e) => setCat(e.target.value));
   $("#subSel").addEventListener("change", (e) => { sub = e.target.value; render(); });
   $("#grid").addEventListener("click", (e) => { const t = e.target.closest(".tile"); if (t) view(+t.dataset.i); });
-  // "More case studies" strip, shown only under the Emails type
-  $("#grid").insertAdjacentHTML("beforebegin", `<a class="cslink" id="csLink" href="case-studies.html" hidden><span><b>Case studies</b>Real numbers and graphs behind the emails</span><i>More case studies <em aria-hidden="true">→</em></i></a>`);
+  // "More results" strip, shown only under the Emails type
+  $("#grid").insertAdjacentHTML("beforebegin", `<a class="cslink" id="csLink" href="case-studies.html" hidden><span><b>Results &amp; Insights</b>Real numbers and graphs behind the emails</span><i>More results <em aria-hidden="true">→</em></i></a>`);
   // "View more" under the grid
   $("#grid").insertAdjacentHTML("afterend", `<div class="morewrap"><button type="button" class="morebtn" id="moreBtn" hidden></button></div>`);
   $("#moreBtn").addEventListener("click", showMore);
