@@ -29,7 +29,7 @@ const BRANDS = { "SMM": "Sweet Mouthful Mixes", "FDS": "Freeze Dried Sweets", "F
 const CATEGORIES = [
   { id: "emails",   label: "Emails", shape: "email",
     blurb: "The weekly calendar (Sweets of the Week on Monday, new sweets on Thursday, a Sunday promo) plus the big seasonal pushes.",
-    subs: ["Case studies", "Promotional", "Product launch", "Holidays", "BFCM 2026"] },
+    subs: ["Promotional", "Product launch", "Holidays", "BFCM 2026"] },
   { id: "flows",    label: "Flows", shape: "email",
     blurb: "Automated series that bring in orders every day. Open one to see every email in it.",
     subs: ["Welcome series", "Abandoned cart", "Post-purchase", "Win-back"] },
