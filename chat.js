@@ -26,5 +26,8 @@
   btn.addEventListener("click", () => set(panel.hidden));
   root.querySelector(".chat-x").addEventListener("click", () => { set(false); btn.focus(); });
   root.querySelector(".msg").addEventListener("click", (e) => { const f = document.getElementById("enq"); if (!f) return; e.preventDefault(); set(false); f.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => f.querySelector("input").focus({ preventScroll: true }), 600); });
+  // On phones the bubble waits until you scroll, so it never covers the first screen (refine.css)
+  const wait = () => root.classList.toggle("wait", scrollY < 300);
+  addEventListener("scroll", wait, { passive: true }); wait();
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
 })();

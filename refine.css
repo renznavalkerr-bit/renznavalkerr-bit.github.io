@@ -1,0 +1,60 @@
+/* Design refinements, loaded last on every page. Words and colours stay as they are in the other files. */
+:root{--mute:#5C6676}
+h1,h2,h3,.sec-title{text-wrap:balance}
+p{text-wrap:pretty}
+.sec-title,.contact h2{letter-spacing:-.035em}
+.hero h1{letter-spacing:-.04em}
+.hero h1 span{letter-spacing:-.025em}
+
+/* Home: keep the corner circle off the photo */
+.hero .s1{right:-70px;top:-100px}
+@media (max-width:600px){.hero .s1{right:-60px;top:-72px}}
+
+/* Home: a category with nothing in it yet goes last */
+.card.soon{order:1}
+
+/* Small print people actually need to read */
+.home-cs .csnav span,.home-cs .csnav em,.cspage .csnav span,.enq small{font-size:14px}
+
+/* Kind words: both cards line up, until one is opened */
+.qgrid:not(:has(.q.open)){align-items:stretch}
+.q{display:flex;flex-direction:column;align-items:flex-start}
+.q figcaption{align-self:stretch;margin-top:auto}
+.qmore{margin-bottom:22px}
+
+/* About: apps and skills sit under the jobs, filling the empty half */
+@media (min-width:901px){
+  .about .inner{grid-template-rows:auto 1fr;row-gap:0}
+  .about .inner > div:first-child{grid-row:1 / span 2}
+  .about .about-apps{grid-column:2;grid-row:2}
+  .about .about-apps .mini:first-child{margin-top:24px}
+  .about .about-apps .apps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .home-cs .sec-h{flex-wrap:nowrap}
+  .home-cs .sec-h .sec-title{font-size:clamp(40px,5.4vw,80px)}
+  .home-cs .sec-h .more{flex:none}
+}
+
+/* Work page: long emails show their top in the mixed view; click to see it all */
+.cap h2{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.tile.long .img{aspect-ratio:3/5}
+.tile.long .img > img{height:100%;object-fit:cover;object-position:top}
+.grid:not(.fixed) .tile.long .img::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--t,var(--paper)));pointer-events:none}
+
+/* Phones: comfortable tap sizes, results index two across, chat waits until you scroll */
+@media (max-width:600px){
+  .cap h2{font-size:15px}
+  .bar nav .mail{display:inline-flex;align-items:center;min-height:44px}
+  .menu-btn{width:44px;height:44px}
+  .sel select{min-height:44px}
+  .qmore,.csall{min-height:44px}
+  .cspage .csnav{grid-template-columns:1fr 1fr;gap:8px}
+  .cspage .back{padding:12px 0}
+  .chat-btn{width:50px;height:50px}
+  .chat{transition:opacity .25s,visibility .25s}
+  .chat.wait:not(.open){opacity:0;visibility:hidden}
+}
+
+/* Off the Clock */
+.havoc-t{margin-top:clamp(34px,5vw,72px)}
+.tape-label small{color:#B4234A}
+#record small{font-size:11px}

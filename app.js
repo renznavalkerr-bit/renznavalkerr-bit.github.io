@@ -63,16 +63,27 @@ function pieces(catId, brandId, subName) {
 }
 
 /* ---------- Home: one card per category, linking to the work page ---------- */
+// The first piece is the cover, unless part of another file's name is set here (the first story opens on a blank moment)
+const CARD_COVER = { stories: "candy-salads" };
 function renderCards() {
   $("#catCards").innerHTML = CATEGORIES.map((c, i) => {
     const list = pieces(c.id, "all");
-    const cover = list.map(firstImg).find(Boolean);
-    return `<a class="card" href="work.html#${c.id}" style="--t:${TINTS[i % TINTS.length]}"><div class="cv${cover ? " has" : ""}">${cover ? imgTag(cover, c.label, ' loading="lazy"') : "Coming soon"}</div><b>${esc(c.label)}</b><span>${esc(c.blurb)}</span></a>`;
+    const imgs = list.map(firstImg).filter(Boolean);
+    const cover = imgs.find((p) => CARD_COVER[c.id] && p.includes(CARD_COVER[c.id])) || imgs[0];
+    return `<a class="card${cover ? "" : " soon"}" href="work.html#${c.id}" style="--t:${TINTS[i % TINTS.length]}"><div class="cv${cover ? " has" : ""}">${cover ? imgTag(cover, c.label, ' loading="lazy"') : "Coming soon"}</div><b>${esc(c.label)}</b><span>${esc(c.blurb)}</span></a>`;
   }).join("");
   watchVids($("#catCards"));
 }
 
 /* ---------- Work page: filters, grid and viewer ---------- */
+// "Everything" takes one piece from each type in turn, so the first screen shows the full range
+function mix(list) {
+  const ready = list.filter(real), rows = CATEGORIES.map((c) => ready.filter((w) => w.cat === c.id)), out = [];
+  for (let i = 0; out.length < ready.length; i++) rows.forEach((r) => { if (r[i]) out.push(r[i]); });
+  return [...out, ...list.filter((w) => !real(w))];
+}
+// Emails and flows are very tall, so the mixed grid shows just the top of them
+const isLong = (w) => w.cat === "emails" || w.cat === "flows";
 function opt(v, label, n, sel) { return `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(label)}${n == null ? "" : ` (${n})`}</option>`; }
 function renderNav() {
   $("#brandSel").innerHTML = opt("all", "All brands", null, brand === "all") + BRAND_GROUPS.map((g) => opt(g.id, g.label, pieces("all", g.id).length, brand === g.id)).join("");
@@ -87,6 +98,7 @@ function render() {
   const C = CATEGORIES.find((c) => c.id === cat);
   $("#blurb").textContent = C ? C.blurb : "A mix of everything. Pick a brand or a type above to narrow it down.";
   shown = pieces(cat, brand, sub);
+  if (cat === "all") shown = mix(shown);
   // Emails and flows are long, so every tile is the same size and shows the top; click to see it all
   $("#grid").classList.toggle("fixed", cat === "emails" || cat === "flows");
   // Results strip: Emails get the general one, the welcome series gets its own numbers
@@ -118,7 +130,7 @@ function render() {
 const flat = () => $("#grid").classList.contains("fixed") || $("#grid").classList.contains("hscroll");
 const colCount = () => (innerWidth <= 600 ? 2 : Math.max(2, Math.min(3, Math.floor($("#grid").clientWidth / 320))));
 let heights = [], nCols = 0;
-function estimate(w) { const r = RATIO[w.C.shape].split("/"); return +r[1] / +r[0] + 0.24; }
+function estimate(w) { if (isLong(w)) return 5 / 3 + 0.24; if (w.cat === "popups" || w.cat === "web") return 0.5 + 0.24; const r = RATIO[w.C.shape].split("/"); return +r[1] / +r[0] + 0.24; }
 function layout() {
   const grid = $("#grid");
   if (flat()) { grid.innerHTML = `<div class="chunk">${shown.slice(0, limit).map((w, i) => tileHTML(w, i)).join("")}</div>`; nCols = 0; watchVids(grid); return; }
@@ -143,7 +155,7 @@ function tileHTML(w, i) {
   const tint = g ? g.tint : TINTS[w.n % TINTS.length];
   const media = img ? imgTag(img, w.title, ' loading="lazy"', false, cat === "emails" || cat === "flows" ? "" : w.C.shape) : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Coming soon</div>`;
   const count = w.steps ? `<span class="count">${w.steps.length} email${w.steps.length === 1 ? "" : "s"}</span>` : "";
-  return `<button class="tile" data-i="${i}"><div class="img" style="--t:${tint}">${media}${count}</div><div class="cap">${graphicOnly(w) ? "" : `<h3>${esc(titleCase(w.title))}</h3>`}<div class="meta">${esc(metaLine(w))}</div></div></button>`;
+  return `<button class="tile${isLong(w) ? " long" : ""}" data-i="${i}"><div class="img" style="--t:${tint}">${media}${count}</div><div class="cap">${graphicOnly(w) ? "" : `<h2>${esc(titleCase(w.title))}</h2>`}<div class="meta">${esc(metaLine(w))}</div></div></button>`;
 }
 function moreBtn() {
   const left = shown.length - limit, b = $("#moreBtn");
