@@ -79,9 +79,15 @@ function render() {
   const C = CATEGORIES.find((c) => c.id === cat);
   $("#blurb").textContent = C ? C.blurb : "A mix of everything. Pick a brand or a type above to narrow it down.";
   shown = pieces(cat, brand, sub);
-  // Emails are long, so every email tile is the same size and shows the top; click to see it all
-  $("#grid").classList.toggle("fixed", cat === "emails");
-  $("#csLink").hidden = cat !== "emails";
+  // Emails and flows are long, so every tile is the same size and shows the top; click to see it all
+  $("#grid").classList.toggle("fixed", cat === "emails" || cat === "flows");
+  // Results strip: Emails get the general one, the welcome series gets its own numbers
+  const cs = $("#csLink"), wf = cat === "flows" && (sub === "All" || sub === "Welcome series");
+  cs.hidden = !(cat === "emails" || wf);
+  if (!cs.hidden) {
+    cs.href = wf ? "case-studies.html#cs3" : "case-studies.html";
+    cs.innerHTML = wf ? `<span><b>Welcome flow results</b>What the welcome series earned, in numbers</span><i>See the numbers <em aria-hidden="true">→</em></i>` : `<span><b>Results &amp; Insights</b>Real numbers and graphs behind the emails</span><i>More results <em aria-hidden="true">→</em></i>`;
+  }
   // Stories are tall and thin, so they sit in one row you scroll sideways
   const side = cat === "stories" && shown.length > 0;
   $("#grid").classList.toggle("hscroll", side);
@@ -127,7 +133,7 @@ function place(from, to, pop) {
 function tileHTML(w, i) {
   const img = firstImg(w), bs = brandsOf(w), g = group(bs[0]);
   const tint = g ? g.tint : TINTS[w.n % TINTS.length];
-  const media = img ? imgTag(img, w.title, ' loading="lazy"', false, cat === "emails" ? "" : w.C.shape) : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Coming soon</div>`;
+  const media = img ? imgTag(img, w.title, ' loading="lazy"', false, cat === "emails" || cat === "flows" ? "" : w.C.shape) : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Coming soon</div>`;
   const count = w.steps ? `<span class="count">${w.steps.length} email${w.steps.length === 1 ? "" : "s"}</span>` : "";
   return `<button class="tile" data-i="${i}"><div class="img" style="--t:${tint}">${media}${count}</div><div class="cap">${graphicOnly(w) ? "" : `<h3>${esc(titleCase(w.title))}</h3>`}<div class="meta">${esc(metaLine(w))}</div></div></button>`;
 }
@@ -193,7 +199,7 @@ if (isWork) {
   $("#catSel").addEventListener("change", (e) => setCat(e.target.value));
   $("#subSel").addEventListener("change", (e) => { sub = e.target.value; render(); });
   $("#grid").addEventListener("click", (e) => { const t = e.target.closest(".tile"); if (t) view(+t.dataset.i); });
-  // "More results" strip, shown only under the Emails type
+  // Results strip above the grid (its text is set in render(), for Emails and the welcome series)
   $("#grid").insertAdjacentHTML("beforebegin", `<a class="cslink" id="csLink" href="case-studies.html" hidden><span><b>Results &amp; Insights</b>Real numbers and graphs behind the emails</span><i>More results <em aria-hidden="true">→</em></i></a>`);
   // "View more" under the grid
   $("#grid").insertAdjacentHTML("afterend", `<div class="morewrap"><button type="button" class="morebtn" id="moreBtn" hidden></button></div>`);
