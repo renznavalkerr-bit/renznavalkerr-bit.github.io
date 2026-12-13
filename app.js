@@ -20,15 +20,23 @@ function brandsOf(w) { return [...new Set([].concat(w.brand || []).map((b) => (b
 const group = (id) => BRAND_GROUPS.find((g) => g.id === id);
 const RAW = { base: "" };
 function src(p) { return encodeURI(p); }
+// thumbs.js (made by make-thumbs.sh) lists the pictures that have light copies: "s" for the grid, "l" for the viewer.
+// Anything without one, or replaced since, loads the original.
+const FILES = typeof THUMBS === "undefined" ? {} : THUMBS, CHANGED = new Set();
+function small(p, size) {
+  if (!FILES[p] || CHANGED.has(p) || /\.(gif|svg)$/i.test(p)) return p;
+  if (isVid(p)) return size === "s" ? `thumbs/s/${p.slice(7)}.mp4` : p;
+  return `thumbs/${size}/${p.slice(7)}.webp`;
+}
 const isVid = (p) => /\.(mp4|webm|mov|m4v)$/i.test(p || "");
 function imgTag(p, alt, extra = "", full = false, shape = "") {
   // In the grid, hold a space the rough shape of the piece until it loads, so nothing jumps about
   const box = shape && RATIO[shape] ? ` style="aspect-ratio:auto ${RATIO[shape]}"` : "";
   if (isVid(p)) { // videos: silent loop in the grid, sound and controls in the viewer
     const fb = RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : "";
-    return `<video src="${esc(src(p))}" aria-label="${esc(alt)}" playsinline loop ${full ? "controls autoplay" : 'muted autoplay preload="metadata"'}${box}${fb}></video>`;
+    return `<video src="${esc(src(small(p, full ? "l" : "s")))}" aria-label="${esc(alt)}" playsinline loop ${full ? "controls autoplay" : 'muted autoplay preload="metadata"'}${box}${fb}></video>`;
   }
-  return `<img src="${esc(src(p))}" alt="${esc(alt)}" decoding="async"${extra}${box}${RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : ""}>`;
+  return `<img src="${esc(src(small(p, full ? "l" : "s")))}" alt="${esc(alt)}" decoding="async"${extra}${box}${RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : ""}>`;
 }
 // Grid videos only play while they're on screen, which keeps scrolling smooth
 const vidIO = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
@@ -167,7 +175,7 @@ function view(i) {
   const body = $("#lbBody");
   body.className = "lbbody" + (w.steps && w.steps.length > 1 ? " steps" : "");
   let h = "";
-  if (w.steps) h = w.steps.map((s, k) => `<figure><figcaption>Email ${k + 1}: ${esc(s.label)}</figcaption>${s.img ? imgTag(s.img, `${w.title}, email ${k + 1}`) : phBox("email")}</figure>`).join("");
+  if (w.steps) h = w.steps.map((s, k) => `<figure><figcaption>Email ${k + 1}: ${esc(s.label)}</figcaption>${s.img ? imgTag(s.img, `${w.title}, email ${k + 1}`, "", true) : phBox("email")}</figure>`).join("");
   else h = `<figure>${w.img ? imgTag(w.img, w.title, "", true) : phBox(w.C.shape)}</figure>`;
   body.innerHTML = h;
   const old = document.querySelector(".lbnote"); if (old) old.remove();
@@ -300,6 +308,7 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
     const tree = await getTree();
     if (!tree) return;
     RAW.base = `https://raw.githubusercontent.com/${owner}/${repo}/HEAD/`;
+    tree.forEach((f) => { if (FILES[f.path] && f.size && f.size !== FILES[f.path]) CHANGED.add(f.path); });
     const used = new Set(WORK.flatMap((w) => [w.img, ...(w.steps || []).map((s) => s.img)]).filter(Boolean));
     const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const files = tree.filter((f) => f.type === "blob" && (/^images\/.+\.(png|jpe?g|gif|webp|svg|mp4|webm|mov|m4v)$/i.test(f.path) || /\.gif$/i.test(f.path)) && !used.has(f.path))
