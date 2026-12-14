@@ -4,10 +4,10 @@
    HOW TO ADD YOUR WORK
    1. Upload the image to the "images" folder (PNG, JPG, WebP or GIF).
    2. Find the piece in WORK below and set img: "images/your-file.png".
-      For a flow, put one image per email in steps: [{label, img}, ...].
+      For a flow or a website, put one image per email or page in steps: [{label, img}, ...].
    3. Optional: brand ("SMM", "FDS", "FDS Wholesale", "Whitchurch", or a list
       like ["SMM", "FDS"] for shared work; FDS Wholesale counts as FDS),
-      year (e.g. "2025") and note (one line shown when it's opened).
+      year (e.g. "2025"), note (one line shown when it's opened) and link (a web address shown after the note).
    A piece with no img shows a "Coming soon" placeholder, so fill them in any order.
    Copy a line to add more pieces; delete a line to remove one.
 
@@ -35,8 +35,8 @@ const CATEGORIES = [
     subs: ["Welcome series", "Abandoned cart", "Post-purchase", "Win-back"] },
   { id: "popups",   label: "Pop-ups", shape: "popup", blurb: "Sign-up pop-ups and forms that grow the list.", subs: [] },
   { id: "gifs",     label: "GIFs", shape: "gif", blurb: "Animated heroes, countdowns and product spins for email.", subs: [] },
-  { id: "web",      label: "Website", shape: "web", blurb: "Homepage takeovers and landing pages for the big moments of the year.",
-    subs: ["Black Friday", "Christmas", "Landing pages"] },
+  { id: "web",      label: "Website", shape: "web", blurb: "Websites I've built, plus homepage takeovers and landing pages for the big moments of the year.",
+    subs: ["Websites I built", "Black Friday", "Christmas", "Landing pages"] },
   { id: "banners",  label: "Banners", shape: "banner", blurb: "Homepage slideshows, collection banners and promo strips.", subs: [] },
   { id: "stories",  label: "Stories", shape: "story", blurb: "Instagram stories for launches, flash sales and delivery cut-offs.", subs: [] },
   { id: "products", label: "Product Design", shape: "product", blurb: "Product images, packaging and labels.", subs: [] },
@@ -154,6 +154,15 @@ const WORK = [
   { cat: "gifs", title: "Animated email hero", img: "", brand: "", year: "", note: "" },
   { cat: "gifs", title: "Sale countdown", img: "", brand: "", year: "", note: "" },
   // ---- Website
+  { cat: "web", sub: "Websites I built", brand: "SMM", year: "2026", title: "Sweet Riot: Sweet Mouthful Mixes redesign",
+    link: "https://sweetmouthfulmixes.com", note: "Custom Shopify theme, designed and built by me.",
+    steps: [
+      { label: "New homepage", img: "images/web/websites-i-built/smm/sweet-riot-homepage.png" },
+      { label: "New Make Your Own builder", img: "images/web/websites-i-built/smm/sweet-riot-builder.png" },
+      { label: "New homepage on a phone", img: "images/web/websites-i-built/smm/sweet-riot-phone.png" },
+      { label: "Before: the old homepage", img: "images/web/websites-i-built/smm/sweet-riot-before-homepage.png" },
+      { label: "Before: the old homepage on a phone", img: "images/web/websites-i-built/smm/sweet-riot-before-phone.png" },
+    ] },
   { cat: "web", sub: "Black Friday", title: "Black Friday homepage takeover", img: "", brand: "", year: "", note: "" },
   { cat: "web", sub: "Christmas", title: "Christmas homepage", img: "", brand: "", year: "", note: "" },
   { cat: "web", sub: "Landing pages", title: "Campaign landing page", img: "", brand: "", year: "", note: "" },

@@ -154,7 +154,7 @@ function tileHTML(w, i) {
   const img = firstImg(w), bs = brandsOf(w), g = group(bs[0]);
   const tint = g ? g.tint : TINTS[w.n % TINTS.length];
   const media = img ? imgTag(img, w.title, ' loading="lazy"', false, cat === "emails" || cat === "flows" ? "" : w.C.shape) : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Coming soon</div>`;
-  const count = w.steps ? `<span class="count">${w.steps.length} email${w.steps.length === 1 ? "" : "s"}</span>` : "";
+  const count = w.steps ? `<span class="count">${w.steps.length} ${isLong(w) ? "email" : "picture"}${w.steps.length === 1 ? "" : "s"}</span>` : "";
   return `<button class="tile${isLong(w) ? " long" : ""}" data-i="${i}"><div class="img" style="--t:${tint}">${media}${count}</div><div class="cap">${graphicOnly(w) ? "" : `<h2>${esc(titleCase(w.title))}</h2>`}<div class="meta">${esc(metaLine(w))}</div></div></button>`;
 }
 function moreBtn() {
@@ -187,11 +187,11 @@ function view(i) {
   const body = $("#lbBody");
   body.className = "lbbody" + (w.steps && w.steps.length > 1 ? " steps" : "");
   let h = "";
-  if (w.steps) h = w.steps.map((s, k) => `<figure><figcaption>Email ${k + 1}: ${esc(s.label)}</figcaption>${s.img ? imgTag(s.img, `${w.title}, email ${k + 1}`, "", true) : phBox("email")}</figure>`).join("");
+  if (w.steps) h = w.steps.map((s, k) => `<figure><figcaption>${isLong(w) ? `Email ${k + 1}: ` : ""}${esc(s.label)}</figcaption>${s.img ? imgTag(s.img, `${w.title}, ${isLong(w) ? `email ${k + 1}` : s.label}`, "", true) : phBox(w.C.shape)}</figure>`).join("");
   else h = `<figure>${w.img ? imgTag(w.img, w.title, "", true) : phBox(w.C.shape)}</figure>`;
   body.innerHTML = h;
   const old = document.querySelector(".lbnote"); if (old) old.remove();
-  if (w.note) body.insertAdjacentHTML("afterend", `<p class="lbnote">${esc(w.note)}</p>`);
+  if (w.note) body.insertAdjacentHTML("afterend", `<p class="lbnote">${esc(w.note)}${w.link ? ` <a href="${esc(w.link)}" target="_blank" rel="noopener">Visit the website ↗</a>` : ""}</p>`);
   body.scrollTop = 0; body.scrollLeft = 0;
   zoom(false); $("#lbZoom").hidden = !body.querySelector("img");
   const wasOpen = !$("#lb").hidden;
@@ -241,7 +241,7 @@ if (isWork) {
     if ($("#lb").hidden) return;
     if (e.key === "Escape") closeView();
     else if (e.key === "Tab") { // keep Tab inside the viewer
-      const f = [...$("#lb").querySelectorAll("button:not([hidden]), video[controls]")].filter((x) => x.offsetParent);
+      const f = [...$("#lb").querySelectorAll("button:not([hidden]), a[href], video[controls]")].filter((x) => x.offsetParent);
       if (!f.length) return;
       const first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }

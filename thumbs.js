@@ -52,4 +52,9 @@ const THUMBS = {
   "images/stories/smm/9-new-sweets-story.mp4": 2333187,
   "images/web/black-friday/smm/bfcm-2026-black-friday-page.png": 2035892,
   "images/web/black-friday/smm/bfcm-2026-homepage-update.png": 967164,
+  "images/web/websites-i-built/smm/sweet-riot-before-homepage.png": 1200855,
+  "images/web/websites-i-built/smm/sweet-riot-before-phone.png": 1261285,
+  "images/web/websites-i-built/smm/sweet-riot-builder.png": 603176,
+  "images/web/websites-i-built/smm/sweet-riot-homepage.png": 1269703,
+  "images/web/websites-i-built/smm/sweet-riot-phone.png": 984256,
 };
