@@ -3,7 +3,7 @@
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const root = document.documentElement;
   root.classList.add("motion");
-  const groups = [".sec-h", ".pagehead > *", ".card", ".q", ".tl", ".about .inner > div:not(.about-apps)", ".xp > div",
+  const groups = [".sec-h", ".pagehead > *", ".feat", ".kinds a", ".q", ".tl", ".about .inner > div:not(.about-apps)", ".xp > div",
     ".about-apps .mini", ".apps span", ".skills span", ".contact h2", ".links", ".enq"];
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }

@@ -63,19 +63,10 @@ function pieces(catId, brandId, subName) {
 }
 
 /* ---------- Home: one card per category, linking to the work page ---------- */
-// The first piece is the cover, unless part of another file's name is set here (the first story opens on a blank moment)
-const CARD_COVER = { stories: "candy-salads" };
+// Emails, website and flows have their own big features in index.html; the rest are links. A type with no work yet (GIFs, for now) stays off until something is uploaded
+const FEATURED = ["emails", "web", "flows"];
 function renderCards() {
-  // A type with no work yet (GIFs, for now) stays off the homepage until something is uploaded
-  const shown = CATEGORIES.filter((c) => pieces(c.id, "all").some(real) || Object.keys(FILES).some((p) => p.includes(`images/${c.id}/`)));
-  $("#catCards").classList.toggle("four", shown.length % 4 === 0);
-  $("#catCards").innerHTML = shown.map((c, i) => {
-    const list = pieces(c.id, "all");
-    const imgs = list.map(firstImg).filter(Boolean);
-    const cover = imgs.find((p) => CARD_COVER[c.id] && p.includes(CARD_COVER[c.id])) || imgs[0];
-    return `<a class="card${cover ? "" : " soon"}" href="work.html#${c.id}" style="--t:${TINTS[i % TINTS.length]}"><div class="cv${cover ? " has" : ""}">${cover ? imgTag(cover, c.label, ' loading="lazy"') : "Coming soon"}</div><b>${esc(c.label)}</b><span>${esc(c.blurb)}</span></a>`;
-  }).join("");
-  watchVids($("#catCards"));
+  $("#catCards").innerHTML = CATEGORIES.filter((c) => !FEATURED.includes(c.id) && pieces(c.id, "all").some(real)).map((c) => `<a href="work.html#${c.id}">${esc(c.label)} <span aria-hidden="true">→</span></a>`).join("");
 }
 
 /* ---------- Work page: filters, grid and viewer ---------- */
@@ -290,7 +281,11 @@ if ($("#quotes") && typeof TESTIMONIALS !== "undefined") {
 }
 if ($("#csTeaser")) {
   // Homepage: a few case-study tiles that open the full cards on the case-studies page
-  $("#csTeaser").innerHTML = WORK.filter((w) => w.case).map((w, i) => ({ w, i })).filter(({ i }) => [0, 1, 2, 4].includes(i)).map(({ w, i }) => `<a href="case-studies.html#cs${i + 1}"><b>${esc(w.case.big)}</b><span>${esc(titleCase(w.title))}</span><em>${esc(w.case.head)}</em></a>`).join("");
+  $("#csTeaser").innerHTML = WORK.filter((w) => w.case).map((w, i) => ({ w, i })).filter(({ i }) => [0, 1, 2, 4].includes(i)).map(({ w, i }) => {
+    // The first tile leads, with its real monthly chart
+    const ch = i === 0 && w.case.chart, max = ch && Math.max(...ch.bars.map((b) => b[1]));
+    return `<a href="case-studies.html#cs${i + 1}"><b>${esc(w.case.big)}</b><span>${esc(titleCase(w.title))}</span><em>${esc(w.case.head)}</em>${ch ? `<div class="mini-bars" aria-hidden="true">${ch.bars.map((b) => `<i${b[3] ? ' class="hot"' : ""} style="height:${Math.round(b[1] / max * 100)}%"></i>`).join("")}</div><small>${esc(ch.title)}. ${esc(ch.sub)}</small>` : ""}</a>`;
+  }).join("");
 }
 if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").textContent = EMAIL; }
 
