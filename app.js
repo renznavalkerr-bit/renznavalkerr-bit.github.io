@@ -34,7 +34,7 @@ function imgTag(p, alt, extra = "", full = false, shape = "") {
   const box = shape && RATIO[shape] ? ` style="aspect-ratio:auto ${RATIO[shape]}"` : "";
   if (isVid(p)) { // videos: silent loop in the grid, sound and controls in the viewer
     const fb = RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : "";
-    return `<video src="${esc(src(small(p, full ? "l" : "s")))}" aria-label="${esc(alt)}" playsinline loop ${full ? "controls autoplay" : 'muted preload="metadata"'}${box}${fb}></video>`;
+    return `<video src="${esc(src(small(p, full ? "l" : "s")))}" aria-label="${esc(alt)}" playsinline loop ${full ? "controls autoplay" : 'muted autoplay preload="metadata"'}${box}${fb}></video>`;
   }
   return `<img src="${esc(src(small(p, full ? "l" : "s")))}" alt="${esc(alt)}" decoding="async"${extra}${box}${RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : ""}>`;
 }
