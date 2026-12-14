@@ -62,12 +62,12 @@
 /* scrapbook cutouts: in the flow on small screens, tucked into the gaps on wide ones */
 .cut-row{position:relative}
 .cutout{display:block;height:auto;pointer-events:none;filter:drop-shadow(5px 7px 0 rgba(0,0,0,.45))}
-.cut-horse{width:min(64vw,300px);margin:0 auto -34px;rotate:-2deg}
+.cut-horse{width:min(72vw,330px);margin:0 auto -34px;rotate:-2deg}
 .cut-wings{position:relative;width:min(46vw,200px);margin:0 auto -14px}
 .cut-bench{width:min(46vw,190px);margin:34px 6% -72px auto}
 @media (min-width:1200px){
   .cutout{position:absolute;margin:0}
-  .cut-horse{left:43%;bottom:-70px;width:min(21vw,330px)}
+  .cut-horse{left:43%;bottom:-70px;width:min(23vw,365px)}
   .cut-wings{right:3%;bottom:14px;width:min(19vw,310px);rotate:3deg}
   .cut-bench{right:9%;bottom:118px;width:min(18vw,264px);rotate:2deg}
 }
