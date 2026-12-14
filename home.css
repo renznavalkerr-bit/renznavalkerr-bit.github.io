@@ -19,6 +19,7 @@
 .hero-art .mail-shot{position:absolute;left:-5%;bottom:0;width:40%;border-radius:14px;border:6px solid var(--midnight);transform:rotate(-4deg)}
 .hero .stats{margin-top:clamp(26px,3.4vw,48px)}
 .hero .s2,.hero .s3{display:none}
+.hero .sweet.s1{z-index:0} /* behind the screenshot */
 .motion .hero .who,.motion .hero-btns{animation:rise .9s cubic-bezier(.2,.7,.2,1) both .05s}
 .motion .hero-art{animation:rise 1s cubic-bezier(.2,.7,.2,1) both .2s}
 
@@ -77,5 +78,5 @@
 @media (max-width:600px){
   .who img{width:60px;height:60px}
   .hb{flex:1;justify-content:center;padding:0 16px;font-size:17px;white-space:nowrap}
-  .kinds a{flex:1 1 calc(50% - 5px);padding:0 18px;font-size:17px;min-height:54px}
+  .kinds a{flex:1 1 calc(50% - 5px);padding:0 16px;gap:6px;font-size:16px;white-space:nowrap;min-height:54px}
 }
