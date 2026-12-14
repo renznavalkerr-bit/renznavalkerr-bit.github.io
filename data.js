@@ -105,7 +105,7 @@ const WORK = [
   { cat: "emails", sub: "Case studies", brand: "SMM", year: "2024–25", title: "Repeat buyers: the steady base",
     case: { kick: "Retention · Shopify", big: "1,993", bigLabel: "returning customers, Aug 2024 – Jul 2025",
       head: "A steady base of repeat buyers, even when new traffic dropped.",
-      lede: "New customers come and go with the promo calendar. Repeat buyers are the steadier number, so I track them next to the headline figures. This is Shopify’s returning customer data for year two.",
+      lede: "New customers come and go with the promo calendar. Repeat buyers are the steadier number, so I track them next to the headline figures. This is Shopify’s returning customer data for August 2024 to July 2025.",
       stats: [["1,993", "returning customers in the year (15.8% of 12,578)"], ["140–331", "returning customers a month, Sep to Jul"], ["1,678 → 527", "new customers a month, Jan to May 2025"], ["£8.7K", "from the retention flows: post-purchase, winback, birthday, sunset"]],
       chart: { title: "Returning customer rate by month", sub: "Aug 2024 – Jul 2025, Shopify", compact: true, bars: [["Aug", 29.58, "29.6%", 0], ["Sep", 10.7, "10.7%", 0], ["Oct", 16.47, "16.5%", 0], ["Nov", 26.26, "26.3%", 0], ["Dec", 16.19, "16.2%", 0], ["Jan", 11.49, "11.5%", 0], ["Feb", 12.85, "12.9%", 0], ["Mar", 17.19, "17.2%", 0], ["Apr", 27.46, "27.5%", 1], ["May", 32.26, "32.3%", 1, "32.3% in May"], ["Jun", 30.99, "31.0%", 1], ["Jul", 28.72, "28.7%", 1]],
         axis: [["Aug 2024 – Mar 2025", 8], ["Apr – Jul 2025", 4]], key: [["Returning customer rate", 0], ["Quiet months: fewer new customers", 1]] },
