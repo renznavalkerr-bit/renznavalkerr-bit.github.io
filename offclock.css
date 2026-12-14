@@ -93,7 +93,7 @@ iframe.screen{display:block;border:0}
 .stickers{position:relative;display:flex;flex-wrap:wrap;gap:clamp(16px,2.4vw,30px);margin-top:44px}
 .sticker{position:relative;display:flex;align-items:center;gap:12px;padding:16px 22px 16px 16px;border-radius:999px;font-weight:600;font-size:clamp(18px,1.8vw,22px);color:#0A1424;background:var(--c);border:3px solid #0A1424;box-shadow:5px 6px 0 #000;transform:rotate(var(--r));cursor:grab;user-select:none;-webkit-user-select:none;transition:box-shadow .15s,scale .15s}
 .sticker span{font-size:1.6em;line-height:1}
-.sticker small{display:block;font-weight:500;font-size:14px;color:#2A3A52}
+.sticker small{display:block;font-weight:500;font-size:14px;color:#1C2A40}
 .sticker:hover{animation:wiggle .4s ease-in-out}
 .sticker.held{cursor:grabbing;scale:1.08;box-shadow:12px 14px 0 #000;z-index:5}
 @media (pointer:fine){.sticker{touch-action:none}}

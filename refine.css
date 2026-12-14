@@ -58,3 +58,7 @@ p{text-wrap:pretty}
 .havoc-t{margin-top:clamp(34px,5vw,72px)}
 .tape-label small{color:#B4234A}
 #record small{font-size:11px}
+
+/* homepage work tiles: 8 types sit in even rows */
+.cards.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:600px){.cards.four{grid-template-columns:1fr 1fr}}

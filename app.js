@@ -34,7 +34,7 @@ function imgTag(p, alt, extra = "", full = false, shape = "") {
   const box = shape && RATIO[shape] ? ` style="aspect-ratio:auto ${RATIO[shape]}"` : "";
   if (isVid(p)) { // videos: silent loop in the grid, sound and controls in the viewer
     const fb = RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : "";
-    return `<video src="${esc(src(small(p, full ? "l" : "s")))}" aria-label="${esc(alt)}" playsinline loop ${full ? "controls autoplay" : 'muted autoplay preload="metadata"'}${box}${fb}></video>`;
+    return `<video src="${esc(src(small(p, full ? "l" : "s")))}" aria-label="${esc(alt)}" playsinline loop ${full ? "controls autoplay" : 'muted preload="metadata"'}${box}${fb}></video>`;
   }
   return `<img src="${esc(src(small(p, full ? "l" : "s")))}" alt="${esc(alt)}" decoding="async"${extra}${box}${RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : ""}>`;
 }
@@ -66,7 +66,10 @@ function pieces(catId, brandId, subName) {
 // The first piece is the cover, unless part of another file's name is set here (the first story opens on a blank moment)
 const CARD_COVER = { stories: "candy-salads" };
 function renderCards() {
-  $("#catCards").innerHTML = CATEGORIES.map((c, i) => {
+  // A type with no work yet (GIFs, for now) stays off the homepage until something is uploaded
+  const shown = CATEGORIES.filter((c) => pieces(c.id, "all").some(real) || Object.keys(FILES).some((p) => p.includes(`images/${c.id}/`)));
+  $("#catCards").classList.toggle("four", shown.length % 4 === 0);
+  $("#catCards").innerHTML = shown.map((c, i) => {
     const list = pieces(c.id, "all");
     const imgs = list.map(firstImg).filter(Boolean);
     const cover = imgs.find((p) => CARD_COVER[c.id] && p.includes(CARD_COVER[c.id])) || imgs[0];
@@ -322,6 +325,7 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
     const files = tree.filter((f) => f.type === "blob" && (/^images\/.+\.(png|jpe?g|gif|webp|svg|mp4|webm|mov|m4v)$/i.test(f.path) || /\.gif$/i.test(f.path)) && !used.has(f.path))
       .sort((a, b) => a.path.replace(/\.[^.]+$/, "").localeCompare(b.path.replace(/\.[^.]+$/, ""), undefined, { numeric: true }));
     let added = 0;
+    const seen = {}; // same name twice in one type: the second becomes "… 2"
     for (const f of files) {
       const parts = f.path.split("/");
       while (parts[0] === "images" && parts[1] === "images") parts.shift(); // tolerate images/images/... uploads
@@ -342,7 +346,12 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
       if (!fromFolder && /whitchurch/.test(p)) brands.push("Whitchurch");
       let title = name.replace(/[-_ ]?ezgif\.com|[-_ ]?resize[-_ ]to[-_ ]kb[-_ ]converter|(?:[-_ ](?:crop|optimi[sz]e|resize|gif[-_ ]maker|speed|cut|compressed|final|copy))+$/gi, " ").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().replace(/^./, (c) => c.toUpperCase());
       title = title.replace(/^(?:(?:smm|fds|whitchurch|sweet mouthful mixes|freeze dried sweets)\s+)+/i, "").replace(/^./, (c) => c.toUpperCase());
+      // "1-abandoned-cart-flow" and "1pop-up" use the number for order only
+      title = title.replace(/^\d{1,2}\s?(?=[a-z])(?!k?g\b)/i, "").replace(/\bpop up\b/gi, "pop-up").replace(/\b(bfcm|vip|fds)\b/gi, (m) => m.toUpperCase()).replace(/^./, (c) => c.toUpperCase());
       if (!title) title = C.label.replace(/s$/, "");
+      title = TITLES[[...parts.slice(1), f.path.split("/").pop()].join("/")] || title;
+      const key = `${C.id} ${title}`; seen[key] = (seen[key] || 0) + 1;
+      if (seen[key] > 1) title += ` ${seen[key]}`;
       const at = WORK.map((w) => w.cat).lastIndexOf(C.id);
       WORK.splice(at + 1, 0, { cat: C.id, sub: subName, title, img: f.path, brand: brands.length > 1 ? brands : brands[0] || "", year: "", note: "" });
       added++;
