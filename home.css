@@ -7,6 +7,7 @@
 .hero h1{font-size:clamp(46px,6.3vw,104px);line-height:.94;margin-top:26px;max-width:none}
 .hero h1 span{font-size:1em;line-height:inherit;letter-spacing:inherit;margin:0;max-width:none}
 .hero p{font-size:clamp(17px,1.3vw,20px);margin-top:22px}
+.hero p,.who span,.home-cs .lead{text-wrap:balance}
 .hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .hb{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:99px;font-size:18px;font-weight:600;text-decoration:none;color:#F4F0E8;border:2px solid #5F7690;transition:background .2s,border-color .2s}
 .hb:hover{background:var(--maroon)}
@@ -44,6 +45,8 @@
 .fan img:nth-child(1){left:5%;top:18%;transform:rotate(-5deg)}
 .fan img:nth-child(3){right:5%;top:18%;transform:rotate(5deg)}
 .fan img:nth-child(2){left:28%;top:9%;width:44%;z-index:1;box-shadow:0 10px 30px rgba(15,30,51,.28)}
+/* whole cards, not cut off along the bottom */
+.wf .fan img{aspect-ratio:4/5;height:auto;object-fit:cover;object-position:top}
 .feat:hover .fan img:nth-child(1){translate:-8px 0}
 .feat:hover .fan img:nth-child(3){translate:8px 0}
 .kinds{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -66,6 +69,9 @@
 .mini-bars i{flex:1;background:#5F7690;border-radius:4px 4px 0 0}
 .mini-bars .hot{background:var(--brass-lt)}
 .home-cs .csnav small{font-size:14px;line-height:1.35;margin-top:12px}
+
+.contact h2{font-size:clamp(76px,11vw,176px);line-height:.86}
+.contact h2 span{display:block}
 
 @media (max-width:900px){
   .hero-top,.riot,.feat2,.home-cs .csnav{grid-template-columns:minmax(0,1fr)}
