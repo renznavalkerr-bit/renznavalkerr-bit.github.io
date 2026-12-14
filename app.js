@@ -300,7 +300,7 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
   const repo = first && !first.includes(".") ? first : host;
   // Get the repo's file list. GitHub's API allows 60 calls an hour per visitor, so:
   // 1) reuse a list cached in this browser for 5 minutes (new uploads show up quickly),
-  // 2) ask GitHub, 3) fall back to jsDelivr, 4) as a last resort use an older cached list.
+  // 2) ask GitHub, 3) use an older cached list, 4) as a last resort use the list in thumbs.js.
   const KEY = `tree:${owner}/${repo}`, HOUR = 5 * 6e4;
   const readCache = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
   const getTree = async () => {
@@ -310,11 +310,7 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
       const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`);
       if (r.ok) { const tree = (await r.json()).tree; try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), tree })); } catch (e) {} return tree; }
     } catch (e) {}
-    try {
-      const r = await fetch(`https://data.jsdelivr.com/v1/packages/gh/${owner}/${repo}@main?structure=flat`);
-      if (r.ok) return (await r.json()).files.map((f) => ({ path: f.name.replace(/^\//, ""), type: "blob" }));
-    } catch (e) {}
-    return c ? c.tree : null;
+    return c ? c.tree : Object.keys(FILES).map((path) => ({ path, type: "blob" }));
   };
   try {
     const tree = await getTree();
