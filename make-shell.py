@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Stamps the shared nav and contact block (shell/*.html) into each page between <!-- shell:NAME --> markers.
+Run after editing anything in shell/:  python3 make-shell.py     Check only (exit 1 if a page is out of date):  python3 make-shell.py --check"""
+import re, sys, pathlib
+root = pathlib.Path(__file__).parent
+PAGES = ["index.html", "work.html", "case-studies.html"]  # offclock.html has its own nav and footer on purpose
+CURRENT = {"case-studies.html": "work.html"}  # case studies live under Work in the nav
+
+def stamp(page, html):
+    def fill(m):
+        part = (root / "shell" / f"{m[2]}.html").read_text().rstrip("\n")
+        # the link to the page you are on gets aria-current
+        here = CURRENT.get(page, page)
+        part = part.replace(f'<a href="{here}">', f'<a href="{here}" aria-current="page">')
+        return m[1] + "\n" + part + m[3]
+    out, n = re.subn(r"(<!-- shell:(\w+) -->)\n.*?(\s*<!-- /shell:\2 -->)", fill, html, flags=re.S)
+    if n != 2: sys.exit(f"{page}: expected 2 shell markers, found {n}")
+    return out
+
+stale = []
+for page in PAGES:
+    p = root / page; html = p.read_text(); new = stamp(page, html)
+    if new != html:
+        stale.append(page)
+        if "--check" not in sys.argv: p.write_text(new)
+if "--check" in sys.argv and stale: sys.exit("out of date: " + ", ".join(stale) + " (run python3 make-shell.py)")
+print("shell ok" if "--check" in sys.argv else f"stamped {len(stale)} page(s)")
