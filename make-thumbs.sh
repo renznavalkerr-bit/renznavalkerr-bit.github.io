@@ -25,7 +25,12 @@ while IFS= read -r -d '' f; do
       if [ ! -f "$s" ] || [ "$f" -nt "$s" ]; then
         ffmpeg -nostdin -v error -y -i "$f" -an -vf "scale=540:-2,fps=30" -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart "$s"
       fi ;;
-    *.gif|*.svg) ;;
+    *.gif) # the grid plays a small video copy; the viewer still shows the GIF itself
+      s="thumbs/s/$rel.mp4"; mkdir -p "$(dirname "$s")"
+      if [ ! -f "$s" ] || [ "$f" -nt "$s" ]; then
+        ffmpeg -nostdin -v error -y -i "$f" -an -vf "scale='trunc(min(540,iw)/2)*2':-2,fps=30" -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart "$s"
+      fi ;;
+    *.svg) ;;
     *) continue ;;
   esac
   echo "  \"$f\": $size," >> "$out"

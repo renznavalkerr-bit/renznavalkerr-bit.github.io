@@ -24,16 +24,16 @@ function src(p) { return encodeURI(p); }
 // Anything without one, or replaced since, loads the original.
 const FILES = typeof THUMBS === "undefined" ? {} : THUMBS, CHANGED = new Set();
 function small(p, size) {
-  if (!FILES[p] || CHANGED.has(p) || /\.(gif|svg)$/i.test(p)) return p;
-  if (isVid(p)) return size === "s" ? `thumbs/s/${p.slice(7)}.mp4` : p;
+  if (!FILES[p] || CHANGED.has(p) || /\.svg$/i.test(p)) return p;
+  if (isVid(p) || /\.gif$/i.test(p)) return size === "s" ? `thumbs/s/${p.slice(7)}.mp4` : p;
   return `thumbs/${size}/${p.slice(7)}.webp`;
 }
 const isVid = (p) => /\.(mp4|webm|mov|m4v)$/i.test(p || "");
 function imgTag(p, alt, extra = "", full = false, shape = "") {
   // In the grid, hold a space the rough shape of the piece until it loads, so nothing jumps about
   const box = shape && RATIO[shape] ? ` style="aspect-ratio:auto ${RATIO[shape]}"` : "";
-  if (isVid(p)) { // videos: silent loop in the grid, sound and controls in the viewer
-    const fb = RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : "";
+  if (isVid(small(p, full ? "l" : "s"))) { // videos (and GIFs in the grid): silent loop in the grid, sound and controls in the viewer
+    const fb = RAW.base && isVid(p) ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : "";
     return `<video src="${esc(src(small(p, full ? "l" : "s")))}" aria-label="${esc(alt)}" playsinline loop ${full ? "controls autoplay" : 'muted autoplay preload="metadata"'}${box}${fb}></video>`;
   }
   return `<img src="${esc(src(small(p, full ? "l" : "s")))}" alt="${esc(alt)}" decoding="async"${extra}${box}${RAW.base ? ` data-raw="${esc(RAW.base + src(p))}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw)this.src=this.dataset.raw"` : ""}>`;
