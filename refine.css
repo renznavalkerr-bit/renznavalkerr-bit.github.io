@@ -55,3 +55,16 @@ p{text-wrap:pretty}
 .havoc-t{margin-top:clamp(34px,5vw,72px)}
 .tape-label small{color:#B4234A}
 #record small{font-size:11px}
+
+/* Grainy dark gradient behind Home, Work and Case Studies (Off the Clock keeps its own look). Palette only: navy, slate, brass. */
+body:not(.oc){background:#0F1E33}
+body:not(.oc)::before,body:not(.oc)::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body:not(.oc)::before{background:radial-gradient(70% 60% at 88% 6%,rgba(184,148,59,.38),transparent 62%),radial-gradient(55% 45% at 0% 100%,rgba(214,185,112,.14),transparent 65%),linear-gradient(160deg,#0F1E33 0%,#2E4A67 55%,#0F1E33 100%)}
+body:not(.oc)::after{opacity:.6;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/220px}
+/* text that sits straight on the gradient */
+body:not(.oc) :is(.sec-h,.pagehead) .sec-title,body:not(.oc) .home-cs .lead,body:not(.oc) .pagehead p,body:not(.oc) .pagehead .back,body:not(.oc) #blurb,
+#grid .cap h2,#grid .cap .meta,.csbar,body:not(.oc) .csall{color:var(--cream)}
+body:not(.oc) .csall{border-color:rgba(244,240,232,.45)}
+body:not(.oc) .csall:hover{color:var(--ink)}
+/* navy and slate blocks get a thin brass edge so they don't melt into the gradient */
+body:not(.oc) :is(.hero,.tools,.offclock,footer.contact,.home-cs .csnav a:first-child,.feat.wf,.more,.morebtn,.case.csv){outline:1.5px solid rgba(214,185,112,.5);outline-offset:-1.5px}
