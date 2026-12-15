@@ -225,7 +225,7 @@ const SKILLS = ["Flows & segmentation", "Pop-ups & forms", "A/B testing", "Liqui
 // Kind words: copied word for word from my LinkedIn recommendations.
 const LINKEDIN_RECS = "https://www.linkedin.com/in/renznavalkerr/details/recommendations/";
 const TESTIMONIALS = [
-  { name: "Katrina Haldane", photo: "images/people/katrina.svg", role: "Former CEO, Sweet Mouthful Mixes & Freeze Dried Sweets", note: "Managed Renz directly · September 2026",
+  { name: "Katrina Haldane", photo: "images/people/katrina.svg", role: "CEO, Sweet Mouthful Mixes & Freeze Dried Sweets", note: "Managed Renz directly · September 2026",
     quote: [
       "I had the pleasure of working with Renz across both Sweet Mouthful Mixes and Freeze Dried Sweets, and I genuinely cannot recommend him highly enough.",
       "He was an absolutely invaluable part of the businesses and someone we could always rely on. Deadlines were consistently met, tasks were completed to a high standard, and he was the kind of person who would often identify important work that needed doing and take care of it before we even had to ask.",
