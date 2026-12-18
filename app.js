@@ -289,13 +289,12 @@ if ($("#csTeaser")) {
 }
 if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").textContent = EMAIL; }
 
-// Auto-add images from the repo (only on the live github.io site)
+// Auto-add images from the repo (GitHub Pages + Vercel)
 (async function autoAdd() {
-  const host = location.hostname;
-  if (!host.endsWith(".github.io") || (!isWork && !isHome)) return;
-  const owner = host.split(".")[0];
-  const first = location.pathname.split("/")[1];
-  const repo = first && !first.includes(".") ? first : host;
+  if (!isWork && !isHome) return;
+
+  const owner = "renznavalkerr-bit";
+  const repo = "renznavalkerr-bit.github.io";
   // Get the repo's file list. GitHub's API allows 60 calls an hour per visitor, so:
   // 1) reuse a list cached in this browser for 5 minutes (new uploads show up quickly),
   // 2) ask GitHub, 3) use an older cached list, 4) as a last resort use the list in thumbs.js.
