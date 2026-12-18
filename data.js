@@ -202,6 +202,8 @@ const WORK = [
 ];
 
 const TOOLS = [
+  { title: "Kerr Marketing", tech: "Claude agents · Spoks · Canva", link: "kerr-marketing.html",
+    note: "My local AI marketing office that drafts email campaigns. I check everything and schedule every email myself." },
   { title: "Stockroom", tech: "Python · Shopify Admin API", link: "https://github.com/renznavalkerr-bit/stockroom",
     note: "Turns the warehouse's sold-out and back-in-stock list into Shopify updates, with a preview and one-click undo." },
   { title: "Stamp", tech: "JavaScript · Canvas", link: "https://github.com/renznavalkerr-bit/stamp",

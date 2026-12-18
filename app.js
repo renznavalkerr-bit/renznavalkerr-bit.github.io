@@ -255,7 +255,7 @@ if (isHome) {
   renderCards();
 }
 
-if ($("#toolList")) $("#toolList").innerHTML = TOOLS.map((t) => `<a class="tl" href="${esc(t.link)}" target="_blank" rel="noopener"><div class="top"><b>${esc(t.title)}</b><em aria-hidden="true">↗</em></div><span>${esc(t.note)}</span><small>${esc(t.tech)}</small></a>`).join("");
+if ($("#toolList")) $("#toolList").innerHTML = TOOLS.map((t) => `<a class="tl" href="${esc(t.link)}"${/^https?:/.test(t.link) ? ' target="_blank" rel="noopener"' : ""}><div class="top"><b>${esc(t.title)}</b><em aria-hidden="true">↗</em></div><span>${esc(t.note)}</span><small>${esc(t.tech)}</small></a>`).join("");
 if ($("#apps")) $("#apps").innerHTML = APPS.map(([n, d]) => `<span><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=64" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">${esc(n)}</span>`).join("");
 if ($("#apps")) {
   const box = $("#apps"); box.classList.add("closed");

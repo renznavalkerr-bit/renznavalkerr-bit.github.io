@@ -3,8 +3,8 @@
 Run after editing anything in shell/:  python3 make-shell.py     Check only (exit 1 if a page is out of date):  python3 make-shell.py --check"""
 import re, sys, pathlib
 root = pathlib.Path(__file__).parent
-PAGES = ["index.html", "work.html", "case-studies.html"]  # offclock.html has its own nav and footer on purpose
-CURRENT = {"case-studies.html": "work.html"}  # case studies live under Work in the nav
+PAGES = ["index.html", "work.html", "case-studies.html", "kerr-marketing.html"]  # offclock.html has its own nav and footer on purpose
+CURRENT = {"case-studies.html": "work.html", "kerr-marketing.html": "index.html#tools"}  # case studies live under Work in the nav
 
 def stamp(page, html):
     def fill(m):
