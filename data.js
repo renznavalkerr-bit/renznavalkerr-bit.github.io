@@ -154,6 +154,13 @@ const WORK = [
   { cat: "gifs", title: "Animated email hero", img: "", brand: "", year: "", note: "" },
   { cat: "gifs", title: "Sale countdown", img: "", brand: "", year: "", note: "" },
   // ---- Website
+  { cat: "web", sub: "Websites I built", brand: "SMM", year: "2026", title: "Sugar Glass: Sweet Mouthful Mixes theme",
+    note: "The theme going live on the shop in January 2027, with frosted glass panels in the logo's colours. Custom Shopify theme, designed and built by me.",
+    steps: [
+      { label: "Homepage", img: "images/web/websites-i-built/smm/sugar-glass-homepage.png" },
+      { label: "Make Your Own builder", img: "images/web/websites-i-built/smm/sugar-glass-builder.png" },
+      { label: "Homepage on a phone", img: "images/web/websites-i-built/smm/sugar-glass-phone.png" },
+    ] },
   { cat: "web", sub: "Websites I built", brand: "SMM", year: "2026", title: "Sweet Riot: Sweet Mouthful Mixes redesign",
     // Once Sweet Riot is live, add: link: "https://sweetmouthfulmixes.com",
     note: "Custom Shopify theme, designed and built by me.",
