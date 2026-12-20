@@ -317,7 +317,11 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
     const used = new Set(WORK.flatMap((w) => [w.img, ...(w.steps || []).map((s) => s.img)]).filter(Boolean));
     const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const files = tree.filter((f) => f.type === "blob" && (/^images\/.+\.(png|jpe?g|gif|webp|svg|mp4|webm|mov|m4v)$/i.test(f.path) || /\.gif$/i.test(f.path)) && !used.has(f.path))
-      .sort((a, b) => a.path.replace(/\.[^.]+$/, "").localeCompare(b.path.replace(/\.[^.]+$/, ""), undefined, { numeric: true }));
+      .sort((a, b) => {
+        // Emails: newest upload first. One with no date yet is newer than the last make-thumbs.sh run, so it goes first.
+        const em = /^images\/emails\//, when = (f) => (typeof UPLOADED === "undefined" ? {} : UPLOADED)[f.path] || Infinity;
+        return (em.test(a.path) && em.test(b.path) && when(b) - when(a)) || a.path.replace(/\.[^.]+$/, "").localeCompare(b.path.replace(/\.[^.]+$/, ""), undefined, { numeric: true });
+      });
     let added = 0;
     const seen = {}; // same name twice in one type: the second becomes "… 2"
     for (const f of files) {
