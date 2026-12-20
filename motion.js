@@ -93,3 +93,11 @@
   };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run();
 })();
+
+// Vercel Web Analytics: only Vercel serves /_vercel/insights, so skip GitHub Pages and local previews.
+if (!/github\.io$|^localhost$|^127\./.test(location.hostname)) {
+  const s = document.createElement("script");
+  s.defer = true;
+  s.src = "/_vercel/insights/script.js";
+  document.head.appendChild(s);
+}
