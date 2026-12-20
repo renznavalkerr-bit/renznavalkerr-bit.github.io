@@ -36,4 +36,11 @@ while IFS= read -r -d '' f; do
   echo "  \"$f\": $size," >> "$out"
 done < <(find images -type f -print0 | sort -z)
 echo "};" >> "$out"
+# When each email was first uploaded (from git), so the work page can show the newest first
+echo "const UPLOADED = {" >> "$out"
+while IFS= read -r -d '' f; do
+  t=$(git log --diff-filter=A --format=%ct -- "$f" | tail -1)
+  [ -n "$t" ] && echo "  \"$f\": $t," >> "$out"
+done < <(find images/emails -type f -print0 | sort -z)
+echo "};" >> "$out"
 mv "$out" thumbs.js; chmod 644 thumbs.js
