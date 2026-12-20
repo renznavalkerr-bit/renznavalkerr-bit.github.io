@@ -1,4 +1,4 @@
-/* Chat bubble: opens a small panel with WhatsApp and the enquiry form. "Online" follows the hours below (Manila time). */
+/* Chat bubble: opens a small panel with WhatsApp, the enquiry form and (on Vercel) an AI "ask about my work" box. "Online" follows the hours below (Manila time). */
 (() => {
   // Online Mon to Fri, 1pm to 3am Manila time (UK working hours). The late-night part counts as the day before.
   const WA = typeof WHATSAPP !== "undefined" ? WHATSAPP : "639656459043";
@@ -23,9 +23,36 @@
   document.body.appendChild(root);
   const btn = root.querySelector(".chat-btn"), panel = root.querySelector(".chat-panel");
   const set = (o) => { panel.hidden = !o; root.classList.toggle("open", o); btn.setAttribute("aria-expanded", o); if (o) panel.querySelector("a").focus({ preventScroll: true }); };
-  btn.addEventListener("click", () => set(panel.hidden));
+  btn.addEventListener("click", () => { set(panel.hidden); if (!panel.hidden) ask(); });
   root.querySelector(".chat-x").addEventListener("click", () => { set(false); btn.focus(); });
   root.querySelector(".msg").addEventListener("click", (e) => { const f = document.getElementById("enq"); if (!f) return; e.preventDefault(); set(false); f.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => f.querySelector("input").focus({ preventScroll: true }), 600); });
+  // "Ask about my work": only where /api/chat answers (the Vercel site with a Claude key). Replies are shown as text, never HTML.
+  let asked = false;
+  async function ask() {
+    if (asked) return; asked = true;
+    const r = await fetch("/api/chat?ping=1").catch(() => null);
+    if (!r || !r.ok) return;
+    const log = document.createElement("div"), f = document.createElement("form"), history = [];
+    log.className = "chat-log"; log.setAttribute("aria-live", "polite");
+    f.className = "chat-ask";
+    f.innerHTML = `<label class="sr">Ask about my work</label><input name="q" maxlength="1000" placeholder="Ask about my work, e.g. Black Friday results" autocomplete="off"><button type="submit" aria-label="Send">→</button>`;
+    f.querySelector("label").htmlFor = f.q.id = "chatQ";
+    panel.querySelector(".chat-body").append(log);
+    panel.querySelector(".chat-acts").before(f);
+    const say = (who, text) => { const p = document.createElement("p"); p.className = "chat-msg " + who; p.textContent = text; log.append(p); p.scrollIntoView({ block: "nearest" }); return p; };
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const q = f.q.value.trim(); if (!q) return;
+      f.q.value = ""; say("me", q); const wait = say("bot typing", "…"); f.q.disabled = true;
+      const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, history: history.slice(-8) }) })
+        .then((x) => x.json()).catch(() => ({}));
+      const reply = res.reply || res.error || "Something went wrong. Try WhatsApp instead.";
+      wait.textContent = reply; wait.classList.remove("typing");
+      if (res.reply) history.push({ role: "user", content: q }, { role: "assistant", content: reply });
+      f.q.disabled = false; f.q.focus();
+    });
+    f.q.focus({ preventScroll: true });
+  }
   // On phones the bubble waits until you scroll, so it never covers the first screen (styles.css)
   const wait = () => root.classList.toggle("wait", scrollY < 300);
   addEventListener("scroll", wait, { passive: true }); wait();

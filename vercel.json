@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/chat.js": { "includeFiles": "{data.js,index.html}", "maxDuration": 30 },
+    "api/enquiry.js": { "maxDuration": 10 }
+  }
+}

@@ -700,3 +700,16 @@ p{text-wrap:pretty}
 /* Enquiry form: hidden spam trap */
 .enq .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .enq.sent .enq-note{color:var(--gold,#D6B970);font-weight:600}
+
+/* Chat: "ask about my work" box (only shown when /api/chat is live) */
+.chat-log{display:grid;gap:8px;max-height:min(46vh,340px);overflow-y:auto;margin-top:8px}
+.chat-log .chat-msg.me{justify-self:end;background:var(--midnight,#0F1E33);color:#F4F0E8;border-radius:16px 4px 16px 16px}
+.chat-log .chat-msg.typing{opacity:.6}
+.chat-ask{display:flex;gap:6px;padding:4px 16px 10px}
+.chat-ask input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:1.5px solid rgba(15,30,51,.18);border-radius:12px;font:inherit;font-size:16px;background:#fff}
+.chat-ask input:focus-visible{outline:2px solid var(--gold,#D6B970);outline-offset:1px}
+.chat-ask button{width:44px;min-height:44px;border:0;border-radius:12px;background:var(--midnight,#0F1E33);color:#F4F0E8;font-size:20px;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.chat-panel:not([hidden]){display:flex;flex-direction:column;max-height:calc(100dvh - 110px)}
+.chat-panel .chat-body{flex:1 1 auto;min-height:0;overflow-y:auto}
+.chat-panel .chat-log{max-height:none;overflow:visible}
