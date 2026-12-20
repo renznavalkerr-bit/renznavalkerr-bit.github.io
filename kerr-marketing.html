@@ -21,14 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=13">
-<link rel="stylesheet" href="contact.css?v=13">
-<link rel="stylesheet" href="theme.css?v=20">
-<link rel="stylesheet" href="polish.css?v=10">
-<link rel="stylesheet" href="case.css?v=3">
-<link rel="stylesheet" href="cases.css?v=3">
-<link rel="stylesheet" href="chat.css?v=1">
-<link rel="stylesheet" href="refine.css?v=5">
+<link rel="stylesheet" href="styles.css?v=5">
 <style>
 .kerr{max-width:1040px;margin:0 auto;padding:clamp(32px,6vw,72px) var(--pad)}
 .kerr h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.035em;font-weight:500;margin:0 0 12px}
@@ -114,9 +107,10 @@
         <label>Your name<input name="name" required autocomplete="name"></label>
         <label>Your email<input type="email" name="email" autocomplete="email" placeholder="Optional for WhatsApp"></label>
       </div>
+      <label class="hp" aria-hidden="true">Leave this blank<input name="hp_x" tabindex="-1" autocomplete="off"></label>
       <label>What can I help with?<textarea name="msg" rows="5" required placeholder="Tell me about your shop and what you need."></textarea></label>
       <div class="enq-btns"><button type="submit" data-via="email">Send by email</button><button type="submit" data-via="wa" class="wa">Send on WhatsApp</button></div>
-      <p class="enq-note">Opens your email app or WhatsApp with your message ready to send.</p>
+      <p class="enq-note" role="status">Email comes straight to my inbox. WhatsApp opens with your message ready.</p>
     </form>
 <!-- /shell:contact -->
     <div class="foot"><span>© 2026 Renz Kerr</span><span>Website by Renz Kerr</span><span>Pampanga, PH 🇵🇭</span></div>
@@ -134,11 +128,11 @@
   <div class="lbbody" id="lbBody"></div>
 </div>
 
-<script src="data.js?v=27"></script>
+<script src="data.js?v=28"></script>
 <script src="thumbs.js?v=7"></script>
 <script src="app.js?v=48"></script>
-<script src="contact.js?v=14"></script>
-<script src="motion.js?v=18"></script>
-<script src="chat.js?v=2"></script>
+<script src="contact.js?v=16"></script>
+<script src="motion.js?v=19"></script>
+<script src="chat.js?v=5"></script>
 </body>
 </html>
