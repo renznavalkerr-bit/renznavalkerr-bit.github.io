@@ -696,3 +696,7 @@ p{text-wrap:pretty}
     .hero-art .mail-shot { animation: drift-down linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
   }
 }
+
+/* Enquiry form: hidden spam trap */
+.enq .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.enq.sent .enq-note{color:var(--gold,#D6B970);font-weight:600}
