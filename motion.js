@@ -5,6 +5,9 @@
   root.classList.add("motion");
   const groups = [".sec-h", ".pagehead > *", ".feat", ".kinds a", ".q", ".tl", ".about .inner > div:not(.about-apps)", ".xp > div",
     ".about-apps .mini", ".apps span", ".skills span", ".contact h2", ".links", ".enq"];
+  // Browsers with scroll-driven animations reveal in CSS (styles.css, "Scroll reveals"); the observer is the fallback
+  const sda = CSS.supports("(animation-timeline: view()) and (animation-range: entry)");
+  if (sda) root.classList.add("sda");
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
@@ -15,7 +18,7 @@
       const idx = [...el.parentElement.children].filter((c) => c.matches(sel)).indexOf(el);
       el.style.setProperty("--d", Math.min(idx, 8) * 60 + "ms");
       el.classList.add("rv");
-      io.observe(el);
+      if (sda) el.classList.add("in"); else io.observe(el);
     });
   });
   // gentle parallax on the floating circles

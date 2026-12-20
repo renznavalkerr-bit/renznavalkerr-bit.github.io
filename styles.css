@@ -674,3 +674,25 @@ p{text-wrap:pretty}
 
 
 
+
+/* ===== Page-to-page transitions: the header stays put while the page underneath cross-fades ===== */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+.bar { view-transition-name: bar; }
+::view-transition-old(root) { animation: .22s ease-in both vt-out; }
+::view-transition-new(root) { animation: .32s cubic-bezier(.2,.7,.2,1) both vt-in; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(18px); } }
+
+/* ===== Scroll reveals: driven by scroll position where supported (motion.js adds .sda), IntersectionObserver elsewhere ===== */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes rv-in { from { opacity: 0; translate: 0 48px; scale: .96; } }
+    .sda .rv { transition: transform .25s; animation: rv-in auto cubic-bezier(.2,.7,.2,1) backwards; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+    /* hero screenshots drift apart as you scroll away */
+    @keyframes drift-up { to { translate: 0 -60px; } }
+    @keyframes drift-down { to { translate: 0 50px; rotate: -3deg; } }
+    .hero-art .shot { animation: drift-up linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+    .hero-art .mail-shot { animation: drift-down linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+  }
+}
