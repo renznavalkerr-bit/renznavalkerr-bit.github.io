@@ -1,6 +1,6 @@
 /* Builds the plain-text fact sheet the chat answers from, using the same data the site shows:
    data.js (work, case studies, tools, apps, testimonials) and the homepage's hero, stats and About text.
-   Built once per cold start. vercel.json ships data.js and index.html with the function. */
+   Built once per cold start. vercel.json ships data.js and index.html with the chat function. The underscore keeps Vercel from serving this file as its own endpoint. */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
 

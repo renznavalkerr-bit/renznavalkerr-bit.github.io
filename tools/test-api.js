@@ -29,8 +29,9 @@ test("enquiry: over-long fields are rejected", async () => {
   assert.equal(calls.length, 0);
 });
 test("enquiry: honeypot filled looks like success but sends nothing", async () => {
+  // trap field renamed to hp_x in the review fix (autofill fills "company")
   process.env.RESEND_API_KEY = "k"; const calls = stubFetch();
-  const r = await call(load("enquiry.js"), { body: { name: "Bot", msg: "spam", company: "x" } });
+  const r = await call(load("enquiry.js"), { body: { name: "Bot", msg: "spam", hp_x: "x" } });
   assert.deepEqual([r.status, r.body.ok, calls.length], [200, true, 0]);
 });
 test("enquiry: 503 when the mail key is not set", async () => {
@@ -108,4 +109,30 @@ test("chat: a refusal or API error gives a friendly fallback, not a crash", asyn
   let r = await call(chat, { body: { q: "hi" } }); assert.equal(r.status, 200); assert.match(r.body.reply, /WhatsApp/);
   ({ chat } = chatWith(() => { throw new Error("boom"); }));
   r = await call(chat, { body: { q: "hi" } }); assert.equal(r.status, 502);
+});
+
+// ---- fixes from the final review ----
+test("review C1: chat rejects history over 4,000 characters in total and caps the reply", async () => {
+  process.env.ANTHROPIC_API_KEY = "k"; const { chat, sent } = chatWith(answer("ok"));
+  const big = Array.from({ length: 4 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "x".repeat(1500) }));
+  assert.equal((await call(chat, { body: { q: "hi", history: big } })).status, 400);
+  await call(chat, { body: { q: "hi" } });
+  assert.ok(sent[0].max_tokens <= 400, "max_tokens capped at 400");
+});
+test("review I1: a real visitor whose autofill fills 'company' still gets sent; only hp_x is the trap", async () => {
+  process.env.ANTHROPIC_API_KEY = "k"; process.env.RESEND_API_KEY = "k";
+  let calls = stubFetch(); await call(load("enquiry.js"), { body: { name: "A", msg: "hi", company: "Shop Ltd" } });
+  assert.equal(calls.length, 1);
+  calls = stubFetch(); const r = await call(load("enquiry.js"), { body: { name: "A", msg: "hi", hp_x: "bot" } });
+  assert.deepEqual([r.status, calls.length], [200, 0]);
+  const shell = require("fs").readFileSync(path.join(__dirname, "..", "shell", "contact.html"), "utf8");
+  assert.ok(shell.includes('name="hp_x"') && !shell.includes('name="company"'), "form uses the hp_x trap");
+});
+test("review I2: the form note is a live region from the start", () => {
+  const shell = require("fs").readFileSync(path.join(__dirname, "..", "shell", "contact.html"), "utf8");
+  assert.match(shell, /<p class="enq-note" role="status">/);
+});
+test("review M1: the fact-sheet helper is not deployed as its own endpoint (underscore name)", () => {
+  const fs = require("fs"), dir = path.join(__dirname, "..", "api");
+  assert.deepEqual(fs.readdirSync(dir).filter((f) => !f.startsWith("_")).sort(), ["chat.js", "enquiry.js"]);
 });

@@ -40,11 +40,13 @@
     panel.querySelector(".chat-body").append(log);
     panel.querySelector(".chat-acts").before(f);
     const say = (who, text) => { const p = document.createElement("p"); p.className = "chat-msg " + who; p.textContent = text; log.append(p); p.scrollIntoView({ block: "nearest" }); return p; };
+    // newest turns that fit the server's limits (10 messages, 4,000 characters)
+    const recent = () => { const out = []; let n = 0; for (let i = history.length - 2; i >= 0 && out.length < 10; i -= 2) { const pair = history.slice(i, i + 2), c = pair[0].content.length + pair[1].content.length; if (n + c > 4000) break; n += c; out.unshift(...pair); } return out; };
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
       const q = f.q.value.trim(); if (!q) return;
       f.q.value = ""; say("me", q); const wait = say("bot typing", "…"); f.q.disabled = true;
-      const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, history: history.slice(-8) }) })
+      const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, history: recent() }) })
         .then((x) => x.json()).catch(() => ({}));
       const reply = res.reply || res.error || "Something went wrong. Try WhatsApp instead.";
       wait.textContent = reply; wait.classList.remove("typing");

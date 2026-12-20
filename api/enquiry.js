@@ -11,7 +11,7 @@ module.exports = async (req, res) => {
   const name = oneLine(b.name), email = oneLine(b.email), msg = clean(b.msg);
   if (!name || !msg) return res.status(400).json({ error: "Name and message are required." });
   if ([name, email, msg].some((v) => v.length > MAX)) return res.status(400).json({ error: "That's a bit long, please trim it." });
-  if (clean(b.company)) return res.status(200).json({ ok: true }); // honeypot: bots fill the hidden field
+  if (clean(b.hp_x)) return res.status(200).json({ ok: true }); // honeypot: bots fill the hidden field
   const key = process.env.RESEND_API_KEY;
   if (!key) return res.status(503).json({ error: "Email sending isn't set up." });
 

@@ -18,9 +18,9 @@ const WHATSAPP = "639656459043"; // country code + number, no + or spaces
       const note = f.querySelector(".enq-note"), btns = f.querySelectorAll("button");
       btns.forEach((x) => (x.disabled = true));
       const r = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, msg, company: el.company ? el.company.value : "" }) }).catch(() => null);
+        body: JSON.stringify({ name, email, msg, hp_x: el.hp_x ? el.hp_x.value : "" }) }).catch(() => null);
       btns.forEach((x) => (x.disabled = false));
-      if (r && r.ok) { f.reset(); f.classList.add("sent"); note.textContent = "Sent! Thanks " + name.split(" ")[0] + ", I'll reply soon."; note.setAttribute("role", "status"); return; }
+      if (r && r.ok) { f.reset(); f.classList.add("sent"); note.textContent = "Sent! Thanks " + name.split(" ")[0] + ", I'll reply soon."; return; }
       location.href = "mailto:" + to + "?subject=" + encodeURIComponent("Enquiry from " + name) + "&body=" + encodeURIComponent(text);
     }
   });
