@@ -10,6 +10,7 @@
   ok(document.querySelector("#kind-words a[href='#contact']"), "no way to get in touch after the recommendations");
   ok(document.querySelector(".hero-txt p").textContent.length < 170, "hero copy still long");
   ok(document.querySelector(".bar .peek-logo") && !document.querySelector(".bar .deck"), "homepage logo is not the shared one");
+  ok(document.querySelector("#deckTpl").content.querySelector(".deck") && document.querySelectorAll(".peek-ic > g").length === 4, "the skate-off to Off the Clock is missing its parts");
   const sda = CSS.supports("(animation-timeline: view()) and (animation-range: entry)");
   const rv = document.querySelector(".olist a.rv");
   if (matchMedia("(prefers-reduced-motion: no-preference)").matches && sda) {
