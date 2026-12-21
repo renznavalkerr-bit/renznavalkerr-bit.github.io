@@ -631,7 +631,7 @@ p{text-wrap:pretty}
 @media (max-width:600px){.hero .s1{right:-60px;top:-72px}}
 
 /* Small print people actually need to read */
-.home-cs .csnav span,.home-cs .csnav em,.cspage .csnav span,.enq small{font-size:14px}
+.home-cs .csnav span,.home-cs .csnav em,.enq small{font-size:14px}
 
 /* Kind words: both cards line up, until one is opened */
 .qgrid:not(:has(.q.open)){align-items:stretch}
@@ -664,7 +664,6 @@ p{text-wrap:pretty}
   .menu-btn{width:44px;height:44px}
   .sel select{min-height:44px}
   .qmore,.csall{min-height:44px}
-  .cspage .csnav{grid-template-columns:1fr 1fr;gap:8px}
   .cspage .back{padding:12px 0}
   .chat-btn{width:50px;height:50px}
   .chat{transition:opacity .25s,visibility .25s}
@@ -718,3 +717,9 @@ p{text-wrap:pretty}
 .mail-me+.links{margin-top:14px}
 /* A pulled line stands in until the full recommendation is opened */
 .q.open .pull{display:none}
+
+/* Results page: the strongest three first, the rest smaller under their own heading */
+.csmore{font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.05;margin:clamp(40px,5vw,64px) 2px 18px}
+.cspage .csrest .case.csv{margin-bottom:12px}
+.cspage .csrest .csv:not(.open) .sec-title{font-size:clamp(22px,2.4vw,32px)}
+.cspage .csrest .csv:not(.open) .csbig b{font-size:clamp(28px,3vw,40px)}
