@@ -136,3 +136,9 @@ test("review M1: the fact-sheet helper is not deployed as its own endpoint (unde
   const fs = require("fs"), dir = path.join(__dirname, "..", "api");
   assert.deepEqual(fs.readdirSync(dir).filter((f) => !f.startsWith("_")).sort(), ["chat.js", "enquiry.js"]);
 });
+test("every pulled quote is word for word from the full recommendation, and the chat facts carry no button text", () => {
+  const fs = require("fs"), root = path.join(__dirname, "..");
+  const T = new Function(fs.readFileSync(path.join(root, "data.js"), "utf8") + ";return TESTIMONIALS")();
+  T.filter((t) => t.pull).forEach((t) => assert.ok(t.quote.join(" ").includes(t.pull), t.name));
+  assert.ok(!load("_facts.js")().includes("Download CV"));
+});

@@ -16,7 +16,7 @@ function buildFacts() {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const L = [];
   L.push("ABOUT RENZ (from the homepage)");
-  L.push(section(html, /<div class="hero-txt">[\s\S]*?<\/div>\s*<div class="hero-art">/).replace(/ ?See the work ↓ Download CV/, ""));
+  L.push(section(html, /<div class="hero-txt">[\s\S]*?<\/div>\s*<div class="hero-art">/).replace(/ ?See the work → Download CV/, ""));
   L.push("Headline numbers: " + section(html, /<div class="stats">[\s\S]*?<\/div>\s*<\/div>/));
   L.push(section(html, /<section class="about block"[\s\S]*?<\/section>/));
   L.push("Brands: " + Object.values(box.BRANDS).join(", "));
