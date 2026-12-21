@@ -2,7 +2,7 @@
 
 My portfolio: email campaigns, flows, pop-ups, GIFs, homepage takeovers, banners, Instagram stories, product designs and the tools I've built.
 
-Live at **https://renznavalkerr-bit.github.io**
+Live at **https://renzkerr.vercel.app** (also on https://renznavalkerr-bit.github.io)
 
 ## Adding work (the easy way)
 
