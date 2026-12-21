@@ -79,10 +79,13 @@
   if (!name) return;
   const deck = name.querySelector(".deck"), ball = name.querySelector(".ball");
   if (!deck || !ball || !deck.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // Coming from the homepage, the deck has already skated off there, so only the 8-ball rolls in
+  let skated = false;
+  try { skated = !!sessionStorage.getItem("skated"); sessionStorage.removeItem("skated"); } catch (e) {}
   const run = () => {
-    name.classList.add("go");
+    if (!skated) name.classList.add("go");
     const away = innerWidth - deck.getBoundingClientRect().left + 40;
-    deck.animate([
+    if (!skated) deck.animate([
       { transform: "translateX(0) rotate(0deg)" },
       { transform: "translateX(-14px) rotate(0deg)", offset: 0.15, easing: "ease-in-out" },
       { transform: "translateX(30px) translateY(-6px) rotate(-10deg)", offset: 0.32, easing: "ease-in" },

@@ -89,3 +89,9 @@
   .tools .tl span{font-size:15px;line-height:1.35}
   .tools .tl small{display:none}
 }
+
+/* Leaving for Off the Clock: the laptop logo folds shut and becomes the skateboard (fun.js) */
+.bar .name{position:relative}
+.bar .name .deck{position:absolute;left:0;top:50%;margin-top:-31px;z-index:5;pointer-events:none;transform-origin:23px 66%}
+.peek-ic g[class]{transform-box:fill-box;transform-origin:50% 100%}
+@media (max-width:600px){.bar .name .deck{margin-top:-25px}}

@@ -89,6 +89,44 @@
     if (taps.length >= 5) { taps = []; rain(); }
   });
 
+  // Leaving for Off the Clock: the laptop closes, turns into the skateboard and skates off, then the page changes
+  const tpl = document.getElementById("deckTpl"), peek = name && name.querySelector(".peek-logo");
+  if (!calm && tpl && peek && peek.animate) {
+    let leaving = false, timer = 0, anims = [], deck = null;
+    const D = 1200;
+    addEventListener("pageshow", (e) => { // back button: put the laptop back
+      if (!e.persisted) return;
+      clearTimeout(timer); anims.forEach((a) => a.cancel()); anims = []; if (deck) deck.remove(); leaving = false;
+    });
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href="offclock.html"]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (leaving) return; // a second click goes straight there
+      e.preventDefault(); leaving = true;
+      const play = (el, frames) => anims.push(el.animate(frames, { duration: D, fill: "both" }));
+      const part = (c) => peek.querySelector(c);
+      play(part(".p-hands"), [{ opacity: 1 }, { opacity: 0, offset: 0.08 }, { opacity: 0 }]);
+      play(part(".p-head"), [{ transform: "none", opacity: 1 }, { transform: "translateY(62px) scale(.6)", opacity: 1, offset: 0.16 }, { transform: "translateY(62px) scale(.6)", opacity: 0, offset: 0.17 }, { transform: "translateY(62px) scale(.6)", opacity: 0 }]);
+      play(part(".p-lid"), [{ transform: "scaleY(1)" }, { transform: "scaleY(1)", offset: 0.17, easing: "ease-in" }, { transform: "scaleY(0)", offset: 0.36 }, { transform: "scaleY(0)" }]);
+      play(peek.querySelector("span"), [{ opacity: 1 }, { opacity: 1, offset: 0.17 }, { opacity: 0, offset: 0.34 }, { opacity: 0 }]);
+      play(peek, [{ opacity: 1 }, { opacity: 1, offset: 0.4 }, { opacity: 0, offset: 0.46 }, { opacity: 0 }]);
+      deck = tpl.content.firstElementChild.cloneNode(true);
+      name.append(deck);
+      const away = innerWidth - deck.getBoundingClientRect().left + 40;
+      play(deck, [
+        { transform: "scale(.3,.12)", opacity: 0 },
+        { transform: "scale(.3,.12)", opacity: 0, offset: 0.38, easing: "ease-out" },
+        { transform: "translateY(-5px) scale(1.04)", opacity: 1, offset: 0.52, easing: "ease-in-out" },
+        { transform: "translateX(-10px)", opacity: 1, offset: 0.64, easing: "cubic-bezier(.5,0,.9,.6)" },
+        { transform: `translateX(${away}px)`, opacity: 1 },
+      ]);
+      timer = setTimeout(() => {
+        try { sessionStorage.setItem("skated", "1"); } catch (err) {} // Off the Clock then skips its own skate-off
+        location.href = a.href;
+      }, D);
+    });
+  }
+
   // 3. Hero sweets you can pop
   document.querySelectorAll(".hero .sweet").forEach((c) => {
     c.classList.add("poppable");
