@@ -38,7 +38,7 @@ function buildFacts() {
   L.push("ALSO GOOD AT: " + box.SKILLS.join(", "));
   L.push("\nWHAT PEOPLE SAY");
   box.TESTIMONIALS.forEach((t) => L.push(`- ${t.name}, ${t.role}: ${[].concat(t.quote).join(" ")}`));
-  L.push("\nCONTACT: WhatsApp +63 965 645 9043, the enquiry form on this site, or LinkedIn (linkedin.com/in/renznavalkerr). Works remotely on UK hours from Pampanga, Philippines.");
+  L.push("\nCONTACT: WhatsApp +63 965 645 9043, the enquiry form on this site, or LinkedIn (linkedin.com/in/renznavalkerr). Works remotely from Pampanga, Philippines. Has worked UK hours since 2022 and is open to remote roles worldwide.");
   return L.join("\n");
 }
 
