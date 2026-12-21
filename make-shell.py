@@ -15,6 +15,7 @@ def stamp(page, html):
         return m[1] + "\n" + part + m[3]
     out, n = re.subn(r"(<!-- shell:(\w+) -->)\n.*?(\s*<!-- /shell:\2 -->)", fill, html, flags=re.S)
     if n != 3: sys.exit(f"{page}: expected 3 shell markers, found {n}")
+    if out.count('<footer class="contact block" id="contact">') != 1: sys.exit(f"{page}: the contact block has lost its <footer id=contact> opening")
     return out
 
 stale = []

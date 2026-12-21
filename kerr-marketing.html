@@ -29,8 +29,9 @@
 .kerr p{color:var(--ink2);max-width:68ch}
 .kerr img{width:100%;height:auto;border:1px solid var(--line);border-radius:18px;display:block}
 .kerr figure{margin:28px 0}.kerr figcaption{font-size:14px;color:var(--mute);margin-top:8px}
-.kerr .check{margin-top:28px;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:8px 26px 18px}
-.kerr .check h2{margin-top:18px}
+.kerr .check{margin-top:28px;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:26px;display:grid;grid-template-columns:1fr 1.6fr;gap:12px 32px}
+.kerr .check h2,.kerr .check p{margin:0}
+@media (max-width:760px){.kerr .check{grid-template-columns:1fr}}
 .kerr dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:0}
 .kerr dl div{background:var(--paper);border-radius:22px;padding:20px 22px}
 .kerr dt{font-weight:600;margin-bottom:4px}.kerr dd{margin:0;color:var(--ink2)}
@@ -96,6 +97,11 @@
   </figure>
 </main>
 
+<footer class="contact block" id="contact">
+  <span class="sweet s1" aria-hidden="true"></span>
+  <div class="inner">
+    <div>
+    <h2>Get in <span>touch</span></h2>
 <!-- shell:contact -->
     <a class="mail-me" href="mailto:renatonavalkerr@gmail.com">renatonavalkerr@gmail.com</a>
     <div class="links">
