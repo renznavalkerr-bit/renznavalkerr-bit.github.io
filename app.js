@@ -260,9 +260,9 @@ if ($("#skills")) $("#skills").innerHTML = SKILLS.map((s) => `<span>${esc(s)}</s
 if ($("#quotes") && typeof TESTIMONIALS !== "undefined") {
   const QC = [["#E8D6D4", "var(--smm)"], ["#DCDEEA", "var(--fds)"], ["#D6DFE8", "var(--whit)"]];
   $("#quotes").innerHTML = TESTIMONIALS.map((t, i) => {
-    const [lead, ...rest] = t.quote, [tint, col] = QC[i % QC.length];
+    const [lead, ...rest] = t.pull ? [t.pull, ...t.quote] : t.quote, [tint, col] = QC[i % QC.length];
     const ini = t.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("");
-    return `<figure class="q" style="--t:${tint};--c:${col}"><blockquote><p class="lead">${esc(lead)}</p>${rest.map((p) => `<p class="rest">${esc(p)}</p>`).join("")}</blockquote>${rest.length || lead.length > 200 ? `<button class="qmore" aria-expanded="false">Read full recommendation</button>` : ""}<figcaption>${t.photo ? `<img class="av" src="${esc(t.photo)}" alt="" width="56" height="56" loading="lazy">` : `<i aria-hidden="true">${esc(ini)}</i>`}<span><b>${esc(t.name)}</b><small>${esc(t.role)}</small><small>${esc(t.note || "")}</small></span></figcaption></figure>`;
+    return `<figure class="q" style="--t:${tint};--c:${col}"><blockquote><p class="lead${t.pull ? " pull" : ""}">${esc(lead)}</p>${rest.map((p) => `<p class="rest">${esc(p)}</p>`).join("")}</blockquote>${rest.length || lead.length > 200 ? `<button class="qmore" aria-expanded="false">Read full recommendation</button>` : ""}<figcaption>${t.photo ? `<img class="av" src="${esc(t.photo)}" alt="" width="56" height="56" loading="lazy">` : `<i aria-hidden="true">${esc(ini)}</i>`}<span><b>${esc(t.name)}</b><small>${esc(t.role)}</small><small>${esc(t.note || "")}</small></span></figcaption></figure>`;
   }).join("");
   $("#quotes").addEventListener("click", (e) => {
     const b = e.target.closest(".qmore"); if (!b) return;
