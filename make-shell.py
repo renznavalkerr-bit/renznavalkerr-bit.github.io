@@ -4,7 +4,7 @@ Run after editing anything in shell/:  python3 make-shell.py     Check only (exi
 import re, sys, pathlib
 root = pathlib.Path(__file__).parent
 PAGES = ["index.html", "work.html", "case-studies.html", "kerr-marketing.html"]  # offclock.html has its own nav and footer on purpose
-CURRENT = {"case-studies.html": "work.html", "kerr-marketing.html": "index.html#tools"}  # case studies live under Work in the nav
+CURRENT = {"kerr-marketing.html": "index.html#tools"}  # KERR HQ lives under Tools in the nav
 
 def stamp(page, html):
     def fill(m):

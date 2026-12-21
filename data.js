@@ -78,7 +78,7 @@ const WORK = [
       lede: "Same list, same brand, very different value per email. Someone who reached checkout was worth about six times someone who only landed on the site, so the flows closest to the till got my attention first.",
       stats: [["£0.25", "per recipient, abandoned cart"], ["£0.23", "per recipient, abandoned checkout"], ["£0.04", "per recipient, site abandonment"], ["£11.5K", "from 238 checkout orders"]],
       chart: { title: "Revenue per recipient, by flow", sub: "Aug 2024 – Jul 2025, Klaviyo", bars: [["Cart", 0.247, "£0.25", 1], ["Checkout", 0.234, "£0.23", 1], ["Browse", 0.120, "£0.12", 0], ["Winback", 0.120, "£0.12", 0], ["Site visit", 0.041, "£0.04", 0]] },
-      points: [["Intent decides the order", "The flows closest to the till get my attention first, because that’s where an email is worth the most."], ["Plain and personal", "A plain-text note from a real person often beats another banner. The how is a good interview story."]],
+      points: [["Intent decides the order", "The flows closest to the till get my attention first, because that’s where an email is worth the most."], ["Plain and personal", "A plain-text note from a real person often beats another banner. Ask me how on a call."]],
       fine: "Klaviyo-attributed placed-order revenue. The cart flow launched in January 2025, so its sample is smaller." } },
   { cat: "emails", sub: "Case studies", brand: "SMM", year: "2026", title: "New platform, sharper sends",
     case: { kick: "Results · Spoks", big: "36", bigLabel: "campaigns in 9 weeks, on a brand-new platform",
@@ -112,9 +112,9 @@ const WORK = [
         axis: [["Aug 2024 – Mar 2025", 8], ["Apr – Jul 2025", 4]], key: [["Returning customer rate", 0], ["Quiet months: fewer new customers", 1]] },
       points: [["The base held", "From September to July, returning customers ran between 140 and 331 a month, even through the quiet spring when new customers fell by two-thirds."], ["Why the rate jumped", "The rate went from 11% in January to 32% in May mostly because new-customer volume dropped, not because repeat buying doubled. I read the rate next to the counts."], ["Where I’d push next", "Acquisition flows earned far more than retention ones: £93K from the welcome series, £8.7K from post-purchase, winback, birthday and sunset together. Repeat purchase is the gap."]],
       fine: "Shopify returning customer rate: the share of a month’s customers who had ordered before. August 2024 is a short month. Flow revenue is Klaviyo-attributed." } },
-  { cat: "emails", sub: "Case studies", brand: "SMM", year: "2026", title: "Black Friday: from £270 to £1,000+ a day",
+  { cat: "emails", sub: "Case studies", brand: "SMM", year: "2026", title: "Black Friday: 4× the daily sales",
     case: { kick: "Results · Shopify", big: "4×", bigLabel: "daily sales in the Black Friday window vs 1–19 November",
-      head: "The shop went from about £270 a day to over £1,000.",
+      head: "Eleven campaigns, nine days, over £1,000 a day.",
       lede: "The 2026 Black Friday push opened with early access on the night of 24 November and ran through Black Friday weekend and Cyber Monday. Across those nine days the shop took £9.8K in sales and 319 orders, against about £270 a day in early November. This is the whole shop, every channel, not email alone.",
       stats: [["£9.8K", "total sales, whole shop, 24 Nov – 2 Dec"], ["319", "orders in nine days"], ["£1.8K", "best day, Black Friday (27 Nov), 62 orders"], ["11", "campaigns sent in those nine days"]],
       chart: { title: "Daily sales", sub: "1 Nov – 2 Dec 2026, Shopify total sales, whole shop", compact: true, bars: [["1 Nov", 473.67, "£474", 0], ["2 Nov", 334.94, "£335", 0], ["3 Nov", 88.58, "£89", 0], ["4 Nov", 166.77, "£167", 0], ["5 Nov", 262.07, "£262", 0], ["6 Nov", 385.78, "£386", 0], ["7 Nov", 83.96, "£84", 0], ["8 Nov", 175.0, "£175", 0], ["9 Nov", 313.52, "£314", 0], ["10 Nov", 361.33, "£361", 0], ["11 Nov", 179.44, "£179", 0], ["12 Nov", 237.34, "£237", 0], ["13 Nov", 220.38, "£220", 0], ["14 Nov", 367.48, "£367", 0], ["15 Nov", 345.09, "£345", 0], ["16 Nov", 192.36, "£192", 0], ["17 Nov", 295.29, "£295", 0], ["18 Nov", 333.31, "£333", 0], ["19 Nov", 294.01, "£294", 0], ["20 Nov", 399.88, "£400", 0], ["21 Nov", 870.46, "£870", 0], ["22 Nov", 779.01, "£779", 0], ["23 Nov", 601.95, "£602", 0], ["24 Nov", 504.24, "£504", 1], ["25 Nov", 657.52, "£658", 1], ["26 Nov", 918.93, "£919", 1], ["27 Nov", 1823.24, "£1,823", 1, "£1.8K peak"], ["28 Nov", 1751.26, "£1,751", 1], ["29 Nov", 1306.27, "£1,306", 1], ["30 Nov", 1328.71, "£1,329", 1], ["1 Dec", 777.43, "£777", 1], ["2 Dec", 764.28, "£764", 1]],
@@ -125,9 +125,9 @@ const WORK = [
   { cat: "emails", sub: "Case studies", brand: "SMM", year: "Next", title: "What I’m testing next",
     case: { kick: "Roadmap", big: "5", bigLabel: "experiments in the queue",
       head: "The to-do list is the best bit.",
-      lede: "Five experiments are designed and ready to run, from keeping unsubscribers to nudging likely buyers. They’re ideas, not results, so I’d rather walk you through them in person.",
+      lede: "Five experiments are designed and ready to run, from keeping unsubscribers to nudging likely buyers. They’re ideas, not results, so I’d rather walk you through them on a call.",
       stats: [],
-      points: [["Want the details?", "Invite me for an interview and I’ll bring the list."]],
+      points: [["Want the details?", "Get in touch and I’ll bring the list."]],
       fine: "" } },
   { cat: "emails", sub: "BFCM 2026", title: "Black Friday early access", img: "", brand: "", year: "", note: "" },
   { cat: "emails", sub: "BFCM 2026", title: "Black Friday: final hours", img: "", brand: "", year: "", note: "" },
@@ -208,6 +208,19 @@ const WORK = [
   { cat: "logos", title: "Brand logo", img: "", brand: "", year: "", note: "" },
   { cat: "logos", title: "Product range mark", img: "", brand: "", year: "", note: "" },
 ];
+
+// Best work: what the work page opens on, in this order. "picture path": "one line on what it did".
+// For a piece with several pictures, use its first one.
+const PICKS = {
+  "images/web/websites-i-built/smm/sweet-riot-homepage.png": "A custom Shopify theme I designed and coded, with a Make Your Own sweet builder.",
+  "images/emails/black-friday/smm/1-black-friday-non-vip-early.png": "Early access, the start of a Black Friday push that ran at about 4× early November’s daily sales, whole shop.",
+  "images/flows/welcome-series/smm/welcome-series-1.png": "The first email new subscribers get. It brought in £48.3K in its best year.",
+  "images/web/whitchurch/redesigned-whitchurch-sweets-website.png": "A website redesign for a traditional British sweet shop.",
+  "images/emails/promotional/smm/choco-mix.png": "A last-orders push, right before the Christmas delivery cut-off.",
+  "images/gifs/smm/best-sellers-email-hero-gif.gif": "An animated header for a best sellers email.",
+  "images/logos/smm/1-halloween-logo.png": "The shop’s logo, dressed up for Halloween.",
+  "images/products/whitchurch/whitchurch-sweets-2.png": "A product image for the Whitchurch Sweets shop.",
+};
 
 const TOOLS = [
   { title: "KERR HQ", tech: "Claude agents · Spoks · Canva", link: "kerr-marketing.html",

@@ -713,3 +713,7 @@ p{text-wrap:pretty}
 .chat-panel:not([hidden]){display:flex;flex-direction:column;max-height:calc(100dvh - 110px)}
 .chat-panel .chat-body{flex:1 1 auto;min-height:0;overflow-y:auto}
 .chat-panel .chat-log{max-height:none;overflow:visible}
+
+/* Best work: one line under each piece on what it did */
+.cap .why{font-size:16px;line-height:1.4;margin-top:6px;color:var(--ink)}
+@media (max-width:600px){.cap .why{font-size:14px}}
