@@ -6,7 +6,7 @@
   ok(/@view-transition/.test(text), "no @view-transition rule");
   ok(getComputedStyle(document.querySelector(".bar")).viewTransitionName === "bar", "header has no view-transition-name");
   ok(document.querySelector("#csTeaser a").getAttribute("href") === "case-studies.html#cs9", "Black Friday result does not open its case study");
-  ok(document.querySelector(".olist a").getAttribute("href") === "work.html#flows~Welcome%20series", "Email row does not open the welcome emails");
+  ok(document.querySelector(".olist a").getAttribute("href") === "work.html#emails", "Email row does not open the emails");
   ok(document.querySelector("#kind-words a[href='#contact']"), "no way to get in touch after the recommendations");
   ok(document.querySelector(".hero-txt p").textContent.length < 170, "hero copy still long");
   const sda = CSS.supports("(animation-timeline: view()) and (animation-range: entry)");
