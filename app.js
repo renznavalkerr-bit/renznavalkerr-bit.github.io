@@ -62,13 +62,6 @@ function pieces(catId, brandId, subName) {
   return [...out.filter(real), ...out.filter((w) => !real(w))]; // real work first
 }
 
-/* ---------- Home: one card per category, linking to the work page ---------- */
-// Emails, website and flows have their own big features in index.html; the rest are links. A type with no work yet (GIFs, for now) stays off until something is uploaded
-const FEATURED = ["emails", "web", "flows"];
-function renderCards() {
-  $("#catCards").innerHTML = CATEGORIES.filter((c) => !FEATURED.includes(c.id) && pieces(c.id, "all").some(real)).map((c) => `<a href="work.html#${c.id}">${esc(c.label)} <span aria-hidden="true">→</span></a>`).join("");
-}
-
 /* ---------- Work page: filters, grid and viewer ---------- */
 // "Everything" takes one piece from each type in turn, so the first screen shows the full range
 function mix(list) {
@@ -207,7 +200,7 @@ function closeView() {
   open = -1;
 }
 
-const isWork = !!$("#grid"), isHome = !!$("#catCards");
+const isWork = !!$("#grid"), isHome = !!$("#what-i-do");
 if (isWork) {
   $("#brandSel").addEventListener("change", (e) => { brand = e.target.value; render(); });
   $("#catSel").addEventListener("change", (e) => setCat(e.target.value));
@@ -252,7 +245,6 @@ if (isWork) {
 if (isHome) {
   // Old links like index.html#gifs now live on the work page
   if (CATEGORIES.some((c) => c.id === location.hash.slice(1))) location.replace("work.html" + location.hash);
-  renderCards();
 }
 
 if ($("#toolList")) $("#toolList").innerHTML = TOOLS.map((t) => `<a class="tl" href="${esc(t.link)}"${/^https?:/.test(t.link) ? ' target="_blank" rel="noopener"' : ""}><div class="top"><b>${esc(t.title)}</b><em aria-hidden="true">↗</em></div><span>${esc(t.note)}</span><small>${esc(t.tech)}</small></a>`).join("");
@@ -280,18 +272,15 @@ if ($("#quotes") && typeof TESTIMONIALS !== "undefined") {
   if (typeof LINKEDIN_RECS !== "undefined" && $("#recsLink")) $("#recsLink").href = LINKEDIN_RECS;
 }
 if ($("#csTeaser")) {
-  // Homepage: a few case-study tiles that open the full cards on the case-studies page
-  $("#csTeaser").innerHTML = WORK.filter((w) => w.case).map((w, i) => ({ w, i })).filter(({ i }) => [0, 1, 2, 4].includes(i)).map(({ w, i }) => {
-    // The first tile leads, with its real monthly chart
-    const ch = i === 0 && w.case.chart, max = ch && Math.max(...ch.bars.map((b) => b[1]));
-    return `<a href="case-studies.html#cs${i + 1}"><b>${esc(w.case.big)}</b><span>${esc(titleCase(w.title))}</span><em>${esc(w.case.head)}</em>${ch ? `<div class="mini-bars" aria-hidden="true">${ch.bars.map((b) => `<i${b[3] ? ' class="hot"' : ""} style="height:${Math.round(b[1] / max * 100)}%"></i>`).join("")}</div><small>${esc(ch.title)}. ${esc(ch.sub)}</small>` : ""}</a>`;
-  }).join("");
+  // Homepage: the Black Friday result with its real daily chart, opening the full card on the results page
+  const i = 8, w = WORK.filter((w) => w.case)[i], ch = w.case.chart, max = Math.max(...ch.bars.map((b) => b[1]));
+  $("#csTeaser").innerHTML = `<a href="case-studies.html#cs${i + 1}"><div><b>${esc(w.case.big)}</b><span>${esc(titleCase(w.title))}</span><em>${esc(w.case.head)}</em></div><div><div class="mini-bars" aria-hidden="true">${ch.bars.map((b) => `<i${b[3] ? ' class="hot"' : ""} style="height:${Math.round(b[1] / max * 100)}%"></i>`).join("")}</div><small>${esc(ch.title)}. ${esc(ch.sub)}</small></div></a>`;
 }
 if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").textContent = EMAIL; }
 
 // Auto-add images from the repo (GitHub Pages + Vercel)
 (async function autoAdd() {
-  if (!isWork && !isHome) return;
+  if (!isWork) return;
 
   const owner = "renznavalkerr-bit";
   const repo = "renznavalkerr-bit.github.io";
@@ -354,6 +343,6 @@ if ($("#mailLink")) { $("#mailLink").href = "mailto:" + EMAIL; $("#mailLink").te
       WORK.splice(at + 1, 0, { cat: C.id, sub: subName, title, img: f.path, brand: brands.length > 1 ? brands : brands[0] || "", year: "", note: "" });
       added++;
     }
-    if (added) { prep(); if (isWork) render(); if (isHome) renderCards(); }
+    if (added) { prep(); render(); }
   } catch (e) { /* offline or rate-limited: keep the manual list */ }
 })();

@@ -3,7 +3,7 @@
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const root = document.documentElement;
   root.classList.add("motion");
-  const groups = [".sec-h", ".pagehead > *", ".feat", ".kinds a", ".q", ".tl", ".about .inner > div:not(.about-apps)", ".xp > div",
+  const groups = [".sec-h", ".pagehead > *", ".olist a", ".q", ".tl", ".about .inner > div:not(.about-apps)", ".xp > div",
     ".about-apps .mini", ".apps span", ".skills span", ".contact h2", ".links", ".enq"];
   // Browsers with scroll-driven animations reveal in CSS (styles.css, "Scroll reveals"); the observer is the fallback
   const sda = CSS.supports("(animation-timeline: view()) and (animation-range: entry)");
@@ -38,7 +38,7 @@
    does an ollie, then rolls back to its spot in the top bar. */
 (() => {
   const deck = document.querySelector(".bar .deck");
-  if (!deck || !deck.animate || !document.getElementById("featured")) return;
+  if (!deck || !deck.animate || !document.getElementById("what-i-do")) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const run = () => {
     const r = deck.getBoundingClientRect();
