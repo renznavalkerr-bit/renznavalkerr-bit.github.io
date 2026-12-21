@@ -162,7 +162,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* home: category cards */
-.home-work{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
 .more{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;transition:background .2s}
 .more:hover{background:var(--maroon)}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
