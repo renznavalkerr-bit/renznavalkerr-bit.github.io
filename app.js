@@ -108,7 +108,7 @@ function render() {
     return;
   }
   // "Everything" shows a page at a time; picking a type shows all of that type
-  limit = cat === "all" ? PAGE : shown.length;
+  limit = cat === "all" ? Math.min(PAGE, shown.length) : shown.length;
   layout();
   moreBtn();
 }
