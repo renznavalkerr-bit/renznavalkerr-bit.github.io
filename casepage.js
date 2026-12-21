@@ -18,14 +18,15 @@ function caseHTML(w, i) {
   const c = w.case, n = (c.stats || []).length, id = slug(w, i);
   return `<article class="case csv" id="${id}"><button class="cshead" type="button" aria-expanded="false" aria-controls="${id}p"><span class="csl"><span class="kick">${esc(c.kick)}${w.year ? " · " + esc(w.year) : ""}</span><span class="sec-title">${esc(titleCase(w.title))}</span><span class="csh">${esc(c.head)}</span></span><span class="csbig"><b>${esc(c.big)}</b><small>${esc(c.bigLabel)}</small></span><span class="cschev" aria-hidden="true"></span></button><div class="cspanel" id="${id}p" hidden><div class="inner"><p class="lede">${esc(c.lede)}</p>${n ? `<div class="case-stats" style="--n:${n}">${c.stats.map((s) => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>` : ""}${c.chart ? chartHTML(c.chart) : ""}<div class="how">${c.points.map((p) => `<div><h4>${esc(p[0])}</h4><p>${esc(p[1])}</p></div>`).join("")}</div>${c.link ? `<p class="cslk-wrap"><a class="cslk" href="${esc(c.link[1])}">${esc(c.link[0])}</a></p>` : ""}${c.fine ? `<p class="fine">${esc(c.fine)}</p>` : ""}</div></div></article>`;
 }
-$("#csNav").innerHTML = CASES.map((w, i) => `<a href="#${slug(w, i)}"><b>${esc(w.case.big)}</b><span>${esc(titleCase(w.title))}</span></a>`).join("");
-$("#csList").innerHTML = CASES.map(caseHTML).join("");
+// Strongest results first (top: true in data.js). Ids follow the order in data.js, so links like #cs9 keep working.
+const cards = (top) => CASES.map((w, i) => (!!w.case.top === top ? caseHTML(w, i) : "")).join("");
+$("#csList").innerHTML = `${cards(true)}<h2 class="csmore">More results</h2><div class="csrest">${cards(false)}</div>`;
 function setOpen(art, on) {
   const b = art.querySelector(".cshead"), p = art.querySelector(".cspanel");
   b.setAttribute("aria-expanded", on); p.hidden = !on; art.classList.toggle("open", on);
 }
 $("#csList").addEventListener("click", (e) => { const b = e.target.closest(".cshead"); if (b) setOpen(b.parentElement, b.getAttribute("aria-expanded") !== "true"); });
-// Tiles at the top (and links like case-studies.html#cs3) open that card and scroll to it
+// Links like case-studies.html#cs3 open that card and scroll to it
 function openFromHash() {
   const art = document.getElementById(location.hash.slice(1));
   if (art && art.classList.contains("csv")) { setOpen(art, true); setTimeout(() => art.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }

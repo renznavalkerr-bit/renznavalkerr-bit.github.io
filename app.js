@@ -180,7 +180,7 @@ function view(i) {
   const old = document.querySelector(".lbnote"); if (old) old.remove();
   if (w.note) body.insertAdjacentHTML("afterend", `<p class="lbnote">${esc(w.note)}${w.link ? ` <a href="${esc(w.link)}" target="_blank" rel="noopener">Visit the website ↗</a>` : ""}</p>`);
   body.scrollTop = 0; body.scrollLeft = 0;
-  zoom(false); $("#lbZoom").hidden = !body.querySelector("img");
+  zoom(isLong(w)); $("#lbZoom").hidden = !body.querySelector("img");
   const wasOpen = !$("#lb").hidden;
   $("#lb").hidden = false; document.body.style.overflow = "hidden";
   if (!wasOpen) $("#lbClose").focus();
@@ -221,7 +221,7 @@ if (isWork) {
   $("#lbPrev").onclick = () => view(open - 1);
   $("#lbNext").onclick = () => view(open + 1);
   $("#lbClose").onclick = closeView;
-  // Zoom: the button or a click on the picture switches between fit-to-screen and full size
+  // Emails and flows open at reading size, everything else fits the screen. Zoom: the button or a click on the picture switches between fit-to-screen and full size
   $("#lbZoom").onclick = () => zoom();
   $("#lbBody").addEventListener("click", (e) => { if (e.target.tagName === "IMG") zoom(); });
   document.addEventListener("keydown", (e) => {

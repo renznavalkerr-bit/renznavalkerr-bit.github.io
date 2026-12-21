@@ -8,5 +8,12 @@
     if (more.hidden !== shown.length <= PAGE) fails.push(`${v}: View more button is wrong for ${shown.length} pieces`);
   }
   b.value = "all"; b.dispatchEvent(new Event("change"));
+  // Emails and flows open wide enough to read; other pictures fit the screen
+  for (const [id, wide] of [["emails", true], ["flows", true], ["banners", false]]) {
+    setCat(id, true); view(0);
+    if (document.querySelector("#lbBody").classList.contains("zoom") !== wide) fails.push(`${id}: opens at the wrong size`);
+    closeView();
+  }
+  setCat("all", true);
   return fails;
 })();
