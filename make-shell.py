@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stamps the shared nav and contact block (shell/*.html) into each page between <!-- shell:NAME --> markers.
+"""Stamps the shared logo, nav and contact block (shell/*.html) into each page between <!-- shell:NAME --> markers.
 Run after editing anything in shell/:  python3 make-shell.py     Check only (exit 1 if a page is out of date):  python3 make-shell.py --check"""
 import re, sys, pathlib
 root = pathlib.Path(__file__).parent
@@ -14,7 +14,7 @@ def stamp(page, html):
         part = part.replace(f'<a href="{here}">', f'<a href="{here}" aria-current="page">')
         return m[1] + "\n" + part + m[3]
     out, n = re.subn(r"(<!-- shell:(\w+) -->)\n.*?(\s*<!-- /shell:\2 -->)", fill, html, flags=re.S)
-    if n != 2: sys.exit(f"{page}: expected 2 shell markers, found {n}")
+    if n != 3: sys.exit(f"{page}: expected 3 shell markers, found {n}")
     return out
 
 stale = []

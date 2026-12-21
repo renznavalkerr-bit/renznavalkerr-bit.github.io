@@ -15,5 +15,6 @@
     closeView();
   }
   setCat("all", true);
+  if (!document.querySelector("#deckTpl") || document.querySelectorAll(".peek-ic > g").length !== 4) fails.push("the skate-off to Off the Clock is missing its parts");
   return fails;
 })();

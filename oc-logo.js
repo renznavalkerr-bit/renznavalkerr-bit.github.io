@@ -79,7 +79,7 @@
   if (!name) return;
   const deck = name.querySelector(".deck"), ball = name.querySelector(".ball");
   if (!deck || !ball || !deck.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  // Coming from the homepage, the deck has already skated off there, so only the 8-ball rolls in
+  // Coming from a page with the laptop logo, the deck has already skated off there, so only the 8-ball rolls in
   let skated = false;
   try { skated = !!sessionStorage.getItem("skated"); sessionStorage.removeItem("skated"); } catch (e) {}
   const run = () => {
