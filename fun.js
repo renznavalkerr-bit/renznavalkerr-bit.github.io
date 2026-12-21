@@ -78,21 +78,15 @@
     parsed.forEach((p) => io.observe(p.b));
   }
 
-  // 2. Kickflip when you click the logo (5 quick taps = sweet rain, for phones)
-  const name = document.querySelector(".bar .name"), deck = name && name.querySelector(".deck");
+  // 2. Clicking the logo goes back to the top (5 quick taps = sweet rain, for phones)
+  const name = document.querySelector(".bar .name");
   let taps = [];
-  if (name && deck) name.addEventListener("click", (ev) => {
+  if (name) name.addEventListener("click", (ev) => {
     ev.preventDefault();
     scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
     const now = Date.now();
     taps = taps.filter((t) => now - t < 2500).concat(now);
     if (taps.length >= 5) { taps = []; rain(); }
-    if (calm || !deck.animate) return;
-    deck.animate([
-      { transform: "perspective(400px) translateY(0) rotateX(0deg)" },
-      { transform: "perspective(400px) translateY(-6px) rotateX(180deg)", offset: 0.5 },
-      { transform: "perspective(400px) translateY(0) rotateX(360deg)" }
-    ], { duration: 650, easing: "cubic-bezier(.3,.6,.4,1)" });
   });
 
   // 3. Hero sweets you can pop

@@ -9,6 +9,7 @@
   ok(document.querySelector(".olist a").getAttribute("href") === "work.html#emails", "Email row does not open the emails");
   ok(document.querySelector("#kind-words a[href='#contact']"), "no way to get in touch after the recommendations");
   ok(document.querySelector(".hero-txt p").textContent.length < 170, "hero copy still long");
+  ok(document.querySelector(".bar .peek-logo") && !document.querySelector(".bar .deck"), "homepage logo is not the shared one");
   const sda = CSS.supports("(animation-timeline: view()) and (animation-range: entry)");
   const rv = document.querySelector(".olist a.rv");
   if (matchMedia("(prefers-reduced-motion: no-preference)").matches && sda) {
