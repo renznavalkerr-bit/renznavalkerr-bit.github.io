@@ -11,7 +11,7 @@ const RATIO = { email: "3/4", popup: "1/1", gif: "3/2", web: "16/10", banner: "1
 
 function prep() { WORK.forEach((w, i) => { w.n = i + 1; w.C = CATEGORIES.find((c) => c.id === w.cat); }); }
 prep();
-let cat = "best", sub = "All", brand = "all", shown = [], open = -1;
+let cat = "all", sub = "All", brand = "all", shown = [], open = -1;
 // "Everything" on the work page shows this many pieces at first, then a "View more" button adds the next lot
 const PAGE = 15;
 let limit = PAGE;
@@ -78,13 +78,11 @@ function mix(list) {
 }
 // Emails and flows are very tall, so the mixed grid shows just the top of them
 const isLong = (w) => w.cat === "emails" || w.cat === "flows";
-// The work page opens on the best pieces (PICKS in data.js), in the order they're listed
-const picked = () => Object.keys(PICKS).map((p) => WORK.find((w) => firstImg(w) === p)).filter(Boolean);
 function opt(v, label, n, sel) { return `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(label)}${n == null ? "" : ` (${n})`}</option>`; }
 function renderNav() {
   $("#brandSel").innerHTML = opt("all", "All brands", null, brand === "all") + BRAND_GROUPS.map((g) => opt(g.id, g.label, pieces("all", g.id).length, brand === g.id)).join("");
   $("#brandWrap").style.setProperty("--c", group(brand) ? group(brand).color : "var(--ink)");
-  $("#catSel").innerHTML = opt("best", "Best work", picked().length, cat === "best") + opt("all", "Everything", pieces("all", brand).length, cat === "all") + CATEGORIES.map((c) => opt(c.id, c.label, pieces(c.id, brand).length, c.id === cat)).join("");
+  $("#catSel").innerHTML = opt("all", "Everything", pieces("all", brand).length, cat === "all") + CATEGORIES.map((c) => opt(c.id, c.label, pieces(c.id, brand).length, c.id === cat)).join("");
   const C = CATEGORIES.find((c) => c.id === cat);
   $("#subWrap").hidden = !(C && C.subs.length);
   $("#subSel").innerHTML = C && C.subs.length ? ["All", ...C.subs].map((x) => opt(x, x === "All" ? "All " + C.label.toLowerCase() : x, null, x === sub)).join("") : "";
@@ -92,8 +90,8 @@ function renderNav() {
 function render() {
   renderNav();
   const C = CATEGORIES.find((c) => c.id === cat);
-  $("#blurb").textContent = C ? C.blurb : cat === "best" ? "A few favourites to start with. Pick a brand or a type above to see more." : "A mix of everything. Pick a brand or a type above to narrow it down.";
-  shown = cat === "best" ? picked() : pieces(cat, brand, sub);
+  $("#blurb").textContent = C ? C.blurb : "A mix of everything. Pick a brand or a type above to narrow it down.";
+  shown = pieces(cat, brand, sub);
   if (cat === "all") shown = mix(shown);
   // Emails and flows are long, so every tile is the same size and shows the top; click to see it all
   $("#grid").classList.toggle("fixed", cat === "emails" || cat === "flows");
@@ -151,16 +149,14 @@ function tileHTML(w, i) {
   const tint = g ? g.tint : TINTS[w.n % TINTS.length];
   const media = img ? imgTag(img, w.title, ' loading="lazy"', false, cat === "emails" || cat === "flows" ? "" : w.C.shape) : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Coming soon</div>`;
   const count = w.steps ? `<span class="count">${w.steps.length} ${isLong(w) ? "email" : "picture"}${w.steps.length === 1 ? "" : "s"}</span>` : "";
-  return `<button class="tile${isLong(w) ? " long" : ""}" data-i="${i}"><div class="img" style="--t:${tint}">${media}${count}</div><div class="cap">${graphicOnly(w) ? "" : `<h2>${esc(titleCase(w.title))}</h2>`}<div class="meta">${esc(metaLine(w))}</div>${cat === "best" ? `<p class="why">${esc(PICKS[firstImg(w)])}</p>` : ""}</div></button>`;
+  return `<button class="tile${isLong(w) ? " long" : ""}" data-i="${i}"><div class="img" style="--t:${tint}">${media}${count}</div><div class="cap">${graphicOnly(w) ? "" : `<h2>${esc(titleCase(w.title))}</h2>`}<div class="meta">${esc(metaLine(w))}</div></div></button>`;
 }
 function moreBtn() {
   const left = shown.length - limit, b = $("#moreBtn");
-  if (cat === "best") { b.hidden = false; b.textContent = `See all ${pieces("all", "all").length} pieces`; return; }
   b.hidden = left <= 0;
   b.innerHTML = `View more <span>${left} more to see</span>`;
 }
 function showMore() {
-  if (cat === "best") { setCat("all"); $("#work").scrollIntoView(); $("#catSel").focus({ preventScroll: true }); return; }
   const from = limit;
   limit = Math.min(shown.length, limit + PAGE);
   const added = place(from, limit, document.documentElement.classList.contains("motion"));
@@ -169,9 +165,9 @@ function showMore() {
 }
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (typeof isWork !== "undefined" && isWork && shown.length && !flat() && colCount() !== nCols) layout(); }, 200); });
 function setCat(id, keepHash) {
-  if (id !== "all" && !CATEGORIES.some((c) => c.id === id)) id = "best";
+  if (id !== "all" && !CATEGORIES.some((c) => c.id === id)) id = "all";
   cat = id; sub = "All"; render();
-  if (!keepHash) history.replaceState(null, "", id === "best" ? location.pathname : "#" + id);
+  if (!keepHash) history.replaceState(null, "", id === "all" ? location.pathname : "#" + id);
 }
 // Emails are graphics with their own hero, so their tiles show no title
 function graphicOnly(w) { return w.cat === "emails"; }
@@ -213,7 +209,7 @@ function closeView() {
 
 const isWork = !!$("#grid"), isHome = !!$("#catCards");
 if (isWork) {
-  $("#brandSel").addEventListener("change", (e) => { brand = e.target.value; if (cat === "best") setCat("all"); else render(); });
+  $("#brandSel").addEventListener("change", (e) => { brand = e.target.value; render(); });
   $("#catSel").addEventListener("change", (e) => setCat(e.target.value));
   $("#subSel").addEventListener("change", (e) => { sub = e.target.value; render(); });
   $("#grid").addEventListener("click", (e) => { const t = e.target.closest(".tile"); if (t) view(+t.dataset.i); });
@@ -249,7 +245,7 @@ if (isWork) {
     else if (e.key === "ArrowRight") view(open + 1);
     else if (e.key === "ArrowLeft") view(open - 1);
   });
-  const fromHash = () => { let raw = location.hash.slice(1); try { raw = decodeURIComponent(raw); } catch (e) {} const [h, s] = raw.split("~"); setCat(h, true); const C = CATEGORIES.find((c) => c.id === h); if (s && C && C.subs.includes(s)) { sub = s; render(); } };
+  const fromHash = () => { let raw = location.hash.slice(1); try { raw = decodeURIComponent(raw); } catch (e) {} const [h, s] = raw.split("~"); setCat(CATEGORIES.some((c) => c.id === h) ? h : "all", true); const C = CATEGORIES.find((c) => c.id === h); if (s && C && C.subs.includes(s)) { sub = s; render(); } };
   window.addEventListener("hashchange", fromHash);
   fromHash();
 }

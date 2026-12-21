@@ -209,19 +209,6 @@ const WORK = [
   { cat: "logos", title: "Product range mark", img: "", brand: "", year: "", note: "" },
 ];
 
-// Best work: what the work page opens on, in this order. "picture path": "one line on what it did".
-// For a piece with several pictures, use its first one.
-const PICKS = {
-  "images/web/websites-i-built/smm/sweet-riot-homepage.png": "A custom Shopify theme I designed and coded, with a Make Your Own sweet builder.",
-  "images/emails/black-friday/smm/1-black-friday-non-vip-early.png": "Early access, the start of a Black Friday push that ran at about 4× early November’s daily sales, whole shop.",
-  "images/flows/welcome-series/smm/welcome-series-1.png": "The first email new subscribers get. It brought in £48.3K in its best year.",
-  "images/web/whitchurch/redesigned-whitchurch-sweets-website.png": "A website redesign for a traditional British sweet shop.",
-  "images/emails/promotional/smm/choco-mix.png": "A last-orders push, right before the Christmas delivery cut-off.",
-  "images/gifs/smm/best-sellers-email-hero-gif.gif": "An animated header for a best sellers email.",
-  "images/logos/smm/1-halloween-logo.png": "The shop’s logo, dressed up for Halloween.",
-  "images/products/whitchurch/whitchurch-sweets-2.png": "A product image for the Whitchurch Sweets shop.",
-};
-
 const TOOLS = [
   { title: "KERR HQ", tech: "Claude agents · Spoks · Canva", link: "kerr-marketing.html",
     note: "My local AI marketing office that drafts email campaigns. I check everything and schedule every email myself." },
