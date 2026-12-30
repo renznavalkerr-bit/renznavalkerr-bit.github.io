@@ -8,6 +8,7 @@
    3. Optional: brand ("SMM", "FDS", "FDS Wholesale", "Whitchurch", or a list
       like ["SMM", "FDS"] for shared work; FDS Wholesale counts as FDS),
       year (e.g. "2025"), note (one line shown when it's opened) and link (a web address shown after the note).
+   To show a live email instead of a picture, put its page in "emails" and set html: "emails/your-email.html".
    A piece with no img shows a "Coming soon" placeholder, so fill them in any order.
    Copy a line to add more pieces; delete a line to remove one.
 
@@ -138,6 +139,7 @@ const WORK = [
   { cat: "emails", sub: "Promotional", title: "Sunday flash sale", img: "", brand: "", year: "", note: "" },
   { cat: "emails", sub: "Product launch", title: "New sweets Thursday", img: "", brand: "", year: "", note: "" },
   { cat: "emails", sub: "Product launch", title: "Sweets of the Week", img: "", brand: "", year: "", note: "" },
+  { cat: "emails", sub: "Promotional", title: "New year, new look", html: "emails/new-year-new-look.html", brand: "SMM", year: "2027", note: "" },
   // ---- Flows (one image per email in steps)
   { cat: "flows", sub: "Welcome series", title: "Welcome series", brand: "", year: "", note: "",
     steps: [{ label: "Welcome + discount", img: "" }, { label: "Bestsellers", img: "" }, { label: "Build your mix", img: "" }] },
