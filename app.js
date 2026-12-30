@@ -46,7 +46,8 @@ const vidIO = "IntersectionObserver" in window ? new IntersectionObserver((es) =
 function watchVids(root) { if (vidIO && root) root.querySelectorAll("video").forEach((v) => vidIO.observe(v)); }
 // Titles show with each word capitalised: "Best sellers" -> "Best Sellers"
 const titleCase = (t) => String(t || "").replace(/(^|[\s(\/-])([a-z])/g, (m, p, c) => p + c.toUpperCase());
-function firstImg(w) { return w.img || (w.steps || []).map((s) => s.img).find(Boolean) || ""; }
+// A piece can also be a real web page (html: "emails/….html"), shown live in the tile and the viewer
+function firstImg(w) { return w.img || w.html || (w.steps || []).map((s) => s.img).find(Boolean) || ""; }
 // A piece counts as real work if it has an image, or is a case study
 const real = (w) => firstImg(w);
 function brandNames(w) { return [].concat(w.brand || []).map((b) => BRANDS[b] || "").filter(Boolean).join(" + "); }
@@ -140,10 +141,16 @@ function place(from, to, pop) {
 function tileHTML(w, i) {
   const img = firstImg(w), bs = brandsOf(w), g = group(bs[0]);
   const tint = g ? g.tint : TINTS[w.n % TINTS.length];
-  const media = img ? imgTag(img, w.title, ' loading="lazy"', false, cat === "emails" || cat === "flows" ? "" : w.C.shape) : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Coming soon</div>`;
+  const media = w.html ? pageTag(w, true) : img ? imgTag(img, w.title, ' loading="lazy"', false, cat === "emails" || cat === "flows" ? "" : w.C.shape) : `<div class="ph" style="aspect-ratio:${RATIO[w.C.shape]}">Coming soon</div>`;
   const count = w.steps ? `<span class="count">${w.steps.length} ${isLong(w) ? "email" : "picture"}${w.steps.length === 1 ? "" : "s"}</span>` : "";
   return `<button class="tile${isLong(w) ? " long" : ""}" data-i="${i}"><div class="img" style="--t:${tint}">${media}${count}</div><div class="cap">${graphicOnly(w) ? "" : `<h2>${esc(titleCase(w.title))}</h2>`}<div class="meta">${esc(metaLine(w))}</div></div></button>`;
 }
+// Live emails: nothing in them can be clicked, so scrolling and the arrow keys keep working. The tile shows it at half size.
+function pageTag(w, tile) {
+  const css = tile ? "position:absolute;left:0;top:0;width:200%;height:200%;transform:scale(.5);transform-origin:0 0" : "display:block;width:100%;height:2600px;border-radius:14px";
+  return `<iframe src="${esc(src(w.html))}" title="${esc(w.title)}" tabindex="-1" scrolling="no" style="${css};border:0;pointer-events:none"${tile ? ' loading="lazy"' : ' onload="fitPage(this)"'}></iframe>`;
+}
+function fitPage(f) { const d = f.contentDocument, set = () => { if (d && d.body) f.style.height = d.body.scrollHeight + "px"; }; set(); if (d) new f.contentWindow.ResizeObserver(set).observe(d.body); }
 function moreBtn() {
   const left = shown.length - limit, b = $("#moreBtn");
   b.hidden = left <= 0;
@@ -175,7 +182,7 @@ function view(i) {
   body.className = "lbbody" + (w.steps && w.steps.length > 1 ? " steps" : "");
   let h = "";
   if (w.steps) h = w.steps.map((s, k) => `<figure><figcaption>${isLong(w) ? `Email ${k + 1}: ` : ""}${esc(s.label)}</figcaption>${s.img ? imgTag(s.img, `${w.title}, ${isLong(w) ? `email ${k + 1}` : s.label}`, "", true) : phBox(w.C.shape)}</figure>`).join("");
-  else h = `<figure>${w.img ? imgTag(w.img, w.title, "", true) : phBox(w.C.shape)}</figure>`;
+  else h = `<figure${w.html ? ' style="width:min(100%,600px)"' : ""}>${w.html ? pageTag(w) : w.img ? imgTag(w.img, w.title, "", true) : phBox(w.C.shape)}</figure>`;
   body.innerHTML = h;
   const old = document.querySelector(".lbnote"); if (old) old.remove();
   if (w.note) body.insertAdjacentHTML("afterend", `<p class="lbnote">${esc(w.note)}${w.link ? ` <a href="${esc(w.link)}" target="_blank" rel="noopener">Visit the website ↗</a>` : ""}</p>`);
